@@ -56,11 +56,45 @@ kit.Hints.Show(player, new HintOptions
 | `Badge` | none | Boxed word on the right of the title, in the style colour. Collapsed when blank. |
 | `Description` | none | Muted line under the title, wraps. Collapsed when blank. |
 | `Icon` | none | An `InventoryItems` name (`fist`, `rewind`, `ghost`, `teleport`, `speed`, `hourglass` and every item). No picture when blank. |
-| `Progress` | `null` | Bar under the hint, 0 to 1. `null`: no bar. |
+| `Progress` | `null` | Bar under the hint, 0 to 1. `null`: no bar. Timed: see below. |
 | `Placement` | `Left` | `Left` or `Right`. Showing a key on the other edge moves it. |
 | `Seconds` | `0` | Time on screen. `0` or less keeps it until it is hidden. |
 
 `Style` colours the outer edge, the badge and the bar.
+
+## Timed bar
+
+A bar pushed every tick moves in steps: the writes reach the client in bursts. For a recharge or a countdown, let the
+client run it: give `ProgressSeconds`, and the bar goes from `Progress` now to `ProgressTarget` in that many seconds,
+smoothly, with no writes while it runs.
+
+```csharp
+kit.Hints.Show(player, new HintOptions
+{
+    Layout = Hints,
+    Key = "rewind",
+    Title = "Time Rewind",
+    Badge = $"{left:0.0}s",
+    Progress = done,            // where the bar is now
+    ProgressSeconds = left,     // seconds until it gets there
+    ProgressTarget = 1f,        // 1 fills (recharge), 0 drains (time left)
+});
+```
+
+Resend it every tick with the current `Progress` and the seconds left: a Show with the same target and an end within
+0.25 s of the running one changes nothing on the bar, only the texts. Another target or end starts a new run from
+`Progress`; dropping `ProgressSeconds` goes back to the pushed bar.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `ProgressSeconds` | `null` | Timed bar: seconds to go from `Progress` to `ProgressTarget`. `null` or `0`: pushed. |
+| `ProgressTarget` | `1` | Where a timed bar ends: `1` fills, `0` drains. |
+
+Durations snap to a tenth of a second, 0.1 to 60 s (`ds-1`..`ds-600`, `HintLayout.MaxTimedSeconds`): the server can
+only toggle classes, so each duration is a class, written by `python -m uikit durations` (run by `./build.sh`).
+A run starts about 0.4 s after the Show, from where it is by then, so it still ends on time.
+
+Demo: `css_uikit_demo_hint` (the Time Rewind cooldown, resent every 0.2 s).
 
 ## Other calls
 

@@ -11,35 +11,40 @@ namespace PanoramaUiKit.Demo;
 
 public sealed partial class DemoPlugin
 {
-    /// <summary>Passive powers: the left reel.</summary>
+    /// <summary>Passive powers: the first reel, and every other reel after it.</summary>
     private static readonly RandomizerItem[] DemoPassives =
     [
         new("Hard Head", InventoryItems.Helmet),
         new("Increased Damage", InventoryItems.Fist, UiStyle.Warn),
         new("Thunder God", InventoryItems.Lightning, UiStyle.Info),
-        new("Iron Lungs", InventoryItems.GasMask),
-        new("Scavenger", InventoryItems.Backpack, UiStyle.Success),
-        new("Second Wind", InventoryItems.Heart, UiStyle.Danger),
+        new("Colossus", InventoryItems.Muscle, UiStyle.Danger),
+        new("Shell", InventoryItems.TurtleShell, UiStyle.Success),
+        new("Vampire", InventoryItems.Fangs, UiStyle.Danger),
+        new("Lynx Eye", InventoryItems.CatEye, UiStyle.Gold),
+        new("Silent Steps", InventoryItems.FootstepMute),
     ];
 
-    /// <summary>Active powers: the right reel.</summary>
+    /// <summary>Active powers: the second reel, and every other reel after it.</summary>
     private static readonly RandomizerItem[] DemoActives =
     [
         new("Full Invisibility", InventoryItems.Ghost, UiStyle.Purple),
         new("Ally Revival", InventoryItems.Defibrillator, UiStyle.Success),
         new("Time Rewind", InventoryItems.Rewind, UiStyle.Info),
         new("Teleport Behind Enemy", InventoryItems.Teleport, UiStyle.Purple),
-        new("Speed Burst", InventoryItems.Speed, UiStyle.Warn),
-        new("Slow Time", InventoryItems.Hourglass, UiStyle.Gold),
+        new("Flash", InventoryItems.Lightning, UiStyle.Warn),
+        new("Wallhack", InventoryItems.XRay, UiStyle.Gold),
+        new("Spider-Man", InventoryItems.Web, UiStyle.Info),
+        new("Turn Around", InventoryItems.Rotate360),
     ];
 
     /// <summary>
-    /// Two reels, a passive and an active power. The targets are drawn here (a mode would draw them its own way);
-    /// the reels only show them, and the callback puts the two picks on the loadout screen.
-    /// <c>one</c>: the left reel alone. <c>fast</c>: 2 seconds. <c>slow</c>: 7 seconds.
+    /// Reels of powers, a passive and an active one in turn. The targets are drawn here (a mode would draw them its
+    /// own way); the reels only show them, and with three reels or fewer the callback puts the picks on the loadout
+    /// screen, wide. <c>one</c>, <c>two</c> (default), <c>four</c>, <c>eight</c>: that many reels. <c>fast</c>: two
+    /// reels, 2 seconds. <c>slow</c>: two reels, 7 seconds.
     /// </summary>
-    [ConsoleCommand("css_uikit_demo_randomizer", "Two power reels. Arguments: one | fast | slow.")]
-    [CommandHelper(usage: "[one|fast|slow]", whoCanExecute: CommandUsage.CLIENT_ONLY)]
+    [ConsoleCommand("css_uikit_demo_randomizer", "Power reels. Arguments: one | two (default) | four | eight | fast | slow.")]
+    [CommandHelper(usage: "[one|two|four|eight|fast|slow]", whoCanExecute: CommandUsage.CLIENT_ONLY)]
     public void OnDemoRandomizer(CCSPlayerController? player, CommandInfo command)
     {
         if (!TryKitFor(player, command, out IPanoramaUiKit kit, out CCSPlayerController target))
@@ -48,41 +53,88 @@ public sealed partial class DemoPlugin
         }
 
         string mode = command.GetArg(1).ToLowerInvariant();
-        float seconds = mode switch
+        int count = 2;
+        float seconds = 4f;
+        if (mode == "one")
         {
-            "fast" => 2f,
-            "slow" => 7f,
-            _ => 4f,
-        };
+            count = 1;
+        }
+        else if (mode == "four")
+        {
+            count = 4;
+            seconds = 3f;
+        }
+        else if (mode == "eight")
+        {
+            count = 8;
+            seconds = 2.5f;
+        }
+        else if (mode == "fast")
+        {
+            seconds = 2f;
+        }
+        else if (mode == "slow")
+        {
+            seconds = 7f;
+        }
 
-        bool one = mode == "one";
+        List<RandomizerReel> reels = [];
+        for (int i = 0; i < count; i++)
+        {
+            RandomizerItem[] items = DemoPassives;
+            string label = "Passive";
+            if (i % 2 == 1)
+            {
+                items = DemoActives;
+                label = "Active";
+            }
+
+            reels.Add(new RandomizerReel { Items = items, Target = Random.Shared.Next(items.Length), Label = $"{label} {i + 1:00}" });
+        }
+
+        string title = $"Rolling {count} powers";
+        string result = $"{count} powers locked";
+        if (count == 1)
+        {
+            title = "Rolling your power";
+            result = "Power locked";
+        }
+
         kit.Randomizers.Roll(target, new RandomizerOptions
         {
             Layout = DemoLayouts.Randomizer,
             Kicker = "Round 3",
-            Title = one ? "Rolling your power" : "Rolling your powers",
-            ResultTitle = one ? "Power locked" : "Two powers locked",
-            Left = new RandomizerReel { Items = DemoPassives, Target = Random.Shared.Next(DemoPassives.Length), Label = "Passive" },
-            Right = one ? null : new RandomizerReel { Items = DemoActives, Target = Random.Shared.Next(DemoActives.Length), Label = "Active" },
+            Title = title,
+            ResultTitle = result,
+            Reels = reels,
             Seconds = seconds,
             HoldSeconds = 2.5f,
             Style = UiStyle.Info,
-            OnResult = result => OnDemoRandomizerResult(kit, result),
+            OnResult = rolled => OnDemoRandomizerResult(kit, rolled),
         });
     }
 
-    /// <summary>What a mode would do with the picks: give them, then show them.</summary>
+    /// <summary>What a mode would do with the picks: give them, then show them (the loadout has room for three).</summary>
     private void OnDemoRandomizerResult(IPanoramaUiKit kit, RandomizerResult result)
     {
-        if (result.Interrupted || !result.Player.IsValid)
+        if (result.Interrupted || !result.Player.IsValid || result.Items.Count > DemoLayouts.Loadout.Entries)
         {
             return;
         }
 
-        List<LoadoutEntry> entries = [new(result.Left.Name, "Always on.", result.Left.Icon, Badge: "Passive", Style: UiStyle.Info)];
-        if (result.Right is { } right)
+        List<LoadoutEntry> entries = [];
+        for (int i = 0; i < result.Items.Count; i++)
         {
-            entries.Add(new LoadoutEntry(right.Name, "Press F to use it.", right.Icon, Badge: "Active", Style: UiStyle.Info));
+            RandomizerItem item = result.Items[i];
+            string badge = "Passive";
+            string description = "Always on.";
+            if (i % 2 == 1)
+            {
+                badge = "Active";
+                description = "Press F to use it.";
+            }
+
+            entries.Add(new LoadoutEntry(item.Name, description, item.Icon, Badge: badge, Style: UiStyle.Info));
         }
 
         // Right after the reels have left: the result, across the screen like the reels were.

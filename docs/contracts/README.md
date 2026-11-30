@@ -46,11 +46,11 @@ else (structure, colours, animation) is yours.
 | [overlay](overlay.md) | A full-screen effect over the player's view: frozen, burning, knocked down, poisoned, or a custom picture (a logo). One per player. |
 | [panel](panel.md) | Modal panel: pages in a left menu, stats strip, typed rows with buttons, switches and steppers. Takes the mouse. |
 | [progress](progress.md) | Progress bar with an optional label and value. Follows a value you push, or runs on its own for a duration. |
-| [randomizer](randomizer.md) | Two reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for. One reel works too. The result comes back in a callback. |
+| [randomizer](randomizer.md) | Up to eight reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for, one after the other. The reels narrow as there are more of them. The result comes back in a callback. |
 | [recap](recap.md) | End of match screen for one player: placement, headline, and a strip at the bottom with the player's name and stat tiles (icon, value, label). Per player. Optionally a few player rows (a duo, a squad) instead of the single player. |
 | [roulette](roulette.md) | Case-opening roulette: a strip of cards slows down on a server-drawn winner. Per player. |
 | [screamer](screamer.md) | Full-screen picture with its sound, for one player at a time. The picture is one class of the stylesheet; the kit plays the sound on the player's client. |
-| [status](status.md) | Ability status at the bottom centre, no plate: name, a coloured state (READY, VISIBLE), a label / value (CHARGES 2, TIME LEFT 1.9s) and an optional bar. Up to two side by side, so a second one costs no height. Keyed, rewritten in place: safe every tick. |
+| [status](status.md) | Ability status at the bottom centre, no plate: name, a coloured state (READY, VISIBLE), a label / value (CHARGES 2, TIME LEFT 1.9s) and an optional bar, pushed or timed. Up to six, three side by side per row, the next row above. Keyed, rewritten in place: safe every tick. |
 | [target](target.md) | Discreet one-line text next to the crosshair: above, below, left or right of it, in four sizes. |
 | [toast](toast.md) | Stacked, auto-dismissing notifications. A fixed pool of cards per placement. |
 | [victory](victory.md) | End of round screen: title, chips, restart countdown. Per player. |

@@ -38,9 +38,9 @@ namespace PanoramaUiKit.Demo;
 ///   UI/DemoPlugin.Recap.cs      css_uikit_demo_recap [win|lose|duo]
 ///   UI/DemoPlugin.Minimap.cs    css_uikit_demo_minimap [tl|tr|bl|br] [sm|md|lg] [zoom <n>] [map <name>] [shrink|track|off]
 ///   UI/DemoPlugin.Hint.cs       css_uikit_demo_hint [left|right|off]
-///   UI/DemoPlugin.Status.cs     css_uikit_demo_status [one|two|off]
+///   UI/DemoPlugin.Status.cs     css_uikit_demo_status [one|two|six|timed|off]
 ///   UI/DemoPlugin.Loadout.cs    css_uikit_demo_loadout [two|three|wide|off]
-///   UI/DemoPlugin.Randomizer.cs css_uikit_demo_randomizer [one|fast|slow]
+///   UI/DemoPlugin.Randomizer.cs css_uikit_demo_randomizer [one|two|four|eight|fast|slow]
 ///
 /// Every demo names the layout file it draws on (DemoLayouts.cs): there is no default.
 /// This file holds what they share: the capability, and the helpers to resolve it and to loop.

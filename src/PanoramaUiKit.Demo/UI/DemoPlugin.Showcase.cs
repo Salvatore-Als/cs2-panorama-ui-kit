@@ -103,10 +103,12 @@ public sealed partial class DemoPlugin
             Demo("Right", "css_uikit_demo_target right"),
         ])),
         MenuEntry.Open("Key prompts", _ => ShowcaseAction(), "[E] Pick up: placements, looks, 1-3 prompts, hold, every key."),
-        MenuEntry.Open("Ability status", _ => ShowcaseMenu("Ability status", "Bottom centre, side by side", UiStyle.Success,
+        MenuEntry.Open("Ability status", _ => ShowcaseMenu("Ability status", "Bottom centre, up to six", UiStyle.Success,
         [
             Demo("One", "css_uikit_demo_status one", "Time Rewind: READY, CHARGES 2."),
             Demo("Two", "css_uikit_demo_status two", "Plus Conditional Invisibility, its time left and bar."),
+            Demo("Six", "css_uikit_demo_status six", "Three per row, the next row above."),
+            Demo("Timed bars", "css_uikit_demo_status timed", "Recharge from 30% over 7.3 s, run by the client."),
             Demo("Hide", "css_uikit_demo_status off"),
         ])),
     ]);
@@ -266,6 +268,8 @@ public sealed partial class DemoPlugin
         Demo("Roulette, slow", "css_uikit_demo_roulette slow"),
         Demo("Randomizer", "css_uikit_demo_randomizer", "Two power reels, then the loadout of what they picked."),
         Demo("Randomizer, one reel", "css_uikit_demo_randomizer one"),
+        Demo("Randomizer, four reels", "css_uikit_demo_randomizer four"),
+        Demo("Randomizer, eight reels", "css_uikit_demo_randomizer eight", "The most a layout has: the reels narrow."),
         Demo("Randomizer, fast", "css_uikit_demo_randomizer fast"),
         Demo("Loadout, two powers", "css_uikit_demo_loadout two"),
         Demo("Loadout, three powers", "css_uikit_demo_loadout three", "The third with all eight facts."),

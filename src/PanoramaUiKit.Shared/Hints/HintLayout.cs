@@ -27,4 +27,10 @@ public sealed class HintLayout : UiLayout
 
     /// <summary><c>step-0</c>..<c>step-{Steps}</c> classes: the resolution of <see cref="HintOptions.Progress"/> is 1/Steps.</summary>
     public int Steps { get; init; } = 50;
+
+    /// <summary>
+    /// Longest timed bar the stylesheet has a duration for: <c>ds-1</c>..<c>ds-{MaxTimedSeconds*10}</c>, tenths of a
+    /// second, written by <c>python -m uikit durations</c>. A longer run starts as if it had this much left.
+    /// </summary>
+    public float MaxTimedSeconds { get; init; } = 60f;
 }

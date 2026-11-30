@@ -3,7 +3,7 @@ using PanoramaUiKit.Channels.Base;
 
 namespace PanoramaUiKit.Internal;
 
-/// <summary>Small parts several components draw the same way: a picture class and a pushed clip bar.</summary>
+/// <summary>Small parts several components draw the same way: a picture class and a pushed clip bar (timed bars: KeyedChannel).</summary>
 internal static class Fills
 {
     /// <summary><c>icon-&lt;name&gt;</c> on a <c>.uikit-icon</c> panel (uikit_icons.css); <c>hidden</c> without one.</summary>

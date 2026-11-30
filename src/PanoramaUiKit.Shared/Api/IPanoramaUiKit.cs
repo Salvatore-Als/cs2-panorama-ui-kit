@@ -133,13 +133,13 @@ public interface IPanoramaUiKit
     /// <summary>Sticky hints down the left or right edge: icon, title, badge, description, bar. Keyed, tick-friendly. Per player.</summary>
     IHintService Hints { get; }
 
-    /// <summary>Ability statuses at the bottom centre, no plate, two side by side: name, state, value, bar. Keyed, tick-friendly. Per player.</summary>
+    /// <summary>Ability statuses at the bottom centre, no plate, up to six, three per row: name, state, value, bar. Keyed, tick-friendly. Per player.</summary>
     IStatusService Status { get; }
 
     /// <summary>The powers a player has: a headline and entries with icon, badge, description and facts, centred; wide for a randomizer's result. Per player.</summary>
     ILoadoutService Loadout { get; }
 
-    /// <summary>One or two reels that shuffle their items and stop on the targets you give, with a callback. Per player.</summary>
+    /// <summary>One to eight reels that shuffle their items and stop on the targets you give, with a callback. Per player.</summary>
     IRandomizerService Randomizers { get; }
 
     /// <summary>A full-screen effect over the view: frozen, burning, knocked down, poisoned, or your own (a logo) as a custom effect. Per player.</summary>

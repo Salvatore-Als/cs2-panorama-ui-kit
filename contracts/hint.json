@@ -74,9 +74,11 @@
       "id": "h_{p}_{n}_fill",
       "required": false,
       "classes": [
-        "step-*"
+        "step-*",
+        "timed",
+        "ds-*"
       ],
-      "doc": "Fill of the bar, a `clip`: `step-N` of HintLayout.Steps."
+      "doc": "Fill of the bar, a `clip`: `step-N` of HintLayout.Steps. Pushed, the step follows the value. Timed (HintOptions.ProgressSeconds): `timed` snaps the start step in, `ds-N` (N tenths of a second, 1..600) sets the run, then the target's `step-N` lands and the client runs to it. The `ds-*` rules are written by `python -m uikit durations`."
     }
   ],
   "texts": [
@@ -107,6 +109,8 @@
     "step-0",
     "step-25",
     "step-50",
+    "ds-73",
+    "timed",
     "style-neutral",
     "style-info",
     "style-success",

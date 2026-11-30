@@ -17,7 +17,7 @@ internal sealed class StatusService(LayoutRegistry registry) : ComponentService<
         }
 
         StatusContent content = new(options.Title, options.State, options.Label, options.Value, options.Icon,
-            options.Progress, options.Seconds, options);
+            options.Progress, options.ProgressSeconds, options.ProgressTarget, options.Seconds, options);
         return WhenWarm(channel, player, row => row.Show(player, StatusChannel.Row, options.Key, content));
     }
 

@@ -3,9 +3,9 @@ using PanoramaUiKit.Shared.Common;
 namespace PanoramaUiKit.Shared.Randomizer;
 
 /// <summary>
-/// A randomizer: one or two reels side by side, joined by a +. Each scrolls a shuffle of its own items and stops on
-/// its <see cref="RandomizerReel.Target"/>, the right one a beat after the left one.
-/// <see cref="UiContent.Style"/> and <see cref="UiContent.Classes"/> go on <c>rz_screen</c>;
+/// A randomizer: one to eight reels side by side, joined by a +. Each scrolls a shuffle of its own items and stops on
+/// its <see cref="RandomizerReel.Target"/>, left to right, each a beat after the one before. The fewer reels, the
+/// wider they are. <see cref="UiContent.Style"/> and <see cref="UiContent.Classes"/> go on <c>rz_screen</c>;
 /// <see cref="UiContent.Texts"/> are written as <c>rz_&lt;key&gt;</c>.
 /// </summary>
 public sealed record RandomizerOptions : UiContent
@@ -19,15 +19,12 @@ public sealed record RandomizerOptions : UiContent
     /// <summary>Slot <c>{s:rz_kicker}</c>. Blank collapses it.</summary>
     public string? Kicker { get; init; }
 
-    /// <summary>The left reel, or the only one.</summary>
-    public required RandomizerReel Left { get; init; }
-
-    /// <summary>The right reel. Null: one reel, no +.</summary>
-    public RandomizerReel? Right { get; init; }
+    /// <summary>The reels, left to right: at least one, at most <see cref="RandomizerLayout.Reels"/> (8 by default).</summary>
+    public required IReadOnlyList<RandomizerReel> Reels { get; init; }
 
     /// <summary>
-    /// How long the left strip scrolls; the right one takes the next of <see cref="RandomizerLayout.Durations"/>
-    /// (2 to 10 seconds by default), so it stops after. Snaps to the nearest.
+    /// How long the first strip scrolls. Snaps to the nearest of <see cref="RandomizerLayout.Durations"/> (2 to 12 s by
+    /// half seconds); each next reel takes the next duration, so it stops half a second later.
     /// </summary>
     public float Seconds { get; init; } = 4f;
 

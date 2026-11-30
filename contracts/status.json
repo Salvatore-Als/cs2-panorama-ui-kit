@@ -1,11 +1,11 @@
 {
   "component": "status",
   "csharp": "StatusLayout / IStatusService",
-  "summary": "Ability status at the bottom centre, no plate: name, a coloured state (READY, VISIBLE), a label / value (CHARGES 2, TIME LEFT 1.9s) and an optional bar. Up to two side by side, so a second one costs no height. Keyed, rewritten in place: safe every tick.",
+  "summary": "Ability status at the bottom centre, no plate: name, a coloured state (READY, VISIBLE), a label / value (CHARGES 2, TIME LEFT 1.9s) and an optional bar, pushed or timed. Up to six, three side by side per row, the next row above. Keyed, rewritten in place: safe every tick.",
   "params": {
     "slots": {
-      "default": 2,
-      "doc": "Statuses side by side (StatusLayout.Slots). A new key on a full row pushes the oldest out."
+      "default": 6,
+      "doc": "Statuses (StatusLayout.Slots), three per row, the first row at the bottom. A new key on a full layout pushes the oldest out."
     }
   },
   "repeat": {
@@ -75,9 +75,11 @@
       "id": "st_{n}_fill",
       "required": false,
       "classes": [
-        "step-*"
+        "step-*",
+        "timed",
+        "ds-*"
       ],
-      "doc": "Fill of the bar, a `clip`: `step-N` of StatusLayout.Steps."
+      "doc": "Fill of the bar, a `clip`: `step-N` of StatusLayout.Steps. Pushed, the step follows the value. Timed (StatusOptions.ProgressSeconds): `timed` snaps the start step in, `ds-N` (N tenths of a second, 1..600) sets the run, then the target's `step-N` lands and the client runs to it. The `ds-*` rules are written by `python -m uikit durations`."
     }
   ],
   "texts": [
@@ -113,6 +115,8 @@
     "step-0",
     "step-25",
     "step-50",
+    "ds-73",
+    "timed",
     "style-neutral",
     "style-info",
     "style-success",

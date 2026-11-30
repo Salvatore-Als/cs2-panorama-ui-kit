@@ -64,9 +64,9 @@ python3 -m uikit check-all
 | [Comms](docs/components/comms.md)            | Radio transmission, villain face as a glitching hologram |
 | [Recap](docs/components/recap.md)            | End of match screen: placement, name and stat tiles |
 | [Hint](docs/components/hint.md)              | Sticky hints on an edge: icon, title, badge, bar |
-| [Ability status](docs/components/status.md)  | Ability state at the bottom centre, two side by side |
+| [Ability status](docs/components/status.md)  | Ability state at the bottom centre, up to six |
 | [Loadout](docs/components/loadout.md)        | Picked powers: icon tile, badge, description, facts |
-| [Randomizer](docs/components/randomizer.md)  | Two reels that stop on the targets you give      |
+| [Randomizer](docs/components/randomizer.md)  | Up to eight reels that stop on your targets      |
 
 
 Concepts shared by every component: [docs/components](docs/components/README.md#common-concepts).

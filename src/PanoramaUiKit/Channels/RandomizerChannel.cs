@@ -11,9 +11,9 @@ namespace PanoramaUiKit.Channels;
 ///
 /// The targets are the caller's; the reels are the show. Sequence:
 /// 1. each strip is a shuffle of its reel's items with the target on cell <see cref="RandomizerLayout.WinnerCell"/>,
-///    written a few cells at a time; the screen is shown once they are in;
-/// 2. after <see cref="RandomizerLayout.SpinDelaySeconds"/> "spin" goes on both strips: the stylesheet moves each
-///    onto its winner cell in one transition, the left over its "dur-N", the right over a longer one;
+///    written a few cells at a time; <c>reels-N</c> sizes the reels; the screen is shown once the cells are in;
+/// 2. after <see cref="RandomizerLayout.SpinDelaySeconds"/> "spin" goes on every strip: the stylesheet moves each
+///    onto its winner cell in one transition, over its "dur-N", each reel a longer one than the reel before;
 /// 3. as each strip stops its reel gets "done" and its winner cell "won"; once the last one has, the screen gets
 ///    "done", the title becomes the result title and the callback runs. It stays
 ///    <see cref="RandomizerOptions.HoldSeconds"/>, then leaves.
@@ -30,7 +30,10 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
     /// <summary>The strip has stopped on the client a moment after the server says so: ping, one tick.</summary>
     private const float StopMarginSeconds = 0.1f;
 
-    private sealed record Reel(string Code, RandomizerReel Spec, int[] Strip, int Seconds);
+    private sealed record Reel(int Index, RandomizerReel Spec, int[] Strip, float Seconds)
+    {
+        public string Id => $"rz_{Index}";
+    }
 
     internal sealed class Viewer : ViewerState
     {
@@ -43,6 +46,9 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
         /// <summary>The roll, until its callback has run.</summary>
         public RandomizerOptions? Pending { get; set; }
 
+        /// <summary>The reels of the roll that fit the layout, in order.</summary>
+        public IReadOnlyList<RandomizerReel> Shown { get; set; } = [];
+
         /// <summary>Runs the callback once. No-op when it already has.</summary>
         public void Deliver(bool interrupted)
         {
@@ -52,9 +58,8 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
             }
 
             Pending = null;
-            RandomizerItem left = options.Left.Items[options.Left.Target];
-            RandomizerItem? right = options.Right is { } reel ? reel.Items[reel.Target] : null;
-            options.OnResult?.Invoke(new RandomizerResult(Player, left, right, interrupted));
+            List<RandomizerItem> items = [.. Shown.Select(reel => reel.Items[reel.Target])];
+            options.OnResult?.Invoke(new RandomizerResult(Player, items, interrupted));
         }
 
         public override void Release()
@@ -101,6 +106,7 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
         UiHandle handle = viewer.NewHandle(player, () => Hide(player));
         viewer.Player = player;
         viewer.Pending = options;
+        viewer.Shown = [.. reels.Select(reel => reel.Spec)];
 
         Paint(player, viewer, options, reels);
 
@@ -111,27 +117,31 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
         return handle;
     }
 
-    /// <summary>The strips and durations, or null when a reel cannot be drawn.</summary>
+    /// <summary>The strips and durations, or null when there is no reel or one cannot be drawn.</summary>
     private List<Reel>? Reels(RandomizerOptions options)
     {
-        int left = NearestDuration(options.Seconds);
-        int right = _layout.Durations.Where(d => d > left).DefaultIfEmpty(left).Min();
+        List<RandomizerReel> specs = [.. options.Reels.Take(_layout.Reels)];
+        if (specs.Count == 0)
+        {
+            return null;
+        }
+
+        // Each reel takes the next duration, so they stop left to right; past the last, they share it.
+        List<float> durations = [.. _layout.Durations.Order()];
+        int first = durations.IndexOf(durations.MinBy(d => Math.Abs(d - options.Seconds)));
 
         List<Reel> reels = [];
-        foreach ((string code, RandomizerReel? spec, int seconds) in new[] { ("l", options.Left, left), ("r", options.Right, right) })
+        for (int i = 0; i < specs.Count; i++)
         {
-            if (spec == null)
-            {
-                continue;
-            }
-
+            RandomizerReel spec = specs[i];
             int[]? strip = RandomizerDraw.Strip(spec.Items.Count, spec.Target, _layout.Cells, _layout.WinnerCell, Random.Shared);
             if (strip == null)
             {
                 return null;
             }
 
-            reels.Add(new Reel(code, spec, strip, seconds));
+            float seconds = durations[Math.Min(first + i, durations.Count - 1)];
+            reels.Add(new Reel(i, spec, strip, seconds));
         }
 
         return reels;
@@ -174,17 +184,23 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
         client.OptionalText(player, "rz_title", options.Title);
         client.ExtraTexts(player, "rz", options.Texts);
         client.Group(player, ScreenId, "style", Names.StyleOrNeutral(options.Style));
+        client.Group(player, ScreenId, "reels", $"reels-{reels.Count}");
         client.FreeClasses(player, ScreenId, options.Classes);
 
-        bool hasRight = reels.Any(r => r.Code == "r");
-        client.Class(player, "rz_r", "hidden", !hasRight);
-        client.Class(player, "rz_join", "hidden", !hasRight);
+        for (int i = 0; i < _layout.Reels; i++)
+        {
+            bool used = i < reels.Count;
+            client.Class(player, $"rz_{i}", "hidden", !used);
+            if (i > 0)
+            {
+                client.Class(player, $"rz_{i}_join", "hidden", !used);
+            }
+        }
 
         foreach (Reel reel in reels)
         {
-            client.Class(player, $"rz_{reel.Code}", "hidden", false);
-            client.OptionalText(player, $"rz_{reel.Code}_label", reel.Spec.Label);
-            client.Group(player, $"rz_{reel.Code}_strip", "dur", $"dur-{reel.Seconds}");
+            client.OptionalText(player, $"{reel.Id}_label", reel.Spec.Label);
+            client.Group(player, $"{reel.Id}_strip", "dur", $"dur-{(int)Math.Round(reel.Seconds * 10f)}");
         }
     }
 
@@ -222,7 +238,7 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
         foreach ((Reel reel, int cell) in batch)
         {
             RandomizerItem item = reel.Spec.Items[reel.Strip[cell]];
-            string id = $"rz_{reel.Code}_cell_{cell}";
+            string id = $"{reel.Id}_cell_{cell}";
 
             client.Text(player, $"{id}_name", item.Name.Trim());
             Fills.Icon(player, client, $"{id}_icon", item.Icon);
@@ -241,10 +257,10 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
 
             foreach (Reel reel in reels)
             {
-                viewer.Client.Class(player, $"rz_{reel.Code}_strip", "spin", true);
+                viewer.Client.Class(player, $"{reel.Id}_strip", "spin", true);
             }
 
-            int last = reels.Max(r => r.Seconds);
+            float last = reels.Max(r => r.Seconds);
             foreach (Reel reel in reels)
             {
                 Reel stopping = reel;
@@ -259,8 +275,8 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
     {
         if (IsCurrent(player, viewer))
         {
-            viewer.Client.Class(player, $"rz_{reel.Code}", "done", true);
-            viewer.Client.Class(player, $"rz_{reel.Code}_cell_{_layout.WinnerCell}", "won", true);
+            viewer.Client.Class(player, reel.Id, "done", true);
+            viewer.Client.Class(player, $"{reel.Id}_cell_{_layout.WinnerCell}", "won", true);
         }
     }
 
@@ -287,5 +303,4 @@ internal sealed class RandomizerChannel : LayoutChannel<RandomizerChannel.Viewer
         viewer.Deliver(interrupted: false);
     }
 
-    private int NearestDuration(float seconds) => _layout.Durations.MinBy(d => Math.Abs(d - seconds));
 }

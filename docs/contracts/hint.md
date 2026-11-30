@@ -23,10 +23,10 @@ Placeholders: `{p}` = each of `placements`, `{n}` = each of `depth`.
 | `id="h_{p}_{n}_badge"` | panel | no | `empty` | Label of the badge on the right (READY, ACTIVE), `empty` when blank. |
 | `id="h_{p}_{n}_desc"` | panel | no | `empty` | Label of the description, `empty` when blank. |
 | `id="h_{p}_{n}_bar"` | panel | no | `hidden` | Track of the bar. `hidden` without a progress. |
-| `id="h_{p}_{n}_fill"` | panel | no | `step-*` | Fill of the bar, a `clip`: `step-N` of HintLayout.Steps. |
+| `id="h_{p}_{n}_fill"` | panel | no | `step-*`, `timed`, `ds-*` | Fill of the bar, a `clip`: `step-N` of HintLayout.Steps. Pushed, the step follows the value. Timed (HintOptions.ProgressSeconds): `timed` snaps the start step in, `ds-N` (N tenths of a second, 1..600) sets the run, then the target's `step-N` lands and the client runs to it. The `ds-*` rules are written by `python -m uikit durations`. |
 | `text="{s:h_{p}_{n}_title}"` | Label text | no | string | HintOptions.Title |
 | `text="{s:h_{p}_{n}_badge}"` | Label text | no | string | HintOptions.Badge |
 | `text="{s:h_{p}_{n}_desc}"` | Label text | no | string | HintOptions.Description |
 | `text="{s:h_{p}_{n}_<key>}"` | Label text | no | string | HintOptions.Texts[key] |
 
-Stylesheet should define: `.hidden`, `.step-0`, `.step-25`, `.step-50`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
+Stylesheet should define: `.hidden`, `.step-0`, `.step-25`, `.step-50`, `.ds-73`, `.timed`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.

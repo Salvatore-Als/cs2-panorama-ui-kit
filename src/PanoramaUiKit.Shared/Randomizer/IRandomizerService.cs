@@ -11,7 +11,7 @@ public interface IRandomizerService
     /// <summary>
     /// Plays the reels. A roll while one is running ends the first (its callback gets
     /// <see cref="RandomizerResult.Interrupted"/>) and starts the new one once the screen has left.
-    /// Returns a dead handle when a reel has no items or its target is not one of them.
+    /// Returns a dead handle when there is no reel, or a reel has no items or a target that is not one of them.
     /// </summary>
     IUiHandle Roll(CCSPlayerController player, RandomizerOptions options);
 

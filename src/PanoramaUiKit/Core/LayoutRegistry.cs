@@ -274,6 +274,7 @@ internal sealed class LayoutRegistry : IDisposable
             StatusLayout { Steps: < 1 } => "Steps must be at least 1",
             LoadoutLayout { Entries: < 1 } => "Entries must be at least 1",
             LoadoutLayout { Facts: < 0 } => "Facts cannot be negative",
+            RandomizerLayout { Reels: < 1 } => "Reels must be at least 1",
             RandomizerLayout { Cells: < 3 } => "Cells must be at least 3",
             RandomizerLayout { Durations.Count: 0 } => "no Durations",
             RandomizerLayout randomizer when randomizer.WinnerCell < 0 || randomizer.WinnerCell >= randomizer.Cells => "WinnerCell must be one of the Cells",

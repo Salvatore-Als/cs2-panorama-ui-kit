@@ -26,9 +26,9 @@
 | [Comms](comms.md) | Radio transmission, villain face as a glitching hologram | Per player or everyone |
 | [Recap](recap.md) | End of match screen: placement, name and stat tiles with icons | Per player |
 | [Hint](hint.md) | Sticky hints on the left or right edge: icon, title, badge, description, bar | Per player |
-| [Ability status](status.md) | Ability state at the bottom centre, no plate, two side by side | Per player |
+| [Ability status](status.md) | Ability state at the bottom centre, no plate, up to six | Per player |
 | [Loadout](loadout.md) | Picked powers, centred (or wide after a roll): icon tile, badge, description, up to 8 facts | Per player |
-| [Randomizer](randomizer.md) | Two reels that shuffle their lists and stop on your targets | Per player |
+| [Randomizer](randomizer.md) | Up to eight reels that shuffle their lists and stop on your targets | Per player |
 | [Minimap](minimap.md) | Map in a corner: zones (red / white), the player's arrow, markers, optional zoom on the player | Zones and marks for everyone, map per player |
 
 Open `previews/uikit_<component>.preview.html` in a browser for a rough look at each bundled layout.

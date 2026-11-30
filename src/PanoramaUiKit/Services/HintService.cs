@@ -24,7 +24,7 @@ internal sealed class HintService(LayoutRegistry registry) : ComponentService<Hi
         }
 
         HintContent content = new(options.Title, options.Badge, options.Description, options.Icon, options.Progress,
-            options.Seconds, options);
+            options.ProgressSeconds, options.ProgressTarget, options.Seconds, options);
         return WhenWarm(channel, player, hints => hints.Show(player, placement.Code(), options.Key, content));
     }
 

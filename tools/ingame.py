@@ -116,8 +116,10 @@ SAMPLES_BY: dict[str, dict[str, str | list[str]]] = {
     "hint": {"h_{p}_{n}_title": ["Téléportation derrière l'ennemi", "Dégâts augmentés", "Retour temporel", "Bouclier"],
              "h_{p}_{n}_badge": ["Prêt", "Actif", "4.2s", "2/3"],
              "h_{p}_{n}_desc": ["", "Dégâts augmentés de 98%", "Recharge en cours", "Absorbe le prochain coup"]},
-    "status": {"st_{n}_title": ["Retour temporel", "Invisibilité conditionnelle"], "st_{n}_state": ["Prêt", "Visible"],
-               "st_{n}_label": ["Charges", "Temps restant"], "st_{n}_value": ["2", "1.9s"]},
+    "status": {"st_{n}_title": ["Retour temporel", "Invisibilité", "Bouclier", "Sprint", "Vampire", "Radar"],
+               "st_{n}_state": ["Prêt", "Visible", "Actif", "Recharge", "Prêt", "Actif"],
+               "st_{n}_label": ["Charges", "Temps restant", "Points", "Prêt dans", "Charges", "Portée"],
+               "st_{n}_value": ["2", "1.9s", "40", "3.2s", "1", "30m"]},
     "loadout": {"ld_kicker": "Manche 3", "ld_title": "Deux pouvoirs verrouillés",
                 "ld_{e}_kicker": ["Pouvoir 01", "Pouvoir 02", "Pouvoir 03"],
                 "ld_{e}_title": ["Dieu du tonnerre", "Retour temporel", "Marche fantôme"],
@@ -127,17 +129,15 @@ SAMPLES_BY: dict[str, dict[str, str | list[str]]] = {
                                 "Invisible tant que tu restes immobile ou que tu marches"],
                 "ld_{e}_fact_{f}": ["Remonte 5.3s dans le passé", "Retours disponibles : 2", "Recharge : 20 s", "Charges : 1",
                                     "Silencieux", "Visible des alliés", "Casse au tir", "Dure 6 secondes"]},
-    "randomizer": {"rz_kicker": "Manche 3", "rz_title": "Tirage des pouvoirs", "rz_{p}_label": {"l": "Passif", "r": "Actif"},
-                   "rz_{p}_cell_{n}_name": {
-                       "l": ["Tête dure", "Dégâts augmentés", "Dieu du tonnerre", "Poumons d'acier", "Charognard", "Second souffle"],
-                       "r": ["Invisibilité totale", "Réanimation d'allié", "Retour temporel", "Téléportation", "Sprint", "Ralenti"]}},
+    "randomizer": {"rz_kicker": "Manche 3", "rz_title": "Tirage des pouvoirs", "rz_{p}_label": {'0': 'Passif 01', '1': 'Actif 02', '2': 'Passif 03', '3': 'Actif 04', '4': 'Passif 05', '5': 'Actif 06', '6': 'Passif 07', '7': 'Actif 08'},
+                   "rz_{p}_cell_{n}_name": {'0': ['Tête dure', 'Dégâts augmentés', 'Dieu du tonnerre', 'Colosse', 'Carapace', 'Vampire', 'Œil de lynx', 'Pas de velours'], '1': ['Réanimation', 'Retour temporel', 'Téléportation', 'Flash', 'Wallhack', 'Spider-Man', 'Demi-tour', 'Invisibilité totale'], '2': ['Dieu du tonnerre', 'Colosse', 'Carapace', 'Vampire', 'Œil de lynx', 'Pas de velours', 'Tête dure', 'Dégâts augmentés'], '3': ['Téléportation', 'Flash', 'Wallhack', 'Spider-Man', 'Demi-tour', 'Invisibilité totale', 'Réanimation', 'Retour temporel'], '4': ['Carapace', 'Vampire', 'Œil de lynx', 'Pas de velours', 'Tête dure', 'Dégâts augmentés', 'Dieu du tonnerre', 'Colosse'], '5': ['Wallhack', 'Spider-Man', 'Demi-tour', 'Invisibilité totale', 'Réanimation', 'Retour temporel', 'Téléportation', 'Flash'], '6': ['Œil de lynx', 'Pas de velours', 'Tête dure', 'Dégâts augmentés', 'Dieu du tonnerre', 'Colosse', 'Carapace', 'Vampire'], '7': ['Demi-tour', 'Invisibilité totale', 'Réanimation', 'Retour temporel', 'Téléportation', 'Flash', 'Wallhack', 'Spider-Man']}},
     "zone": {"zn_phase": "Phase 3", "zn_state": "Fermeture", "zn_timer": "1:24", "zn_info": "Zone sûre à 240 m",
              "zn_alert_kicker": "Alerte", "zn_alert_title": "La zone se referme", "zn_alert_desc": "Rejoins la zone sûre"},
 }
 
 # Pools: how many instances of a repeated panel show at first. Placements: which one shows first.
 POOL_SHOW = {"inventory": 6, "roulette": 61, "menu": 6, "panel": 6, "abilities": 5, "victory": 4, "recap": 4, "vote": 5,
-             "killfeed": 4, "card": 4, "minimap": 0, "action": 3, "toast": 3, "compass": 3, "hint": 3, "status": 2,
+             "killfeed": 4, "card": 4, "minimap": 0, "action": 3, "toast": 3, "compass": 3, "hint": 3, "status": 6,
              "loadout": 2, "randomizer": 20}
 DEFAULT_OPTIONS = ["neutral", "md", "sq"]
 """A class group with one of these options starts on it (style-neutral, size-md, cap-sq)."""
@@ -703,8 +703,9 @@ def text_specs(contract, params, component: str) -> list[dict]:
         for i, (cvar, values) in enumerate(concrete(contract, params, spec.var)):
             given = by.get(spec.var)
             if isinstance(given, dict):
-                # Keyed by placement: each reel (each side) its own texts.
-                given = next((given[v] for k, v in values.items() if isinstance(params[contract.repeat[k]], list) and v in given), None)
+                # Keyed by the first placeholder (a side, a reel): each its own texts.
+                first = next(iter(values.values()), None)
+                given = given.get(first)
             counters = [int(v) for k, v in values.items() if not isinstance(params[contract.repeat[k]], list)]
             index = counters[-1] if counters else i
             if isinstance(given, list):
@@ -717,6 +718,10 @@ def text_specs(contract, params, component: str) -> list[dict]:
         specs.append({"var": spec.var, "doc": spec.doc, "vars": vars_})
     return specs
 
+
+RZ_ICONS = (["helmet", "fist", "lightning", "muscle", "turtle_shell", "fangs", "cat_eye", "footstep_mute"],
+            ["ghost", "defibrillator", "rewind", "teleport", "lightning", "x_ray", "web", "rotate_360"])
+"""Randomizer cells: passive reels (even), active reels (odd)."""
 
 PRESETS: dict[str, list[list]] = {
     "compass": [["cp_strip", ["hd-110"], []], ["cp_pin_0", ["rel-26", "kind-zone"], []], ["cp_pin_1", ["rel-48", "kind-skull", "style-danger"], []],
@@ -734,18 +739,19 @@ PRESETS: dict[str, list[list]] = {
              *[[f"h_{p}_{n}", [style], []] for p in ("l", "r") for n, style in enumerate(["style-success", "style-warn", "style-info"])],
              *[[f"h_{p}_{n}_bar", ["hidden"], []] for p in ("l", "r") for n in (0, 1)]],
     "status": [["st_0", ["style-success"], []], ["st_0_icon", ["icon-rewind"], []], ["st_0_bar", ["hidden"], []],
-               ["st_1", ["style-warn", "has-bar"], []], ["st_1_icon", ["icon-ghost"], []]],
+               ["st_1", ["style-warn", "has-bar"], []], ["st_1_icon", ["icon-ghost"], []],
+               ["st_2", ["style-info"], []], ["st_2_icon", ["icon-shield"], []], ["st_2_bar", ["hidden"], []],
+               ["st_3", ["style-info", "has-bar"], []], ["st_3_icon", ["icon-speed"], []],
+               ["st_4", ["style-danger"], []], ["st_4_icon", ["icon-fangs"], []], ["st_4_bar", ["hidden"], []],
+               ["st_5", ["style-success"], []], ["st_5_icon", ["icon-radar"], []], ["st_5_bar", ["hidden"], []]],
     "loadout": [["ld_screen", ["style-info"], []], ["ld_0", ["style-info"], []], ["ld_1", ["style-info"], []],
                 ["ld_0_icon", ["icon-lightning"], []], ["ld_1_icon", ["icon-rewind"], []],
                 ["ld_0_fact_0", ["hidden"], []], ["ld_0_fact_1", ["hidden"], []]],
-    # Both reels at once (the page's switcher would show one), the frame in the screen's accent.
-    # The strips at their stop, so the cells before and after the frame show.
-    "randomizer": [["rz_screen", ["style-info"], []], ["rz_l", [], ["hidden"]], ["rz_r", [], ["hidden"]], ["rz_join", [], ["hidden"]],
-                   ["rz_l_strip", ["spin"], []], ["rz_r_strip", ["spin"], []],
-                   *[[f"rz_{p}_cell_{n}_icon", [f"icon-{name}"], ["hidden"]] for p, names in
-                     (("l", ["helmet", "fist", "lightning", "gas_mask", "backpack", "heart"]),
-                      ("r", ["ghost", "defibrillator", "rewind", "teleport", "speed", "hourglass"]))
-                     for n in range(20) for name in [names[n % 6]]]],
+    # Eight reels at their stop (the cells before and after the frame show), sized by reels-8.
+    "randomizer": [["rz_screen", ["style-info", "reels-8"], []],
+                   *[[f"rz_{p}_strip", ["spin"], []] for p in range(8)],
+                   *[[f"rz_{p}_cell_{n}_icon", [f"icon-{RZ_ICONS[p % 2][(n + p) % 8]}"], ["hidden"]]
+                     for p in range(8) for n in range(16)]],
     # The big map is interactive (MinimapLayout.Interactive): the mate, the loot and the boss are clickable.
     "uikit_bigmap": [["mm_mark_1", ["click"], []], ["mm_mark_2", ["click"], []], ["mm_mark_3", ["click"], []],
                      ["mm_frame", ["draw"], []]],
@@ -788,6 +794,13 @@ def build(path: Path, contracts: ContractSet) -> dict | None:
     start, axis = start_state(contract, params, panels, contract.component)
     base = re.sub(r"^uikit_(dark)_", "uikit_", path.stem)
     start += PRESETS.get(base, [])
+    # A preset picture replaces the one the pool cycling gave the panel, rather than sitting beside it.
+    picked = {(cid, cls.split("-")[0] + "-") for cid, add, _ in PRESETS.get(contract.component, []) for cls in add
+              if any(cls.startswith(prefix) for prefix in CYCLE)}
+    for entry in start:
+        preset_ids = {cid for cid, _ in picked}
+        if entry[0] in preset_ids and entry not in PRESETS.get(contract.component, []):
+            entry[1] = [cls for cls in entry[1] if (entry[0], cls.split("-")[0] + "-") not in picked]
     data = {"texts": specs, "panels": panels, "start": start, "axis": axis,
             "empties": [cvar for spec in specs for cvar, text in spec["vars"] if not text]}
     # The layout's anonymous root and the uikit_*_root wrapper start hidden in the file: shown here.

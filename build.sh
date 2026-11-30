@@ -79,6 +79,9 @@ package() {
 cd "$ROOT"
 
 if [[ $CHECKS -eq 1 ]]; then
+    step "Timed bar durations"
+    (cd tools && python3 -m uikit durations | sed 's|^|    |')
+
     step "Themes"
     python3 "$ROOT/tools/theme.py"
 

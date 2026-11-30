@@ -3,13 +3,15 @@ using PanoramaUiKit.Shared.Common;
 namespace PanoramaUiKit.Shared.Randomizer;
 
 /// <summary>
-/// Contract "randomizer": two reels <c>rz_l</c> and <c>rz_r</c> of <see cref="Cells"/> cells each. The stylesheet
-/// scrolls a strip far enough to bring cell <see cref="WinnerCell"/> into the frame, so those two numbers must be the
-/// ones the layout was built with (the <c>cells=</c> and <c>winner=</c> in its marker).
+/// Contract "randomizer": up to <see cref="Reels"/> reels <c>rz_0</c>..<c>rz_{Reels-1}</c> of <see cref="Cells"/> cells each.
+/// The stylesheet scrolls a strip far enough to bring cell <see cref="WinnerCell"/> into the frame, so those numbers
+/// must be the ones the layout was built with (the <c>reels=</c>, <c>cells=</c> and <c>winner=</c> in its marker).
 /// </summary>
 public sealed class RandomizerLayout : UiLayout
 {
-    public static readonly IReadOnlyList<int> DefaultDurations = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+    /// <summary>2 to 12 seconds by half seconds: the <c>dur-N</c> classes (N tenths) the bundled stylesheet has.</summary>
+    public static readonly IReadOnlyList<float> DefaultDurations =
+        [.. Enumerable.Range(4, 21).Select(half => half / 2f)];
 
     /// <summary>Exit default matches the bundled stylesheet's transition, plus a margin.</summary>
     public RandomizerLayout()
@@ -19,14 +21,20 @@ public sealed class RandomizerLayout : UiLayout
 
     public override string Component => "randomizer";
 
+    /// <summary>Reels the layout has. More in <see cref="RandomizerOptions.Reels"/> are dropped.</summary>
+    public int Reels { get; init; } = 8;
+
     /// <summary>Cells <c>rz_&lt;reel&gt;_cell_0</c>..<c>rz_&lt;reel&gt;_cell_{Cells-1}</c> on each strip.</summary>
-    public int Cells { get; init; } = 20;
+    public int Cells { get; init; } = 16;
 
     /// <summary>The cell a strip stops on. Always the target; the other cells are a shuffle of the reel's items.</summary>
-    public int WinnerCell { get; init; } = 16;
+    public int WinnerCell { get; init; } = 12;
 
-    /// <summary><c>dur-N</c> classes a strip knows. <see cref="RandomizerOptions.Seconds"/> snaps to the nearest.</summary>
-    public IReadOnlyList<int> Durations { get; init; } = DefaultDurations;
+    /// <summary>
+    /// Seconds a strip can scroll, each a <c>dur-N</c> class (N tenths). <see cref="RandomizerOptions.Seconds"/> snaps to
+    /// the nearest for the first reel; each next reel takes the next one, so they stop one after the other.
+    /// </summary>
+    public IReadOnlyList<float> Durations { get; init; } = DefaultDurations;
 
     /// <summary>Wait after <c>show</c> before the strips start: the entry transition plus a beat.</summary>
     public float SpinDelaySeconds { get; init; } = 0.5f;

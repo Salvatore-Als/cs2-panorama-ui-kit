@@ -1261,6 +1261,10 @@ def hint(
     )
 
 
+STATUS_PER_ROW = 3
+"""Statuses side by side on one row; more go on a row above."""
+
+
 def status(
     name: str,
     stylesheet: str,
@@ -1288,15 +1292,20 @@ def status(
 	</Panel>
 </Panel>"""
 
-    row = indent("\n".join(one(i) for i in range(slots)), 1)
+    # Rows of STATUS_PER_ROW, the first at the bottom: a row with nothing shown takes no height.
+    rows = []
+    for first in range(0, slots, STATUS_PER_ROW):
+        row = indent("\n".join(one(i) for i in range(first, min(slots, first + STATUS_PER_ROW))), 1)
+        rows.append('<Panel class="status-row" hittest="false">\n' + row + "</Panel>")
     return LayoutDocument(
         name=name,
         stylesheet=stylesheet,
         marker=contract.marker(params),
-        body='<Panel class="status-row" hittest="false">\n' + row + "</Panel>",
+        body='<Panel class="status-rows" hittest="false">\n' + indent("\n".join(rows), 1) + "</Panel>",
         description=(
-            f"Status: {slots} ability status(es) st_<n> side by side at the bottom centre, no plate.\n"
-            "Name, coloured state, label / value and a clip bar (step-N), every part optional."
+            f"Status: {slots} ability status(es) st_<n> at the bottom centre, no plate, {STATUS_PER_ROW} per row:\n"
+            "st_0.. on the bottom row, the next ones on a row above it.\n"
+            "Name, coloured state, label / value and a clip bar (step-N, or timed), every part optional."
         ),
         extra_stylesheets=("uikit_icons",),
     )
@@ -1376,14 +1385,14 @@ def randomizer(
     contract: Contract,
     params: dict[str, ParamValue],
 ) -> LayoutDocument:
-    reels = _codes(params, "reels")
+    reels = _count(params, "reels")
     cells = _count(params, "cells")
     winner = params["winner"]
     if not isinstance(winner, int) or not 0 <= winner < cells:
         raise ValueError(f"'winner' must be one of the {cells} cells (0..{cells - 1}), got {winner!r}")
 
-    def cell(place: str, i: int) -> str:
-        cell_id = f"rz_{place}_cell_{i}"
+    def cell(reel: int, i: int) -> str:
+        cell_id = f"rz_{reel}_cell_{i}"
         return f"""\
 <Panel id="{cell_id}" class="rz-cell" hittest="false">
 	<Panel class="rz-cell-accent" hittest="false" />
@@ -1391,24 +1400,31 @@ def randomizer(
 	<Label class="rz-cell-name" hittest="false" text="{{s:{cell_id}_name}}" />
 </Panel>"""
 
-    def reel(place: str) -> str:
-        strip = indent("\n".join(cell(place, i) for i in range(cells)), 3)
+    def one(reel: int) -> str:
+        strip = indent("\n".join(cell(reel, i) for i in range(cells)), 3)
         return f"""\
-<Panel id="rz_{place}" class="rz-reel rz-reel-{place} hidden" hittest="false">
-	<Label id="rz_{place}_label" class="rz-reel-label" hittest="false" text="{{s:rz_{place}_label}}" />
+<Panel id="rz_{reel}" class="rz-reel hidden" hittest="false">
+	<Label id="rz_{reel}_label" class="rz-reel-label" hittest="false" text="{{s:rz_{reel}_label}}" />
 	<Panel class="rz-window" hittest="false">
 		<Panel class="rz-frame" hittest="false" />
-		<Panel id="rz_{place}_strip" class="rz-strip" hittest="false">
+		<Panel id="rz_{reel}_strip" class="rz-strip" hittest="false">
 {strip}		</Panel>
 		<Panel class="rz-fade rz-fade-top" hittest="false" />
 		<Panel class="rz-fade rz-fade-bottom" hittest="false" />
 	</Panel>
 </Panel>"""
 
-    parts = [reel(reels[0])]
-    for place in reels[1:]:
-        parts.append('<Panel id="rz_join" class="rz-join" hittest="false">\n\t<Label class="rz-join-plus" hittest="false" text="+" />\n</Panel>')
-        parts.append(reel(place))
+    parts = []
+    for reel in range(reels):
+        if reel > 0:
+            parts.append(f'''<Panel id="rz_{reel}_join" class="rz-join hidden" hittest="false">
+	<Panel class="rz-join-line" hittest="false" />
+	<Panel class="rz-join-badge" hittest="false">
+		<Panel class="rz-join-bar rz-join-bar-h" hittest="false" />
+		<Panel class="rz-join-bar rz-join-bar-v" hittest="false" />
+	</Panel>
+</Panel>''')
+        parts.append(one(reel))
     row = indent("\n".join(parts), 2)
     body = f"""\
 <Panel id="rz_screen" class="rz-screen" hittest="false">
@@ -1426,8 +1442,9 @@ def randomizer(
         marker=contract.marker(params),
         body=body,
         description=(
-            f"Randomizer: {len(reels)} vertical reel(s) of {cells} cells; each strip stops on cell {winner}.\n"
-            '"spin" moves a strip, "dur-N" sets how long it takes; the right reel is given a longer one.'
+            f"Randomizer: up to {reels} vertical reel(s) rz_<n> of {cells} cells, joined by a +; each strip stops on cell {winner}.\n"
+            '"spin" moves a strip, "dur-N" (tenths) sets how long it takes; each reel is given a longer one than the last.\n'
+            '"reels-N" on rz_screen sizes the reels for how many are used.'
         ),
         extra_stylesheets=("uikit_icons",),
     )

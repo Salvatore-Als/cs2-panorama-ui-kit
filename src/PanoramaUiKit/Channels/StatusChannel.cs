@@ -14,20 +14,20 @@ internal sealed record StatusContent(
     string? Value,
     string? Icon,
     float? Progress,
+    float? ProgressSeconds,
+    float ProgressTarget,
     float Seconds,
-    UiContent Extras) : KeyedContent(Seconds, Extras);
+    UiContent Extras) : KeyedContent(Seconds, Extras, Progress, ProgressSeconds, ProgressTarget);
 
-/// <summary>Ability statuses on one status layout (contract "status"): one row, <c>st_&lt;n&gt;</c> left to right.</summary>
+/// <summary>Ability statuses on one status layout (contract "status"): <c>st_&lt;n&gt;</c> in show order, three per row.</summary>
 internal sealed class StatusChannel : KeyedChannel<StatusContent>
 {
     /// <summary>The row is the only group.</summary>
     public const string Row = "row";
 
-    private readonly int _steps;
-
-    public StatusChannel(BasePlugin plugin, StatusLayout layout) : base(plugin, layout, [Row], layout.Slots)
+    public StatusChannel(BasePlugin plugin, StatusLayout layout)
+        : base(plugin, layout, [Row], layout.Slots, layout.Steps, layout.MaxTimedSeconds)
     {
-        _steps = layout.Steps;
     }
 
     protected override string SlotId(string group, int index) => $"st_{index}";
@@ -39,7 +39,6 @@ internal sealed class StatusChannel : KeyedChannel<StatusContent>
         client.OptionalText(player, $"{id}_label", content.Label);
         client.OptionalText(player, $"{id}_value", content.Value);
         Fills.Icon(player, client, $"{id}_icon", content.Icon);
-        Fills.Bar(player, client, $"{id}_bar", $"{id}_fill", content.Progress, _steps);
         client.Class(player, id, "has-bar", content.Progress.HasValue);
 
         client.ExtraTexts(player, id, content.Extras.Texts);

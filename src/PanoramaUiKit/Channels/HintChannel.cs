@@ -13,18 +13,17 @@ internal sealed record HintContent(
     string? Description,
     string? Icon,
     float? Progress,
+    float? ProgressSeconds,
+    float ProgressTarget,
     float Seconds,
-    UiContent Extras) : KeyedContent(Seconds, Extras);
+    UiContent Extras) : KeyedContent(Seconds, Extras, Progress, ProgressSeconds, ProgressTarget);
 
 /// <summary>Sticky hints on one hint layout (contract "hint"): a stack per edge, <c>h_&lt;edge&gt;_&lt;n&gt;</c>.</summary>
 internal sealed class HintChannel : KeyedChannel<HintContent>
 {
-    private readonly int _steps;
-
     public HintChannel(BasePlugin plugin, HintLayout layout)
-        : base(plugin, layout, layout.Placements.Select(p => p.Code()).ToList(), layout.Depth)
+        : base(plugin, layout, layout.Placements.Select(p => p.Code()).ToList(), layout.Depth, layout.Steps, layout.MaxTimedSeconds)
     {
-        _steps = layout.Steps;
     }
 
     protected override string SlotId(string group, int index) => $"h_{group}_{index}";
@@ -35,7 +34,6 @@ internal sealed class HintChannel : KeyedChannel<HintContent>
         client.OptionalText(player, $"{id}_badge", content.Badge);
         client.OptionalText(player, $"{id}_desc", content.Description);
         Fills.Icon(player, client, $"{id}_icon", content.Icon);
-        Fills.Bar(player, client, $"{id}_bar", $"{id}_fill", content.Progress, _steps);
 
         client.ExtraTexts(player, id, content.Extras.Texts);
         client.Group(player, id, "style", Names.StyleOrNeutral(content.Extras.Style));

@@ -255,13 +255,13 @@ Placeholders: `{p}` = each of `placements`, `{n}` = each of `depth`.
 | `id="h_{p}_{n}_badge"` | panel | no | `empty` | Label of the badge on the right (READY, ACTIVE), `empty` when blank. |
 | `id="h_{p}_{n}_desc"` | panel | no | `empty` | Label of the description, `empty` when blank. |
 | `id="h_{p}_{n}_bar"` | panel | no | `hidden` | Track of the bar. `hidden` without a progress. |
-| `id="h_{p}_{n}_fill"` | panel | no | `step-*` | Fill of the bar, a `clip`: `step-N` of HintLayout.Steps. |
+| `id="h_{p}_{n}_fill"` | panel | no | `step-*`, `timed`, `ds-*` | Fill of the bar, a `clip`: `step-N` of HintLayout.Steps. Pushed, the step follows the value. Timed (HintOptions.ProgressSeconds): `timed` snaps the start step in, `ds-N` (N tenths of a second, 1..600) sets the run, then the target's `step-N` lands and the client runs to it. The `ds-*` rules are written by `python -m uikit durations`. |
 | `text="{s:h_{p}_{n}_title}"` | Label text | no | string | HintOptions.Title |
 | `text="{s:h_{p}_{n}_badge}"` | Label text | no | string | HintOptions.Badge |
 | `text="{s:h_{p}_{n}_desc}"` | Label text | no | string | HintOptions.Description |
 | `text="{s:h_{p}_{n}_<key>}"` | Label text | no | string | HintOptions.Texts[key] |
 
-Stylesheet should define: `.hidden`, `.step-0`, `.step-25`, `.step-50`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
+Stylesheet should define: `.hidden`, `.step-0`, `.step-25`, `.step-50`, `.ds-73`, `.timed`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
 
 ## inventory
 
@@ -562,29 +562,29 @@ Stylesheet should define: `.hidden`, `.timed`, `.up`, `.run`, `.step-0`, `.step-
 
 ## randomizer
 
-Two reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for. One reel works too. The result comes back in a callback.
+Up to eight reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for, one after the other. The reels narrow as there are more of them. The result comes back in a callback.
 
 C#: `RandomizerLayout / IRandomizerService`
 
-Marker: `<!-- uikit:randomizer reels=l,r cells=20 winner=16 -->`
+Marker: `<!-- uikit:randomizer reels=8 cells=16 winner=12 -->`
 
 Pool parameters (marker and C# layout descriptor must agree):
 
-- `reels` (default `l,r`): Reels the layout has (RandomizerLayout.Reels): l left, r right.
-- `cells` (default `20`): Cells per reel strip (RandomizerLayout.Cells).
-- `winner` (default `16`): The cell each strip stops on (RandomizerLayout.WinnerCell). The stylesheet's stop offset is built on it.
+- `reels` (default `8`): Reels rz_0..rz_{reels-1}, left to right (RandomizerLayout.Reels).
+- `cells` (default `16`): Cells per reel strip (RandomizerLayout.Cells).
+- `winner` (default `12`): The cell each strip stops on (RandomizerLayout.WinnerCell). The stylesheet's stop offset is built on it.
 
 Placeholders: `{p}` = each of `reels`, `{n}` = each of `cells`.
 
 | Element | Kind | Required | Kit writes | Meaning |
 |---|---|---|---|---|
-| `id="rz_screen"` | panel | yes | `show`, `done`, `style-*` | The whole thing. `show` brings it in, `done` once every reel has stopped. |
+| `id="rz_screen"` | panel | yes | `show`, `done`, `reels-*`, `style-*` | The whole thing. `show` brings it in, `done` once every reel has stopped. `reels-N` is how many reels are used: the stylesheet sizes them from it. |
 | `id="rz_kicker"` | panel | no | `empty` | Label above the title, `empty` when blank. |
 | `id="rz_title"` | panel | no | `empty` | Label of the title: RandomizerOptions.Title while rolling, ResultTitle once done. |
-| `id="rz_join"` | panel | no | `hidden` | The + between the reels. `hidden` with a single reel. |
-| `id="rz_{p}"` | panel | yes | `hidden`, `done` | One reel. `hidden` when unused, `done` once its strip has stopped. |
+| `id="rz_{p}"` | panel | yes | `hidden`, `done` | One reel, left to right. `hidden` when unused, `done` once its strip has stopped. |
+| `id="rz_{p}_join"` | panel | no | `hidden` | The + before the reel (none before rz_0). `hidden` with the reel. |
 | `id="rz_{p}_label"` | panel | no | `empty` | Caption over the reel, `empty` when blank. |
-| `id="rz_{p}_strip"` | panel | yes | `spin`, `dur-*` | The strip. `spin` moves it onto cell `winner` in one transition of `dur-N` seconds. |
+| `id="rz_{p}_strip"` | panel | yes | `spin`, `dur-*` | The strip. `spin` moves it onto cell `winner` in one transition of `dur-N` (N tenths of a second). |
 | `id="rz_{p}_cell_{n}"` | panel | yes | `style-*`, `won` | One cell. `won` on the winner cell once the reel is done. |
 | `id="rz_{p}_cell_{n}_icon"` | panel | no | `hidden`, `icon-*` | Cell picture, `icon-<name>`. `hidden` without one. |
 | `text="{s:rz_kicker}"` | Label text | no | string | RandomizerOptions.Kicker |
@@ -593,7 +593,7 @@ Placeholders: `{p}` = each of `reels`, `{n}` = each of `cells`.
 | `text="{s:rz_{p}_cell_{n}_name}"` | Label text | yes | string | RandomizerItem.Name |
 | `text="{s:rz_<key>}"` | Label text | no | string | RandomizerOptions.Texts[key] |
 
-Stylesheet should define: `.show`, `.done`, `.spin`, `.won`, `.hidden`, `.dur-2`, `.dur-4`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
+Stylesheet should define: `.show`, `.done`, `.spin`, `.won`, `.hidden`, `.dur-20`, `.dur-40`, `.reels-2`, `.reels-8`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
 
 ## recap
 
@@ -697,15 +697,15 @@ Stylesheet should define: `.hidden`, `.screamer`.
 
 ## status
 
-Ability status at the bottom centre, no plate: name, a coloured state (READY, VISIBLE), a label / value (CHARGES 2, TIME LEFT 1.9s) and an optional bar. Up to two side by side, so a second one costs no height. Keyed, rewritten in place: safe every tick.
+Ability status at the bottom centre, no plate: name, a coloured state (READY, VISIBLE), a label / value (CHARGES 2, TIME LEFT 1.9s) and an optional bar, pushed or timed. Up to six, three side by side per row, the next row above. Keyed, rewritten in place: safe every tick.
 
 C#: `StatusLayout / IStatusService`
 
-Marker: `<!-- uikit:status slots=2 -->`
+Marker: `<!-- uikit:status slots=6 -->`
 
 Pool parameters (marker and C# layout descriptor must agree):
 
-- `slots` (default `2`): Statuses side by side (StatusLayout.Slots). A new key on a full row pushes the oldest out.
+- `slots` (default `6`): Statuses (StatusLayout.Slots), three per row, the first row at the bottom. A new key on a full layout pushes the oldest out.
 
 Placeholders: `{n}` = each of `slots`.
 
@@ -718,14 +718,14 @@ Placeholders: `{n}` = each of `slots`.
 | `id="st_{n}_label"` | panel | no | `empty` | Label before the value (CHARGES), `empty` when blank. |
 | `id="st_{n}_value"` | panel | no | `empty` | Label of the value (2, 1.9s), `empty` when blank. |
 | `id="st_{n}_bar"` | panel | no | `hidden` | Track of the bar. `hidden` without a progress. |
-| `id="st_{n}_fill"` | panel | no | `step-*` | Fill of the bar, a `clip`: `step-N` of StatusLayout.Steps. |
+| `id="st_{n}_fill"` | panel | no | `step-*`, `timed`, `ds-*` | Fill of the bar, a `clip`: `step-N` of StatusLayout.Steps. Pushed, the step follows the value. Timed (StatusOptions.ProgressSeconds): `timed` snaps the start step in, `ds-N` (N tenths of a second, 1..600) sets the run, then the target's `step-N` lands and the client runs to it. The `ds-*` rules are written by `python -m uikit durations`. |
 | `text="{s:st_{n}_title}"` | Label text | no | string | StatusOptions.Title |
 | `text="{s:st_{n}_state}"` | Label text | no | string | StatusOptions.State |
 | `text="{s:st_{n}_label}"` | Label text | no | string | StatusOptions.Label |
 | `text="{s:st_{n}_value}"` | Label text | no | string | StatusOptions.Value |
 | `text="{s:st_{n}_<key>}"` | Label text | no | string | StatusOptions.Texts[key] |
 
-Stylesheet should define: `.hidden`, `.step-0`, `.step-25`, `.step-50`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
+Stylesheet should define: `.hidden`, `.step-0`, `.step-25`, `.step-50`, `.ds-73`, `.timed`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
 
 ## target
 
