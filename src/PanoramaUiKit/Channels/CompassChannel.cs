@@ -191,11 +191,12 @@ internal sealed class CompassChannel : LayoutChannel<CompassChannel.Viewer>
         client.FreeClasses(player, BarId, options.Classes);
         client.ExtraTexts(player, "cp", options.Texts);
 
-        float unwrapped = Unwrap(viewer.Heading, viewer.Unwrapped);
+        float unwrapped = Headings.Unwrap(viewer.Heading, viewer.Unwrapped, MinHeading, MaxHeading);
         viewer.Unwrapped = unwrapped;
         int step = (int)Math.Round((unwrapped - MinHeading) / StepDegrees);
         client.Group(player, StripId, "hd", $"hd-{step}");
-        client.Text(player, "cp_deg", ((int)Math.Round(viewer.Heading) % 360).ToString(CultureInfo.InvariantCulture));
+        client.Text(player, "cp_deg", ((int)Math.Round(viewer.Heading) % 360).ToString("000", CultureInfo.InvariantCulture));
+        client.Text(player, "cp_dir", CompassNames.Point16(viewer.Heading));
 
         for (int i = 0; i < _layout.Pins; i++)
         {
@@ -254,29 +255,6 @@ internal sealed class CompassChannel : LayoutChannel<CompassChannel.Viewer>
         client.Group(player, id, "kind", CompassNames.Class(Names.Token(pin.Kind) ?? CompassNames.Dot));
         client.Group(player, id, "style", Names.StyleOrNeutral(pin.Style));
         client.OptionalText(player, $"{id}_dist", distance);
-    }
-
-    /// <summary>
-    /// <paramref name="heading"/> (0..360) as the turn nearest to <paramref name="previous"/> that the strip can
-    /// show. With none in range, the heading itself: the strip jumps back once.
-    /// </summary>
-    private static float Unwrap(float heading, float? previous)
-    {
-        if (previous is not { } last)
-        {
-            return heading;
-        }
-
-        float best = heading;
-        foreach (float candidate in new[] { heading - 360f, heading + 360f })
-        {
-            if (candidate >= MinHeading && candidate <= MaxHeading && Math.Abs(candidate - last) < Math.Abs(best - last))
-            {
-                best = candidate;
-            }
-        }
-
-        return best;
     }
 
     private static string Distance(float units)

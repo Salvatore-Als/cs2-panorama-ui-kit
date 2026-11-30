@@ -41,6 +41,14 @@
     box-shadow: #00000099 0px 8px 30px 0px;
 }
 
+/* Under the map: the drawing hint, in the band below it. */
+.minimap .minimap-hint {
+    horizontal-align: center;
+    vertical-align: bottom;
+    margin-top: 0px;
+    margin-bottom: 104px;
+}
+
 /* Above the map: the map is centred, so the title gets the band over it. */
 .minimap .minimap-title {
     vertical-align: top;
@@ -106,6 +114,72 @@
 }
 
 .minimap-title.empty { visibility: collapse; }
+
+/*
+    Drawing (MinimapOptions.Draw, a big map with a drawing grid): `draw` on the frame shows a grid of invisible cell
+    buttons over the map and the player's trace, gold segments from click to click. Sizes and the d-DX-DY ladder:
+    GEOMETRY. Under the map, a small dark hint with the keys; its erase part is a button.
+*/
+.mm-draw { visibility: collapse; }
+.minimap.draw .mm-draw { visibility: visible; }
+
+.mm-draw-cells { flow-children: down; }
+.mm-draw-row { flow-children: right; }
+
+.mm-cell {
+    border-radius: 3px;
+    background-color: #ffffff00;
+    transition-property: background-color;
+    transition-duration: 0.08s;
+}
+
+.mm-cell:hover { background-color: #e0a24a2e; }
+
+.mm-seg-bar {
+    background-color: #e0a24a;
+    box-shadow: #000000b3 0px 0px 3px 0px;
+}
+
+.minimap-hint {
+    visibility: collapse;
+    horizontal-align: center;
+    margin-top: 6px;
+    flow-children: right;
+    padding: 5px 10px;
+    border-radius: 3px;
+    background-color: #000000b3;
+    border: 1px solid #ffffff14;
+}
+
+.minimap.draw .minimap-hint { visibility: visible; }
+
+.minimap-hint-clear {
+    flow-children: right;
+    margin-left: 6px;
+    border-radius: 2px;
+}
+
+.minimap-hint-clear:hover { background-color: #ffffff14; }
+
+/* The key, the kit's light chip; then what it does. */
+.minimap-hint-key {
+    vertical-align: center;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background-color: #f2f4f7;
+    font-family: Stratum2 Bold;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #12171e;
+}
+
+.minimap-hint-text {
+    vertical-align: center;
+    margin: 0px 8px 0px 6px;
+    font-size: 12px;
+    color: #f2f4f7;
+}
 
 /* Maps ----------------------------------------------------------------------- */
 
@@ -173,6 +247,11 @@
 
 /* Markers -------------------------------------------------------------------- */
 
+/* The marker's box: halo, icon and label inside it. Sized in the GEOMETRY block. */
+.mm-mark-btn {
+    overflow: noclip;
+}
+
 .mm-mark-icon {
     background-image: url( "s2r://panorama/images/custom_game/uikit/compass/dot.vsvg" );
     background-repeat: no-repeat;
@@ -216,6 +295,34 @@
 
 .mm-mark-label.empty { visibility: collapse; }
 
+/* Clickable (class click): a faint ring says "you can click this"; hovered, it lights up. */
+.mm-mark.click .mm-mark-halo {
+    visibility: visible;
+    border: 1px solid #f2f4f766;
+    background-color: #f2f4f714;
+    transform: scale3d( 1.0, 1.0, 1.0 );
+    transition-property: transform, background-color, border;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.mm-mark.click .mm-mark-btn:hover .mm-mark-halo {
+    border: 2px solid #f2f4f7;
+    background-color: #f2f4f733;
+    transform: scale3d( 1.35, 1.35, 1.0 );
+}
+
+.mm-mark.click .mm-mark-btn:hover .mm-mark-icon { brightness: 1.6; }
+
+.mm-mark.click .mm-mark-btn:hover .mm-mark-label {
+    font-size: 18px;
+    color: #ffffff;
+}
+
+.mm-mark.click .mm-mark-btn:active .mm-mark-halo {
+    transform: scale3d( 1.1, 1.1, 1.0 );
+}
+
 /* Kinds: picture, colour, stacking (markers are siblings, so z-index orders them). Sizes: GEOMETRY. */
 .mm-mark.kind-self { z-index: 60; }
 .mm-mark.kind-self .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/arrow.vsvg" ); wash-color: #ffd75e; }
@@ -233,6 +340,75 @@
 .mm-mark.kind-loot { z-index: 10; }
 .mm-mark.kind-loot .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/compass/crate.vsvg" ); wash-color: #e0a24a; }
 .mm-mark.kind-dot { z-index: 5; }
+
+/* MARKS:BEGIN */
+/* Written by tools/minimap_marks.py. Do not edit. */
+.mm-mark.kind-loot .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/crate.vsvg" ); }
+.mm-mark.kind-npc .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/npc.vsvg" ); }
+.mm-mark.kind-npc-boss .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/boss.vsvg" ); }
+.mm-mark.kind-crate-open { z-index: 9; }
+.mm-mark.kind-crate-open .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/crate_open.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-chest { z-index: 11; }
+.mm-mark.kind-chest .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/chest.vsvg" ); wash-color: #8847ff; }
+.mm-mark.kind-airdrop { z-index: 12; }
+.mm-mark.kind-airdrop .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/airdrop.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-supply { z-index: 10; }
+.mm-mark.kind-supply .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/supply.vsvg" ); wash-color: #9ccf4f; }
+.mm-mark.kind-weapon-crate { z-index: 10; }
+.mm-mark.kind-weapon-crate .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/weapon_crate.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-ammo-box { z-index: 9; }
+.mm-mark.kind-ammo-box .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/ammo_box.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-bag { z-index: 8; }
+.mm-mark.kind-bag .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/bag.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-coins { z-index: 8; }
+.mm-mark.kind-coins .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/coin_pile.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-skull { z-index: 21; }
+.mm-mark.kind-skull .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/skull.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-skull-crossbones { z-index: 21; }
+.mm-mark.kind-skull-crossbones .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/skull_crossbones.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-danger { z-index: 34; }
+.mm-mark.kind-danger .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/danger.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-explosion { z-index: 35; }
+.mm-mark.kind-explosion .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/explosion.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-biohazard { z-index: 34; }
+.mm-mark.kind-biohazard .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/biohazard.vsvg" ); wash-color: #9ccf4f; }
+.mm-mark.kind-fire { z-index: 34; }
+.mm-mark.kind-fire .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/fire.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-npc-zombie { z-index: 20; }
+.mm-mark.kind-npc-zombie .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/zombie.vsvg" ); wash-color: #9ccf4f; }
+.mm-mark.kind-npc-soldier { z-index: 22; }
+.mm-mark.kind-npc-soldier .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/soldier.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-npc-merchant { z-index: 18; }
+.mm-mark.kind-npc-merchant .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/merchant.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-npc-animal { z-index: 18; }
+.mm-mark.kind-npc-animal .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/animal.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-npc-robot { z-index: 22; }
+.mm-mark.kind-npc-robot .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/robot.vsvg" ); wash-color: #56a0dd; }
+.mm-mark.kind-npc-ghost { z-index: 19; }
+.mm-mark.kind-npc-ghost .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/ghost.vsvg" ); wash-color: #f2f4f7; }
+.mm-mark.kind-npc-guard { z-index: 24; }
+.mm-mark.kind-npc-guard .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/guard.vsvg" ); wash-color: #56a0dd; }
+.mm-mark.kind-flag { z-index: 38; }
+.mm-mark.kind-flag .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/flag.vsvg" ); wash-color: #f2f4f7; }
+.mm-mark.kind-target { z-index: 38; }
+.mm-mark.kind-target .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/target.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-exit { z-index: 16; }
+.mm-mark.kind-exit .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/exit.vsvg" ); wash-color: #9ccf4f; }
+.mm-mark.kind-house { z-index: 14; }
+.mm-mark.kind-house .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/house.vsvg" ); wash-color: #f2f4f7; }
+.mm-mark.kind-tent { z-index: 14; }
+.mm-mark.kind-tent .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/tent.vsvg" ); wash-color: #f2f4f7; }
+.mm-mark.kind-vehicle { z-index: 16; }
+.mm-mark.kind-vehicle .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/vehicle.vsvg" ); wash-color: #56a0dd; }
+.mm-mark.kind-helicopter { z-index: 26; }
+.mm-mark.kind-helicopter .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/helicopter.vsvg" ); wash-color: #56a0dd; }
+.mm-mark.kind-portal { z-index: 32; }
+.mm-mark.kind-portal .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/portal.vsvg" ); wash-color: #8847ff; }
+.mm-mark.kind-objective { z-index: 39; }
+.mm-mark.kind-objective .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/objective.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-question { z-index: 15; }
+.mm-mark.kind-question .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/question.vsvg" ); wash-color: #f2f4f7; }
+/* MARKS:END */
 
 
 /* Player arrows (MinimapOptions.SelfArrow, MinimapArrows): arrow-<name> on the frame. The icon turns with the view,
@@ -345,6 +521,7 @@
 }
 
 .mm-mark-icon { width: 32px; height: 32px; background-size: 20px 20px; }
+.mm-mark-btn { width: 32px; height: 32px; }
 .mm-mark.kind-self .mm-mark-icon { background-size: 78% 78%; }
 .mm-mark.kind-mate .mm-mark-icon { background-size: 22px 22px; }
 .mm-mark.kind-npc-boss .mm-mark-icon { background-size: 28px 28px; }
@@ -419,8 +596,8 @@
     transition-timing-function: linear;
 }
 
-/* Next: a ring as wide as two maps, scaled by r-N. Thick at full size so a small one keeps a border. */
-.mm-zone-next .mm-ring { width: 1536px; height: 1536px; border: 18px solid #f2f4f7cc; transform: scale3d( 0.0, 0.0, 1.0 ); }
+/* Next: a ring as wide as two maps, scaled by r-N; its border scales with it (Geometry.ring). */
+.mm-zone-next .mm-ring { width: 1536px; height: 1536px; border: 7px solid #f2f4f7cc; transform: scale3d( 0.0, 0.0, 1.0 ); }
 
 /* Current: a circle of the zone's radius plus a 1152px border, the veil; sized, not scaled. */
 .mm-zone-cur .mm-ring { width: 2304px; height: 2304px; border: 1152px solid #c8281a59; transition-duration: 0.0s; }
@@ -5041,45 +5218,1657 @@
 .mm-pan-y.py-765 { transform: translateY( -382px ); }
 .mm-pan-y.py-766 { transform: translateY( -382px ); }
 .mm-pan-y.py-767 { transform: translateY( -384px ); }
-/* GEOMETRY:END */
 
-/* Heading: rot-N, 10 degrees a step. ------------------------------------------ */
-.mm-mark-icon.rot-0 { transform: rotateZ( 0deg ); }
-.mm-mark-icon.rot-1 { transform: rotateZ( 10deg ); }
-.mm-mark-icon.rot-2 { transform: rotateZ( 20deg ); }
-.mm-mark-icon.rot-3 { transform: rotateZ( 30deg ); }
-.mm-mark-icon.rot-4 { transform: rotateZ( 40deg ); }
-.mm-mark-icon.rot-5 { transform: rotateZ( 50deg ); }
-.mm-mark-icon.rot-6 { transform: rotateZ( 60deg ); }
-.mm-mark-icon.rot-7 { transform: rotateZ( 70deg ); }
-.mm-mark-icon.rot-8 { transform: rotateZ( 80deg ); }
-.mm-mark-icon.rot-9 { transform: rotateZ( 90deg ); }
-.mm-mark-icon.rot-10 { transform: rotateZ( 100deg ); }
-.mm-mark-icon.rot-11 { transform: rotateZ( 110deg ); }
-.mm-mark-icon.rot-12 { transform: rotateZ( 120deg ); }
-.mm-mark-icon.rot-13 { transform: rotateZ( 130deg ); }
-.mm-mark-icon.rot-14 { transform: rotateZ( 140deg ); }
-.mm-mark-icon.rot-15 { transform: rotateZ( 150deg ); }
-.mm-mark-icon.rot-16 { transform: rotateZ( 160deg ); }
-.mm-mark-icon.rot-17 { transform: rotateZ( 170deg ); }
-.mm-mark-icon.rot-18 { transform: rotateZ( 180deg ); }
-.mm-mark-icon.rot-19 { transform: rotateZ( 190deg ); }
-.mm-mark-icon.rot-20 { transform: rotateZ( 200deg ); }
-.mm-mark-icon.rot-21 { transform: rotateZ( 210deg ); }
-.mm-mark-icon.rot-22 { transform: rotateZ( 220deg ); }
-.mm-mark-icon.rot-23 { transform: rotateZ( 230deg ); }
-.mm-mark-icon.rot-24 { transform: rotateZ( 240deg ); }
-.mm-mark-icon.rot-25 { transform: rotateZ( 250deg ); }
-.mm-mark-icon.rot-26 { transform: rotateZ( 260deg ); }
-.mm-mark-icon.rot-27 { transform: rotateZ( 270deg ); }
-.mm-mark-icon.rot-28 { transform: rotateZ( 280deg ); }
-.mm-mark-icon.rot-29 { transform: rotateZ( 290deg ); }
-.mm-mark-icon.rot-30 { transform: rotateZ( 300deg ); }
-.mm-mark-icon.rot-31 { transform: rotateZ( 310deg ); }
-.mm-mark-icon.rot-32 { transform: rotateZ( 320deg ); }
-.mm-mark-icon.rot-33 { transform: rotateZ( 330deg ); }
-.mm-mark-icon.rot-34 { transform: rotateZ( 340deg ); }
-.mm-mark-icon.rot-35 { transform: rotateZ( 350deg ); }
+/* Heading: rot-N = 2.5*N-180 degrees clockwise from north, gliding like the markers. */
+.mm-mark-icon { transition-property: transform; transition-duration: 0.1s; transition-timing-function: linear; }
+.mm-mark-icon.rot-0 { transform: rotateZ( -180deg ); }
+.mm-mark-icon.rot-1 { transform: rotateZ( -177.5deg ); }
+.mm-mark-icon.rot-2 { transform: rotateZ( -175deg ); }
+.mm-mark-icon.rot-3 { transform: rotateZ( -172.5deg ); }
+.mm-mark-icon.rot-4 { transform: rotateZ( -170deg ); }
+.mm-mark-icon.rot-5 { transform: rotateZ( -167.5deg ); }
+.mm-mark-icon.rot-6 { transform: rotateZ( -165deg ); }
+.mm-mark-icon.rot-7 { transform: rotateZ( -162.5deg ); }
+.mm-mark-icon.rot-8 { transform: rotateZ( -160deg ); }
+.mm-mark-icon.rot-9 { transform: rotateZ( -157.5deg ); }
+.mm-mark-icon.rot-10 { transform: rotateZ( -155deg ); }
+.mm-mark-icon.rot-11 { transform: rotateZ( -152.5deg ); }
+.mm-mark-icon.rot-12 { transform: rotateZ( -150deg ); }
+.mm-mark-icon.rot-13 { transform: rotateZ( -147.5deg ); }
+.mm-mark-icon.rot-14 { transform: rotateZ( -145deg ); }
+.mm-mark-icon.rot-15 { transform: rotateZ( -142.5deg ); }
+.mm-mark-icon.rot-16 { transform: rotateZ( -140deg ); }
+.mm-mark-icon.rot-17 { transform: rotateZ( -137.5deg ); }
+.mm-mark-icon.rot-18 { transform: rotateZ( -135deg ); }
+.mm-mark-icon.rot-19 { transform: rotateZ( -132.5deg ); }
+.mm-mark-icon.rot-20 { transform: rotateZ( -130deg ); }
+.mm-mark-icon.rot-21 { transform: rotateZ( -127.5deg ); }
+.mm-mark-icon.rot-22 { transform: rotateZ( -125deg ); }
+.mm-mark-icon.rot-23 { transform: rotateZ( -122.5deg ); }
+.mm-mark-icon.rot-24 { transform: rotateZ( -120deg ); }
+.mm-mark-icon.rot-25 { transform: rotateZ( -117.5deg ); }
+.mm-mark-icon.rot-26 { transform: rotateZ( -115deg ); }
+.mm-mark-icon.rot-27 { transform: rotateZ( -112.5deg ); }
+.mm-mark-icon.rot-28 { transform: rotateZ( -110deg ); }
+.mm-mark-icon.rot-29 { transform: rotateZ( -107.5deg ); }
+.mm-mark-icon.rot-30 { transform: rotateZ( -105deg ); }
+.mm-mark-icon.rot-31 { transform: rotateZ( -102.5deg ); }
+.mm-mark-icon.rot-32 { transform: rotateZ( -100deg ); }
+.mm-mark-icon.rot-33 { transform: rotateZ( -97.5deg ); }
+.mm-mark-icon.rot-34 { transform: rotateZ( -95deg ); }
+.mm-mark-icon.rot-35 { transform: rotateZ( -92.5deg ); }
+.mm-mark-icon.rot-36 { transform: rotateZ( -90deg ); }
+.mm-mark-icon.rot-37 { transform: rotateZ( -87.5deg ); }
+.mm-mark-icon.rot-38 { transform: rotateZ( -85deg ); }
+.mm-mark-icon.rot-39 { transform: rotateZ( -82.5deg ); }
+.mm-mark-icon.rot-40 { transform: rotateZ( -80deg ); }
+.mm-mark-icon.rot-41 { transform: rotateZ( -77.5deg ); }
+.mm-mark-icon.rot-42 { transform: rotateZ( -75deg ); }
+.mm-mark-icon.rot-43 { transform: rotateZ( -72.5deg ); }
+.mm-mark-icon.rot-44 { transform: rotateZ( -70deg ); }
+.mm-mark-icon.rot-45 { transform: rotateZ( -67.5deg ); }
+.mm-mark-icon.rot-46 { transform: rotateZ( -65deg ); }
+.mm-mark-icon.rot-47 { transform: rotateZ( -62.5deg ); }
+.mm-mark-icon.rot-48 { transform: rotateZ( -60deg ); }
+.mm-mark-icon.rot-49 { transform: rotateZ( -57.5deg ); }
+.mm-mark-icon.rot-50 { transform: rotateZ( -55deg ); }
+.mm-mark-icon.rot-51 { transform: rotateZ( -52.5deg ); }
+.mm-mark-icon.rot-52 { transform: rotateZ( -50deg ); }
+.mm-mark-icon.rot-53 { transform: rotateZ( -47.5deg ); }
+.mm-mark-icon.rot-54 { transform: rotateZ( -45deg ); }
+.mm-mark-icon.rot-55 { transform: rotateZ( -42.5deg ); }
+.mm-mark-icon.rot-56 { transform: rotateZ( -40deg ); }
+.mm-mark-icon.rot-57 { transform: rotateZ( -37.5deg ); }
+.mm-mark-icon.rot-58 { transform: rotateZ( -35deg ); }
+.mm-mark-icon.rot-59 { transform: rotateZ( -32.5deg ); }
+.mm-mark-icon.rot-60 { transform: rotateZ( -30deg ); }
+.mm-mark-icon.rot-61 { transform: rotateZ( -27.5deg ); }
+.mm-mark-icon.rot-62 { transform: rotateZ( -25deg ); }
+.mm-mark-icon.rot-63 { transform: rotateZ( -22.5deg ); }
+.mm-mark-icon.rot-64 { transform: rotateZ( -20deg ); }
+.mm-mark-icon.rot-65 { transform: rotateZ( -17.5deg ); }
+.mm-mark-icon.rot-66 { transform: rotateZ( -15deg ); }
+.mm-mark-icon.rot-67 { transform: rotateZ( -12.5deg ); }
+.mm-mark-icon.rot-68 { transform: rotateZ( -10deg ); }
+.mm-mark-icon.rot-69 { transform: rotateZ( -7.5deg ); }
+.mm-mark-icon.rot-70 { transform: rotateZ( -5deg ); }
+.mm-mark-icon.rot-71 { transform: rotateZ( -2.5deg ); }
+.mm-mark-icon.rot-72 { transform: rotateZ( 0deg ); }
+.mm-mark-icon.rot-73 { transform: rotateZ( 2.5deg ); }
+.mm-mark-icon.rot-74 { transform: rotateZ( 5deg ); }
+.mm-mark-icon.rot-75 { transform: rotateZ( 7.5deg ); }
+.mm-mark-icon.rot-76 { transform: rotateZ( 10deg ); }
+.mm-mark-icon.rot-77 { transform: rotateZ( 12.5deg ); }
+.mm-mark-icon.rot-78 { transform: rotateZ( 15deg ); }
+.mm-mark-icon.rot-79 { transform: rotateZ( 17.5deg ); }
+.mm-mark-icon.rot-80 { transform: rotateZ( 20deg ); }
+.mm-mark-icon.rot-81 { transform: rotateZ( 22.5deg ); }
+.mm-mark-icon.rot-82 { transform: rotateZ( 25deg ); }
+.mm-mark-icon.rot-83 { transform: rotateZ( 27.5deg ); }
+.mm-mark-icon.rot-84 { transform: rotateZ( 30deg ); }
+.mm-mark-icon.rot-85 { transform: rotateZ( 32.5deg ); }
+.mm-mark-icon.rot-86 { transform: rotateZ( 35deg ); }
+.mm-mark-icon.rot-87 { transform: rotateZ( 37.5deg ); }
+.mm-mark-icon.rot-88 { transform: rotateZ( 40deg ); }
+.mm-mark-icon.rot-89 { transform: rotateZ( 42.5deg ); }
+.mm-mark-icon.rot-90 { transform: rotateZ( 45deg ); }
+.mm-mark-icon.rot-91 { transform: rotateZ( 47.5deg ); }
+.mm-mark-icon.rot-92 { transform: rotateZ( 50deg ); }
+.mm-mark-icon.rot-93 { transform: rotateZ( 52.5deg ); }
+.mm-mark-icon.rot-94 { transform: rotateZ( 55deg ); }
+.mm-mark-icon.rot-95 { transform: rotateZ( 57.5deg ); }
+.mm-mark-icon.rot-96 { transform: rotateZ( 60deg ); }
+.mm-mark-icon.rot-97 { transform: rotateZ( 62.5deg ); }
+.mm-mark-icon.rot-98 { transform: rotateZ( 65deg ); }
+.mm-mark-icon.rot-99 { transform: rotateZ( 67.5deg ); }
+.mm-mark-icon.rot-100 { transform: rotateZ( 70deg ); }
+.mm-mark-icon.rot-101 { transform: rotateZ( 72.5deg ); }
+.mm-mark-icon.rot-102 { transform: rotateZ( 75deg ); }
+.mm-mark-icon.rot-103 { transform: rotateZ( 77.5deg ); }
+.mm-mark-icon.rot-104 { transform: rotateZ( 80deg ); }
+.mm-mark-icon.rot-105 { transform: rotateZ( 82.5deg ); }
+.mm-mark-icon.rot-106 { transform: rotateZ( 85deg ); }
+.mm-mark-icon.rot-107 { transform: rotateZ( 87.5deg ); }
+.mm-mark-icon.rot-108 { transform: rotateZ( 90deg ); }
+.mm-mark-icon.rot-109 { transform: rotateZ( 92.5deg ); }
+.mm-mark-icon.rot-110 { transform: rotateZ( 95deg ); }
+.mm-mark-icon.rot-111 { transform: rotateZ( 97.5deg ); }
+.mm-mark-icon.rot-112 { transform: rotateZ( 100deg ); }
+.mm-mark-icon.rot-113 { transform: rotateZ( 102.5deg ); }
+.mm-mark-icon.rot-114 { transform: rotateZ( 105deg ); }
+.mm-mark-icon.rot-115 { transform: rotateZ( 107.5deg ); }
+.mm-mark-icon.rot-116 { transform: rotateZ( 110deg ); }
+.mm-mark-icon.rot-117 { transform: rotateZ( 112.5deg ); }
+.mm-mark-icon.rot-118 { transform: rotateZ( 115deg ); }
+.mm-mark-icon.rot-119 { transform: rotateZ( 117.5deg ); }
+.mm-mark-icon.rot-120 { transform: rotateZ( 120deg ); }
+.mm-mark-icon.rot-121 { transform: rotateZ( 122.5deg ); }
+.mm-mark-icon.rot-122 { transform: rotateZ( 125deg ); }
+.mm-mark-icon.rot-123 { transform: rotateZ( 127.5deg ); }
+.mm-mark-icon.rot-124 { transform: rotateZ( 130deg ); }
+.mm-mark-icon.rot-125 { transform: rotateZ( 132.5deg ); }
+.mm-mark-icon.rot-126 { transform: rotateZ( 135deg ); }
+.mm-mark-icon.rot-127 { transform: rotateZ( 137.5deg ); }
+.mm-mark-icon.rot-128 { transform: rotateZ( 140deg ); }
+.mm-mark-icon.rot-129 { transform: rotateZ( 142.5deg ); }
+.mm-mark-icon.rot-130 { transform: rotateZ( 145deg ); }
+.mm-mark-icon.rot-131 { transform: rotateZ( 147.5deg ); }
+.mm-mark-icon.rot-132 { transform: rotateZ( 150deg ); }
+.mm-mark-icon.rot-133 { transform: rotateZ( 152.5deg ); }
+.mm-mark-icon.rot-134 { transform: rotateZ( 155deg ); }
+.mm-mark-icon.rot-135 { transform: rotateZ( 157.5deg ); }
+.mm-mark-icon.rot-136 { transform: rotateZ( 160deg ); }
+.mm-mark-icon.rot-137 { transform: rotateZ( 162.5deg ); }
+.mm-mark-icon.rot-138 { transform: rotateZ( 165deg ); }
+.mm-mark-icon.rot-139 { transform: rotateZ( 167.5deg ); }
+.mm-mark-icon.rot-140 { transform: rotateZ( 170deg ); }
+.mm-mark-icon.rot-141 { transform: rotateZ( 172.5deg ); }
+.mm-mark-icon.rot-142 { transform: rotateZ( 175deg ); }
+.mm-mark-icon.rot-143 { transform: rotateZ( 177.5deg ); }
+.mm-mark-icon.rot-144 { transform: rotateZ( 180deg ); }
+.mm-mark-icon.rot-145 { transform: rotateZ( 182.5deg ); }
+.mm-mark-icon.rot-146 { transform: rotateZ( 185deg ); }
+.mm-mark-icon.rot-147 { transform: rotateZ( 187.5deg ); }
+.mm-mark-icon.rot-148 { transform: rotateZ( 190deg ); }
+.mm-mark-icon.rot-149 { transform: rotateZ( 192.5deg ); }
+.mm-mark-icon.rot-150 { transform: rotateZ( 195deg ); }
+.mm-mark-icon.rot-151 { transform: rotateZ( 197.5deg ); }
+.mm-mark-icon.rot-152 { transform: rotateZ( 200deg ); }
+.mm-mark-icon.rot-153 { transform: rotateZ( 202.5deg ); }
+.mm-mark-icon.rot-154 { transform: rotateZ( 205deg ); }
+.mm-mark-icon.rot-155 { transform: rotateZ( 207.5deg ); }
+.mm-mark-icon.rot-156 { transform: rotateZ( 210deg ); }
+.mm-mark-icon.rot-157 { transform: rotateZ( 212.5deg ); }
+.mm-mark-icon.rot-158 { transform: rotateZ( 215deg ); }
+.mm-mark-icon.rot-159 { transform: rotateZ( 217.5deg ); }
+.mm-mark-icon.rot-160 { transform: rotateZ( 220deg ); }
+.mm-mark-icon.rot-161 { transform: rotateZ( 222.5deg ); }
+.mm-mark-icon.rot-162 { transform: rotateZ( 225deg ); }
+.mm-mark-icon.rot-163 { transform: rotateZ( 227.5deg ); }
+.mm-mark-icon.rot-164 { transform: rotateZ( 230deg ); }
+.mm-mark-icon.rot-165 { transform: rotateZ( 232.5deg ); }
+.mm-mark-icon.rot-166 { transform: rotateZ( 235deg ); }
+.mm-mark-icon.rot-167 { transform: rotateZ( 237.5deg ); }
+.mm-mark-icon.rot-168 { transform: rotateZ( 240deg ); }
+.mm-mark-icon.rot-169 { transform: rotateZ( 242.5deg ); }
+.mm-mark-icon.rot-170 { transform: rotateZ( 245deg ); }
+.mm-mark-icon.rot-171 { transform: rotateZ( 247.5deg ); }
+.mm-mark-icon.rot-172 { transform: rotateZ( 250deg ); }
+.mm-mark-icon.rot-173 { transform: rotateZ( 252.5deg ); }
+.mm-mark-icon.rot-174 { transform: rotateZ( 255deg ); }
+.mm-mark-icon.rot-175 { transform: rotateZ( 257.5deg ); }
+.mm-mark-icon.rot-176 { transform: rotateZ( 260deg ); }
+.mm-mark-icon.rot-177 { transform: rotateZ( 262.5deg ); }
+.mm-mark-icon.rot-178 { transform: rotateZ( 265deg ); }
+.mm-mark-icon.rot-179 { transform: rotateZ( 267.5deg ); }
+.mm-mark-icon.rot-180 { transform: rotateZ( 270deg ); }
+.mm-mark-icon.rot-181 { transform: rotateZ( 272.5deg ); }
+.mm-mark-icon.rot-182 { transform: rotateZ( 275deg ); }
+.mm-mark-icon.rot-183 { transform: rotateZ( 277.5deg ); }
+.mm-mark-icon.rot-184 { transform: rotateZ( 280deg ); }
+.mm-mark-icon.rot-185 { transform: rotateZ( 282.5deg ); }
+.mm-mark-icon.rot-186 { transform: rotateZ( 285deg ); }
+.mm-mark-icon.rot-187 { transform: rotateZ( 287.5deg ); }
+.mm-mark-icon.rot-188 { transform: rotateZ( 290deg ); }
+.mm-mark-icon.rot-189 { transform: rotateZ( 292.5deg ); }
+.mm-mark-icon.rot-190 { transform: rotateZ( 295deg ); }
+.mm-mark-icon.rot-191 { transform: rotateZ( 297.5deg ); }
+.mm-mark-icon.rot-192 { transform: rotateZ( 300deg ); }
+.mm-mark-icon.rot-193 { transform: rotateZ( 302.5deg ); }
+.mm-mark-icon.rot-194 { transform: rotateZ( 305deg ); }
+.mm-mark-icon.rot-195 { transform: rotateZ( 307.5deg ); }
+.mm-mark-icon.rot-196 { transform: rotateZ( 310deg ); }
+.mm-mark-icon.rot-197 { transform: rotateZ( 312.5deg ); }
+.mm-mark-icon.rot-198 { transform: rotateZ( 315deg ); }
+.mm-mark-icon.rot-199 { transform: rotateZ( 317.5deg ); }
+.mm-mark-icon.rot-200 { transform: rotateZ( 320deg ); }
+.mm-mark-icon.rot-201 { transform: rotateZ( 322.5deg ); }
+.mm-mark-icon.rot-202 { transform: rotateZ( 325deg ); }
+.mm-mark-icon.rot-203 { transform: rotateZ( 327.5deg ); }
+.mm-mark-icon.rot-204 { transform: rotateZ( 330deg ); }
+.mm-mark-icon.rot-205 { transform: rotateZ( 332.5deg ); }
+.mm-mark-icon.rot-206 { transform: rotateZ( 335deg ); }
+.mm-mark-icon.rot-207 { transform: rotateZ( 337.5deg ); }
+.mm-mark-icon.rot-208 { transform: rotateZ( 340deg ); }
+.mm-mark-icon.rot-209 { transform: rotateZ( 342.5deg ); }
+.mm-mark-icon.rot-210 { transform: rotateZ( 345deg ); }
+.mm-mark-icon.rot-211 { transform: rotateZ( 347.5deg ); }
+.mm-mark-icon.rot-212 { transform: rotateZ( 350deg ); }
+.mm-mark-icon.rot-213 { transform: rotateZ( 352.5deg ); }
+.mm-mark-icon.rot-214 { transform: rotateZ( 355deg ); }
+.mm-mark-icon.rot-215 { transform: rotateZ( 357.5deg ); }
+.mm-mark-icon.rot-216 { transform: rotateZ( 360deg ); }
+.mm-mark-icon.rot-217 { transform: rotateZ( 362.5deg ); }
+.mm-mark-icon.rot-218 { transform: rotateZ( 365deg ); }
+.mm-mark-icon.rot-219 { transform: rotateZ( 367.5deg ); }
+.mm-mark-icon.rot-220 { transform: rotateZ( 370deg ); }
+.mm-mark-icon.rot-221 { transform: rotateZ( 372.5deg ); }
+.mm-mark-icon.rot-222 { transform: rotateZ( 375deg ); }
+.mm-mark-icon.rot-223 { transform: rotateZ( 377.5deg ); }
+.mm-mark-icon.rot-224 { transform: rotateZ( 380deg ); }
+.mm-mark-icon.rot-225 { transform: rotateZ( 382.5deg ); }
+.mm-mark-icon.rot-226 { transform: rotateZ( 385deg ); }
+.mm-mark-icon.rot-227 { transform: rotateZ( 387.5deg ); }
+.mm-mark-icon.rot-228 { transform: rotateZ( 390deg ); }
+.mm-mark-icon.rot-229 { transform: rotateZ( 392.5deg ); }
+.mm-mark-icon.rot-230 { transform: rotateZ( 395deg ); }
+.mm-mark-icon.rot-231 { transform: rotateZ( 397.5deg ); }
+.mm-mark-icon.rot-232 { transform: rotateZ( 400deg ); }
+.mm-mark-icon.rot-233 { transform: rotateZ( 402.5deg ); }
+.mm-mark-icon.rot-234 { transform: rotateZ( 405deg ); }
+.mm-mark-icon.rot-235 { transform: rotateZ( 407.5deg ); }
+.mm-mark-icon.rot-236 { transform: rotateZ( 410deg ); }
+.mm-mark-icon.rot-237 { transform: rotateZ( 412.5deg ); }
+.mm-mark-icon.rot-238 { transform: rotateZ( 415deg ); }
+.mm-mark-icon.rot-239 { transform: rotateZ( 417.5deg ); }
+.mm-mark-icon.rot-240 { transform: rotateZ( 420deg ); }
+.mm-mark-icon.rot-241 { transform: rotateZ( 422.5deg ); }
+.mm-mark-icon.rot-242 { transform: rotateZ( 425deg ); }
+.mm-mark-icon.rot-243 { transform: rotateZ( 427.5deg ); }
+.mm-mark-icon.rot-244 { transform: rotateZ( 430deg ); }
+.mm-mark-icon.rot-245 { transform: rotateZ( 432.5deg ); }
+.mm-mark-icon.rot-246 { transform: rotateZ( 435deg ); }
+.mm-mark-icon.rot-247 { transform: rotateZ( 437.5deg ); }
+.mm-mark-icon.rot-248 { transform: rotateZ( 440deg ); }
+.mm-mark-icon.rot-249 { transform: rotateZ( 442.5deg ); }
+.mm-mark-icon.rot-250 { transform: rotateZ( 445deg ); }
+.mm-mark-icon.rot-251 { transform: rotateZ( 447.5deg ); }
+.mm-mark-icon.rot-252 { transform: rotateZ( 450deg ); }
+.mm-mark-icon.rot-253 { transform: rotateZ( 452.5deg ); }
+.mm-mark-icon.rot-254 { transform: rotateZ( 455deg ); }
+.mm-mark-icon.rot-255 { transform: rotateZ( 457.5deg ); }
+.mm-mark-icon.rot-256 { transform: rotateZ( 460deg ); }
+.mm-mark-icon.rot-257 { transform: rotateZ( 462.5deg ); }
+.mm-mark-icon.rot-258 { transform: rotateZ( 465deg ); }
+.mm-mark-icon.rot-259 { transform: rotateZ( 467.5deg ); }
+.mm-mark-icon.rot-260 { transform: rotateZ( 470deg ); }
+.mm-mark-icon.rot-261 { transform: rotateZ( 472.5deg ); }
+.mm-mark-icon.rot-262 { transform: rotateZ( 475deg ); }
+.mm-mark-icon.rot-263 { transform: rotateZ( 477.5deg ); }
+.mm-mark-icon.rot-264 { transform: rotateZ( 480deg ); }
+.mm-mark-icon.rot-265 { transform: rotateZ( 482.5deg ); }
+.mm-mark-icon.rot-266 { transform: rotateZ( 485deg ); }
+.mm-mark-icon.rot-267 { transform: rotateZ( 487.5deg ); }
+.mm-mark-icon.rot-268 { transform: rotateZ( 490deg ); }
+.mm-mark-icon.rot-269 { transform: rotateZ( 492.5deg ); }
+.mm-mark-icon.rot-270 { transform: rotateZ( 495deg ); }
+.mm-mark-icon.rot-271 { transform: rotateZ( 497.5deg ); }
+.mm-mark-icon.rot-272 { transform: rotateZ( 500deg ); }
+.mm-mark-icon.rot-273 { transform: rotateZ( 502.5deg ); }
+.mm-mark-icon.rot-274 { transform: rotateZ( 505deg ); }
+.mm-mark-icon.rot-275 { transform: rotateZ( 507.5deg ); }
+.mm-mark-icon.rot-276 { transform: rotateZ( 510deg ); }
+.mm-mark-icon.rot-277 { transform: rotateZ( 512.5deg ); }
+.mm-mark-icon.rot-278 { transform: rotateZ( 515deg ); }
+.mm-mark-icon.rot-279 { transform: rotateZ( 517.5deg ); }
+.mm-mark-icon.rot-280 { transform: rotateZ( 520deg ); }
+.mm-mark-icon.rot-281 { transform: rotateZ( 522.5deg ); }
+.mm-mark-icon.rot-282 { transform: rotateZ( 525deg ); }
+.mm-mark-icon.rot-283 { transform: rotateZ( 527.5deg ); }
+.mm-mark-icon.rot-284 { transform: rotateZ( 530deg ); }
+.mm-mark-icon.rot-285 { transform: rotateZ( 532.5deg ); }
+.mm-mark-icon.rot-286 { transform: rotateZ( 535deg ); }
+.mm-mark-icon.rot-287 { transform: rotateZ( 537.5deg ); }
+.mm-mark-icon.rot-288 { transform: rotateZ( 540deg ); }
+
+/* Drawing: 48 x 48 cells of 16px; a segment starts on a cell's centre, len-N (N/8 cell) and ang-N (N/2 deg) draw it. */
+.mm-draw, .mm-seg, .mm-seg-y {
+    width: 768px;
+    height: 768px;
+    overflow: noclip;
+}
+.mm-cell { width: 16px; height: 16px; }
+.mm-seg-bar { width: 5px; height: 5px; x: -2.5px; y: -2.5px; border-radius: 2.5px; transform-origin: 2.5px 2.5px; }
+.mm-seg.gx-0 { x: 8px; }
+.mm-seg.gx-1 { x: 24px; }
+.mm-seg.gx-2 { x: 40px; }
+.mm-seg.gx-3 { x: 56px; }
+.mm-seg.gx-4 { x: 72px; }
+.mm-seg.gx-5 { x: 88px; }
+.mm-seg.gx-6 { x: 104px; }
+.mm-seg.gx-7 { x: 120px; }
+.mm-seg.gx-8 { x: 136px; }
+.mm-seg.gx-9 { x: 152px; }
+.mm-seg.gx-10 { x: 168px; }
+.mm-seg.gx-11 { x: 184px; }
+.mm-seg.gx-12 { x: 200px; }
+.mm-seg.gx-13 { x: 216px; }
+.mm-seg.gx-14 { x: 232px; }
+.mm-seg.gx-15 { x: 248px; }
+.mm-seg.gx-16 { x: 264px; }
+.mm-seg.gx-17 { x: 280px; }
+.mm-seg.gx-18 { x: 296px; }
+.mm-seg.gx-19 { x: 312px; }
+.mm-seg.gx-20 { x: 328px; }
+.mm-seg.gx-21 { x: 344px; }
+.mm-seg.gx-22 { x: 360px; }
+.mm-seg.gx-23 { x: 376px; }
+.mm-seg.gx-24 { x: 392px; }
+.mm-seg.gx-25 { x: 408px; }
+.mm-seg.gx-26 { x: 424px; }
+.mm-seg.gx-27 { x: 440px; }
+.mm-seg.gx-28 { x: 456px; }
+.mm-seg.gx-29 { x: 472px; }
+.mm-seg.gx-30 { x: 488px; }
+.mm-seg.gx-31 { x: 504px; }
+.mm-seg.gx-32 { x: 520px; }
+.mm-seg.gx-33 { x: 536px; }
+.mm-seg.gx-34 { x: 552px; }
+.mm-seg.gx-35 { x: 568px; }
+.mm-seg.gx-36 { x: 584px; }
+.mm-seg.gx-37 { x: 600px; }
+.mm-seg.gx-38 { x: 616px; }
+.mm-seg.gx-39 { x: 632px; }
+.mm-seg.gx-40 { x: 648px; }
+.mm-seg.gx-41 { x: 664px; }
+.mm-seg.gx-42 { x: 680px; }
+.mm-seg.gx-43 { x: 696px; }
+.mm-seg.gx-44 { x: 712px; }
+.mm-seg.gx-45 { x: 728px; }
+.mm-seg.gx-46 { x: 744px; }
+.mm-seg.gx-47 { x: 760px; }
+.mm-seg-y.gy-0 { y: 8px; }
+.mm-seg-y.gy-1 { y: 24px; }
+.mm-seg-y.gy-2 { y: 40px; }
+.mm-seg-y.gy-3 { y: 56px; }
+.mm-seg-y.gy-4 { y: 72px; }
+.mm-seg-y.gy-5 { y: 88px; }
+.mm-seg-y.gy-6 { y: 104px; }
+.mm-seg-y.gy-7 { y: 120px; }
+.mm-seg-y.gy-8 { y: 136px; }
+.mm-seg-y.gy-9 { y: 152px; }
+.mm-seg-y.gy-10 { y: 168px; }
+.mm-seg-y.gy-11 { y: 184px; }
+.mm-seg-y.gy-12 { y: 200px; }
+.mm-seg-y.gy-13 { y: 216px; }
+.mm-seg-y.gy-14 { y: 232px; }
+.mm-seg-y.gy-15 { y: 248px; }
+.mm-seg-y.gy-16 { y: 264px; }
+.mm-seg-y.gy-17 { y: 280px; }
+.mm-seg-y.gy-18 { y: 296px; }
+.mm-seg-y.gy-19 { y: 312px; }
+.mm-seg-y.gy-20 { y: 328px; }
+.mm-seg-y.gy-21 { y: 344px; }
+.mm-seg-y.gy-22 { y: 360px; }
+.mm-seg-y.gy-23 { y: 376px; }
+.mm-seg-y.gy-24 { y: 392px; }
+.mm-seg-y.gy-25 { y: 408px; }
+.mm-seg-y.gy-26 { y: 424px; }
+.mm-seg-y.gy-27 { y: 440px; }
+.mm-seg-y.gy-28 { y: 456px; }
+.mm-seg-y.gy-29 { y: 472px; }
+.mm-seg-y.gy-30 { y: 488px; }
+.mm-seg-y.gy-31 { y: 504px; }
+.mm-seg-y.gy-32 { y: 520px; }
+.mm-seg-y.gy-33 { y: 536px; }
+.mm-seg-y.gy-34 { y: 552px; }
+.mm-seg-y.gy-35 { y: 568px; }
+.mm-seg-y.gy-36 { y: 584px; }
+.mm-seg-y.gy-37 { y: 600px; }
+.mm-seg-y.gy-38 { y: 616px; }
+.mm-seg-y.gy-39 { y: 632px; }
+.mm-seg-y.gy-40 { y: 648px; }
+.mm-seg-y.gy-41 { y: 664px; }
+.mm-seg-y.gy-42 { y: 680px; }
+.mm-seg-y.gy-43 { y: 696px; }
+.mm-seg-y.gy-44 { y: 712px; }
+.mm-seg-y.gy-45 { y: 728px; }
+.mm-seg-y.gy-46 { y: 744px; }
+.mm-seg-y.gy-47 { y: 760px; }
+.mm-seg-bar.len-0 { width: 5px; }
+.mm-seg-bar.len-1 { width: 7px; }
+.mm-seg-bar.len-2 { width: 9px; }
+.mm-seg-bar.len-3 { width: 11px; }
+.mm-seg-bar.len-4 { width: 13px; }
+.mm-seg-bar.len-5 { width: 15px; }
+.mm-seg-bar.len-6 { width: 17px; }
+.mm-seg-bar.len-7 { width: 19px; }
+.mm-seg-bar.len-8 { width: 21px; }
+.mm-seg-bar.len-9 { width: 23px; }
+.mm-seg-bar.len-10 { width: 25px; }
+.mm-seg-bar.len-11 { width: 27px; }
+.mm-seg-bar.len-12 { width: 29px; }
+.mm-seg-bar.len-13 { width: 31px; }
+.mm-seg-bar.len-14 { width: 33px; }
+.mm-seg-bar.len-15 { width: 35px; }
+.mm-seg-bar.len-16 { width: 37px; }
+.mm-seg-bar.len-17 { width: 39px; }
+.mm-seg-bar.len-18 { width: 41px; }
+.mm-seg-bar.len-19 { width: 43px; }
+.mm-seg-bar.len-20 { width: 45px; }
+.mm-seg-bar.len-21 { width: 47px; }
+.mm-seg-bar.len-22 { width: 49px; }
+.mm-seg-bar.len-23 { width: 51px; }
+.mm-seg-bar.len-24 { width: 53px; }
+.mm-seg-bar.len-25 { width: 55px; }
+.mm-seg-bar.len-26 { width: 57px; }
+.mm-seg-bar.len-27 { width: 59px; }
+.mm-seg-bar.len-28 { width: 61px; }
+.mm-seg-bar.len-29 { width: 63px; }
+.mm-seg-bar.len-30 { width: 65px; }
+.mm-seg-bar.len-31 { width: 67px; }
+.mm-seg-bar.len-32 { width: 69px; }
+.mm-seg-bar.len-33 { width: 71px; }
+.mm-seg-bar.len-34 { width: 73px; }
+.mm-seg-bar.len-35 { width: 75px; }
+.mm-seg-bar.len-36 { width: 77px; }
+.mm-seg-bar.len-37 { width: 79px; }
+.mm-seg-bar.len-38 { width: 81px; }
+.mm-seg-bar.len-39 { width: 83px; }
+.mm-seg-bar.len-40 { width: 85px; }
+.mm-seg-bar.len-41 { width: 87px; }
+.mm-seg-bar.len-42 { width: 89px; }
+.mm-seg-bar.len-43 { width: 91px; }
+.mm-seg-bar.len-44 { width: 93px; }
+.mm-seg-bar.len-45 { width: 95px; }
+.mm-seg-bar.len-46 { width: 97px; }
+.mm-seg-bar.len-47 { width: 99px; }
+.mm-seg-bar.len-48 { width: 101px; }
+.mm-seg-bar.len-49 { width: 103px; }
+.mm-seg-bar.len-50 { width: 105px; }
+.mm-seg-bar.len-51 { width: 107px; }
+.mm-seg-bar.len-52 { width: 109px; }
+.mm-seg-bar.len-53 { width: 111px; }
+.mm-seg-bar.len-54 { width: 113px; }
+.mm-seg-bar.len-55 { width: 115px; }
+.mm-seg-bar.len-56 { width: 117px; }
+.mm-seg-bar.len-57 { width: 119px; }
+.mm-seg-bar.len-58 { width: 121px; }
+.mm-seg-bar.len-59 { width: 123px; }
+.mm-seg-bar.len-60 { width: 125px; }
+.mm-seg-bar.len-61 { width: 127px; }
+.mm-seg-bar.len-62 { width: 129px; }
+.mm-seg-bar.len-63 { width: 131px; }
+.mm-seg-bar.len-64 { width: 133px; }
+.mm-seg-bar.len-65 { width: 135px; }
+.mm-seg-bar.len-66 { width: 137px; }
+.mm-seg-bar.len-67 { width: 139px; }
+.mm-seg-bar.len-68 { width: 141px; }
+.mm-seg-bar.len-69 { width: 143px; }
+.mm-seg-bar.len-70 { width: 145px; }
+.mm-seg-bar.len-71 { width: 147px; }
+.mm-seg-bar.len-72 { width: 149px; }
+.mm-seg-bar.len-73 { width: 151px; }
+.mm-seg-bar.len-74 { width: 153px; }
+.mm-seg-bar.len-75 { width: 155px; }
+.mm-seg-bar.len-76 { width: 157px; }
+.mm-seg-bar.len-77 { width: 159px; }
+.mm-seg-bar.len-78 { width: 161px; }
+.mm-seg-bar.len-79 { width: 163px; }
+.mm-seg-bar.len-80 { width: 165px; }
+.mm-seg-bar.len-81 { width: 167px; }
+.mm-seg-bar.len-82 { width: 169px; }
+.mm-seg-bar.len-83 { width: 171px; }
+.mm-seg-bar.len-84 { width: 173px; }
+.mm-seg-bar.len-85 { width: 175px; }
+.mm-seg-bar.len-86 { width: 177px; }
+.mm-seg-bar.len-87 { width: 179px; }
+.mm-seg-bar.len-88 { width: 181px; }
+.mm-seg-bar.len-89 { width: 183px; }
+.mm-seg-bar.len-90 { width: 185px; }
+.mm-seg-bar.len-91 { width: 187px; }
+.mm-seg-bar.len-92 { width: 189px; }
+.mm-seg-bar.len-93 { width: 191px; }
+.mm-seg-bar.len-94 { width: 193px; }
+.mm-seg-bar.len-95 { width: 195px; }
+.mm-seg-bar.len-96 { width: 197px; }
+.mm-seg-bar.len-97 { width: 199px; }
+.mm-seg-bar.len-98 { width: 201px; }
+.mm-seg-bar.len-99 { width: 203px; }
+.mm-seg-bar.len-100 { width: 205px; }
+.mm-seg-bar.len-101 { width: 207px; }
+.mm-seg-bar.len-102 { width: 209px; }
+.mm-seg-bar.len-103 { width: 211px; }
+.mm-seg-bar.len-104 { width: 213px; }
+.mm-seg-bar.len-105 { width: 215px; }
+.mm-seg-bar.len-106 { width: 217px; }
+.mm-seg-bar.len-107 { width: 219px; }
+.mm-seg-bar.len-108 { width: 221px; }
+.mm-seg-bar.len-109 { width: 223px; }
+.mm-seg-bar.len-110 { width: 225px; }
+.mm-seg-bar.len-111 { width: 227px; }
+.mm-seg-bar.len-112 { width: 229px; }
+.mm-seg-bar.len-113 { width: 231px; }
+.mm-seg-bar.len-114 { width: 233px; }
+.mm-seg-bar.len-115 { width: 235px; }
+.mm-seg-bar.len-116 { width: 237px; }
+.mm-seg-bar.len-117 { width: 239px; }
+.mm-seg-bar.len-118 { width: 241px; }
+.mm-seg-bar.len-119 { width: 243px; }
+.mm-seg-bar.len-120 { width: 245px; }
+.mm-seg-bar.len-121 { width: 247px; }
+.mm-seg-bar.len-122 { width: 249px; }
+.mm-seg-bar.len-123 { width: 251px; }
+.mm-seg-bar.len-124 { width: 253px; }
+.mm-seg-bar.len-125 { width: 255px; }
+.mm-seg-bar.len-126 { width: 257px; }
+.mm-seg-bar.len-127 { width: 259px; }
+.mm-seg-bar.len-128 { width: 261px; }
+.mm-seg-bar.len-129 { width: 263px; }
+.mm-seg-bar.len-130 { width: 265px; }
+.mm-seg-bar.len-131 { width: 267px; }
+.mm-seg-bar.len-132 { width: 269px; }
+.mm-seg-bar.len-133 { width: 271px; }
+.mm-seg-bar.len-134 { width: 273px; }
+.mm-seg-bar.len-135 { width: 275px; }
+.mm-seg-bar.len-136 { width: 277px; }
+.mm-seg-bar.len-137 { width: 279px; }
+.mm-seg-bar.len-138 { width: 281px; }
+.mm-seg-bar.len-139 { width: 283px; }
+.mm-seg-bar.len-140 { width: 285px; }
+.mm-seg-bar.len-141 { width: 287px; }
+.mm-seg-bar.len-142 { width: 289px; }
+.mm-seg-bar.len-143 { width: 291px; }
+.mm-seg-bar.len-144 { width: 293px; }
+.mm-seg-bar.len-145 { width: 295px; }
+.mm-seg-bar.len-146 { width: 297px; }
+.mm-seg-bar.len-147 { width: 299px; }
+.mm-seg-bar.len-148 { width: 301px; }
+.mm-seg-bar.len-149 { width: 303px; }
+.mm-seg-bar.len-150 { width: 305px; }
+.mm-seg-bar.len-151 { width: 307px; }
+.mm-seg-bar.len-152 { width: 309px; }
+.mm-seg-bar.len-153 { width: 311px; }
+.mm-seg-bar.len-154 { width: 313px; }
+.mm-seg-bar.len-155 { width: 315px; }
+.mm-seg-bar.len-156 { width: 317px; }
+.mm-seg-bar.len-157 { width: 319px; }
+.mm-seg-bar.len-158 { width: 321px; }
+.mm-seg-bar.len-159 { width: 323px; }
+.mm-seg-bar.len-160 { width: 325px; }
+.mm-seg-bar.len-161 { width: 327px; }
+.mm-seg-bar.len-162 { width: 329px; }
+.mm-seg-bar.len-163 { width: 331px; }
+.mm-seg-bar.len-164 { width: 333px; }
+.mm-seg-bar.len-165 { width: 335px; }
+.mm-seg-bar.len-166 { width: 337px; }
+.mm-seg-bar.len-167 { width: 339px; }
+.mm-seg-bar.len-168 { width: 341px; }
+.mm-seg-bar.len-169 { width: 343px; }
+.mm-seg-bar.len-170 { width: 345px; }
+.mm-seg-bar.len-171 { width: 347px; }
+.mm-seg-bar.len-172 { width: 349px; }
+.mm-seg-bar.len-173 { width: 351px; }
+.mm-seg-bar.len-174 { width: 353px; }
+.mm-seg-bar.len-175 { width: 355px; }
+.mm-seg-bar.len-176 { width: 357px; }
+.mm-seg-bar.len-177 { width: 359px; }
+.mm-seg-bar.len-178 { width: 361px; }
+.mm-seg-bar.len-179 { width: 363px; }
+.mm-seg-bar.len-180 { width: 365px; }
+.mm-seg-bar.len-181 { width: 367px; }
+.mm-seg-bar.len-182 { width: 369px; }
+.mm-seg-bar.len-183 { width: 371px; }
+.mm-seg-bar.len-184 { width: 373px; }
+.mm-seg-bar.len-185 { width: 375px; }
+.mm-seg-bar.len-186 { width: 377px; }
+.mm-seg-bar.len-187 { width: 379px; }
+.mm-seg-bar.len-188 { width: 381px; }
+.mm-seg-bar.len-189 { width: 383px; }
+.mm-seg-bar.len-190 { width: 385px; }
+.mm-seg-bar.len-191 { width: 387px; }
+.mm-seg-bar.len-192 { width: 389px; }
+.mm-seg-bar.len-193 { width: 391px; }
+.mm-seg-bar.len-194 { width: 393px; }
+.mm-seg-bar.len-195 { width: 395px; }
+.mm-seg-bar.len-196 { width: 397px; }
+.mm-seg-bar.len-197 { width: 399px; }
+.mm-seg-bar.len-198 { width: 401px; }
+.mm-seg-bar.len-199 { width: 403px; }
+.mm-seg-bar.len-200 { width: 405px; }
+.mm-seg-bar.len-201 { width: 407px; }
+.mm-seg-bar.len-202 { width: 409px; }
+.mm-seg-bar.len-203 { width: 411px; }
+.mm-seg-bar.len-204 { width: 413px; }
+.mm-seg-bar.len-205 { width: 415px; }
+.mm-seg-bar.len-206 { width: 417px; }
+.mm-seg-bar.len-207 { width: 419px; }
+.mm-seg-bar.len-208 { width: 421px; }
+.mm-seg-bar.len-209 { width: 423px; }
+.mm-seg-bar.len-210 { width: 425px; }
+.mm-seg-bar.len-211 { width: 427px; }
+.mm-seg-bar.len-212 { width: 429px; }
+.mm-seg-bar.len-213 { width: 431px; }
+.mm-seg-bar.len-214 { width: 433px; }
+.mm-seg-bar.len-215 { width: 435px; }
+.mm-seg-bar.len-216 { width: 437px; }
+.mm-seg-bar.len-217 { width: 439px; }
+.mm-seg-bar.len-218 { width: 441px; }
+.mm-seg-bar.len-219 { width: 443px; }
+.mm-seg-bar.len-220 { width: 445px; }
+.mm-seg-bar.len-221 { width: 447px; }
+.mm-seg-bar.len-222 { width: 449px; }
+.mm-seg-bar.len-223 { width: 451px; }
+.mm-seg-bar.len-224 { width: 453px; }
+.mm-seg-bar.len-225 { width: 455px; }
+.mm-seg-bar.len-226 { width: 457px; }
+.mm-seg-bar.len-227 { width: 459px; }
+.mm-seg-bar.len-228 { width: 461px; }
+.mm-seg-bar.len-229 { width: 463px; }
+.mm-seg-bar.len-230 { width: 465px; }
+.mm-seg-bar.len-231 { width: 467px; }
+.mm-seg-bar.len-232 { width: 469px; }
+.mm-seg-bar.len-233 { width: 471px; }
+.mm-seg-bar.len-234 { width: 473px; }
+.mm-seg-bar.len-235 { width: 475px; }
+.mm-seg-bar.len-236 { width: 477px; }
+.mm-seg-bar.len-237 { width: 479px; }
+.mm-seg-bar.len-238 { width: 481px; }
+.mm-seg-bar.len-239 { width: 483px; }
+.mm-seg-bar.len-240 { width: 485px; }
+.mm-seg-bar.len-241 { width: 487px; }
+.mm-seg-bar.len-242 { width: 489px; }
+.mm-seg-bar.len-243 { width: 491px; }
+.mm-seg-bar.len-244 { width: 493px; }
+.mm-seg-bar.len-245 { width: 495px; }
+.mm-seg-bar.len-246 { width: 497px; }
+.mm-seg-bar.len-247 { width: 499px; }
+.mm-seg-bar.len-248 { width: 501px; }
+.mm-seg-bar.len-249 { width: 503px; }
+.mm-seg-bar.len-250 { width: 505px; }
+.mm-seg-bar.len-251 { width: 507px; }
+.mm-seg-bar.len-252 { width: 509px; }
+.mm-seg-bar.len-253 { width: 511px; }
+.mm-seg-bar.len-254 { width: 513px; }
+.mm-seg-bar.len-255 { width: 515px; }
+.mm-seg-bar.len-256 { width: 517px; }
+.mm-seg-bar.len-257 { width: 519px; }
+.mm-seg-bar.len-258 { width: 521px; }
+.mm-seg-bar.len-259 { width: 523px; }
+.mm-seg-bar.len-260 { width: 525px; }
+.mm-seg-bar.len-261 { width: 527px; }
+.mm-seg-bar.len-262 { width: 529px; }
+.mm-seg-bar.len-263 { width: 531px; }
+.mm-seg-bar.len-264 { width: 533px; }
+.mm-seg-bar.len-265 { width: 535px; }
+.mm-seg-bar.len-266 { width: 537px; }
+.mm-seg-bar.len-267 { width: 539px; }
+.mm-seg-bar.len-268 { width: 541px; }
+.mm-seg-bar.len-269 { width: 543px; }
+.mm-seg-bar.len-270 { width: 545px; }
+.mm-seg-bar.len-271 { width: 547px; }
+.mm-seg-bar.len-272 { width: 549px; }
+.mm-seg-bar.len-273 { width: 551px; }
+.mm-seg-bar.len-274 { width: 553px; }
+.mm-seg-bar.len-275 { width: 555px; }
+.mm-seg-bar.len-276 { width: 557px; }
+.mm-seg-bar.len-277 { width: 559px; }
+.mm-seg-bar.len-278 { width: 561px; }
+.mm-seg-bar.len-279 { width: 563px; }
+.mm-seg-bar.len-280 { width: 565px; }
+.mm-seg-bar.len-281 { width: 567px; }
+.mm-seg-bar.len-282 { width: 569px; }
+.mm-seg-bar.len-283 { width: 571px; }
+.mm-seg-bar.len-284 { width: 573px; }
+.mm-seg-bar.len-285 { width: 575px; }
+.mm-seg-bar.len-286 { width: 577px; }
+.mm-seg-bar.len-287 { width: 579px; }
+.mm-seg-bar.len-288 { width: 581px; }
+.mm-seg-bar.len-289 { width: 583px; }
+.mm-seg-bar.len-290 { width: 585px; }
+.mm-seg-bar.len-291 { width: 587px; }
+.mm-seg-bar.len-292 { width: 589px; }
+.mm-seg-bar.len-293 { width: 591px; }
+.mm-seg-bar.len-294 { width: 593px; }
+.mm-seg-bar.len-295 { width: 595px; }
+.mm-seg-bar.len-296 { width: 597px; }
+.mm-seg-bar.len-297 { width: 599px; }
+.mm-seg-bar.len-298 { width: 601px; }
+.mm-seg-bar.len-299 { width: 603px; }
+.mm-seg-bar.len-300 { width: 605px; }
+.mm-seg-bar.len-301 { width: 607px; }
+.mm-seg-bar.len-302 { width: 609px; }
+.mm-seg-bar.len-303 { width: 611px; }
+.mm-seg-bar.len-304 { width: 613px; }
+.mm-seg-bar.len-305 { width: 615px; }
+.mm-seg-bar.len-306 { width: 617px; }
+.mm-seg-bar.len-307 { width: 619px; }
+.mm-seg-bar.len-308 { width: 621px; }
+.mm-seg-bar.len-309 { width: 623px; }
+.mm-seg-bar.len-310 { width: 625px; }
+.mm-seg-bar.len-311 { width: 627px; }
+.mm-seg-bar.len-312 { width: 629px; }
+.mm-seg-bar.len-313 { width: 631px; }
+.mm-seg-bar.len-314 { width: 633px; }
+.mm-seg-bar.len-315 { width: 635px; }
+.mm-seg-bar.len-316 { width: 637px; }
+.mm-seg-bar.len-317 { width: 639px; }
+.mm-seg-bar.len-318 { width: 641px; }
+.mm-seg-bar.len-319 { width: 643px; }
+.mm-seg-bar.len-320 { width: 645px; }
+.mm-seg-bar.len-321 { width: 647px; }
+.mm-seg-bar.len-322 { width: 649px; }
+.mm-seg-bar.len-323 { width: 651px; }
+.mm-seg-bar.len-324 { width: 653px; }
+.mm-seg-bar.len-325 { width: 655px; }
+.mm-seg-bar.len-326 { width: 657px; }
+.mm-seg-bar.len-327 { width: 659px; }
+.mm-seg-bar.len-328 { width: 661px; }
+.mm-seg-bar.len-329 { width: 663px; }
+.mm-seg-bar.len-330 { width: 665px; }
+.mm-seg-bar.len-331 { width: 667px; }
+.mm-seg-bar.len-332 { width: 669px; }
+.mm-seg-bar.len-333 { width: 671px; }
+.mm-seg-bar.len-334 { width: 673px; }
+.mm-seg-bar.len-335 { width: 675px; }
+.mm-seg-bar.len-336 { width: 677px; }
+.mm-seg-bar.len-337 { width: 679px; }
+.mm-seg-bar.len-338 { width: 681px; }
+.mm-seg-bar.len-339 { width: 683px; }
+.mm-seg-bar.len-340 { width: 685px; }
+.mm-seg-bar.len-341 { width: 687px; }
+.mm-seg-bar.len-342 { width: 689px; }
+.mm-seg-bar.len-343 { width: 691px; }
+.mm-seg-bar.len-344 { width: 693px; }
+.mm-seg-bar.len-345 { width: 695px; }
+.mm-seg-bar.len-346 { width: 697px; }
+.mm-seg-bar.len-347 { width: 699px; }
+.mm-seg-bar.len-348 { width: 701px; }
+.mm-seg-bar.len-349 { width: 703px; }
+.mm-seg-bar.len-350 { width: 705px; }
+.mm-seg-bar.len-351 { width: 707px; }
+.mm-seg-bar.len-352 { width: 709px; }
+.mm-seg-bar.len-353 { width: 711px; }
+.mm-seg-bar.len-354 { width: 713px; }
+.mm-seg-bar.len-355 { width: 715px; }
+.mm-seg-bar.len-356 { width: 717px; }
+.mm-seg-bar.len-357 { width: 719px; }
+.mm-seg-bar.len-358 { width: 721px; }
+.mm-seg-bar.len-359 { width: 723px; }
+.mm-seg-bar.len-360 { width: 725px; }
+.mm-seg-bar.len-361 { width: 727px; }
+.mm-seg-bar.len-362 { width: 729px; }
+.mm-seg-bar.len-363 { width: 731px; }
+.mm-seg-bar.len-364 { width: 733px; }
+.mm-seg-bar.len-365 { width: 735px; }
+.mm-seg-bar.len-366 { width: 737px; }
+.mm-seg-bar.len-367 { width: 739px; }
+.mm-seg-bar.len-368 { width: 741px; }
+.mm-seg-bar.len-369 { width: 743px; }
+.mm-seg-bar.len-370 { width: 745px; }
+.mm-seg-bar.len-371 { width: 747px; }
+.mm-seg-bar.len-372 { width: 749px; }
+.mm-seg-bar.len-373 { width: 751px; }
+.mm-seg-bar.len-374 { width: 753px; }
+.mm-seg-bar.len-375 { width: 755px; }
+.mm-seg-bar.len-376 { width: 757px; }
+.mm-seg-bar.len-377 { width: 759px; }
+.mm-seg-bar.len-378 { width: 761px; }
+.mm-seg-bar.len-379 { width: 763px; }
+.mm-seg-bar.len-380 { width: 765px; }
+.mm-seg-bar.len-381 { width: 767px; }
+.mm-seg-bar.len-382 { width: 769px; }
+.mm-seg-bar.len-383 { width: 771px; }
+.mm-seg-bar.len-384 { width: 773px; }
+.mm-seg-bar.len-385 { width: 775px; }
+.mm-seg-bar.len-386 { width: 777px; }
+.mm-seg-bar.len-387 { width: 779px; }
+.mm-seg-bar.len-388 { width: 781px; }
+.mm-seg-bar.len-389 { width: 783px; }
+.mm-seg-bar.len-390 { width: 785px; }
+.mm-seg-bar.len-391 { width: 787px; }
+.mm-seg-bar.len-392 { width: 789px; }
+.mm-seg-bar.len-393 { width: 791px; }
+.mm-seg-bar.len-394 { width: 793px; }
+.mm-seg-bar.len-395 { width: 795px; }
+.mm-seg-bar.len-396 { width: 797px; }
+.mm-seg-bar.len-397 { width: 799px; }
+.mm-seg-bar.len-398 { width: 801px; }
+.mm-seg-bar.len-399 { width: 803px; }
+.mm-seg-bar.len-400 { width: 805px; }
+.mm-seg-bar.len-401 { width: 807px; }
+.mm-seg-bar.len-402 { width: 809px; }
+.mm-seg-bar.len-403 { width: 811px; }
+.mm-seg-bar.len-404 { width: 813px; }
+.mm-seg-bar.len-405 { width: 815px; }
+.mm-seg-bar.len-406 { width: 817px; }
+.mm-seg-bar.len-407 { width: 819px; }
+.mm-seg-bar.len-408 { width: 821px; }
+.mm-seg-bar.len-409 { width: 823px; }
+.mm-seg-bar.len-410 { width: 825px; }
+.mm-seg-bar.len-411 { width: 827px; }
+.mm-seg-bar.len-412 { width: 829px; }
+.mm-seg-bar.len-413 { width: 831px; }
+.mm-seg-bar.len-414 { width: 833px; }
+.mm-seg-bar.len-415 { width: 835px; }
+.mm-seg-bar.len-416 { width: 837px; }
+.mm-seg-bar.len-417 { width: 839px; }
+.mm-seg-bar.len-418 { width: 841px; }
+.mm-seg-bar.len-419 { width: 843px; }
+.mm-seg-bar.len-420 { width: 845px; }
+.mm-seg-bar.len-421 { width: 847px; }
+.mm-seg-bar.len-422 { width: 849px; }
+.mm-seg-bar.len-423 { width: 851px; }
+.mm-seg-bar.len-424 { width: 853px; }
+.mm-seg-bar.len-425 { width: 855px; }
+.mm-seg-bar.len-426 { width: 857px; }
+.mm-seg-bar.len-427 { width: 859px; }
+.mm-seg-bar.len-428 { width: 861px; }
+.mm-seg-bar.len-429 { width: 863px; }
+.mm-seg-bar.len-430 { width: 865px; }
+.mm-seg-bar.len-431 { width: 867px; }
+.mm-seg-bar.len-432 { width: 869px; }
+.mm-seg-bar.len-433 { width: 871px; }
+.mm-seg-bar.len-434 { width: 873px; }
+.mm-seg-bar.len-435 { width: 875px; }
+.mm-seg-bar.len-436 { width: 877px; }
+.mm-seg-bar.len-437 { width: 879px; }
+.mm-seg-bar.len-438 { width: 881px; }
+.mm-seg-bar.len-439 { width: 883px; }
+.mm-seg-bar.len-440 { width: 885px; }
+.mm-seg-bar.len-441 { width: 887px; }
+.mm-seg-bar.len-442 { width: 889px; }
+.mm-seg-bar.len-443 { width: 891px; }
+.mm-seg-bar.len-444 { width: 893px; }
+.mm-seg-bar.len-445 { width: 895px; }
+.mm-seg-bar.len-446 { width: 897px; }
+.mm-seg-bar.len-447 { width: 899px; }
+.mm-seg-bar.len-448 { width: 901px; }
+.mm-seg-bar.len-449 { width: 903px; }
+.mm-seg-bar.len-450 { width: 905px; }
+.mm-seg-bar.len-451 { width: 907px; }
+.mm-seg-bar.len-452 { width: 909px; }
+.mm-seg-bar.len-453 { width: 911px; }
+.mm-seg-bar.len-454 { width: 913px; }
+.mm-seg-bar.len-455 { width: 915px; }
+.mm-seg-bar.len-456 { width: 917px; }
+.mm-seg-bar.len-457 { width: 919px; }
+.mm-seg-bar.len-458 { width: 921px; }
+.mm-seg-bar.len-459 { width: 923px; }
+.mm-seg-bar.len-460 { width: 925px; }
+.mm-seg-bar.len-461 { width: 927px; }
+.mm-seg-bar.len-462 { width: 929px; }
+.mm-seg-bar.len-463 { width: 931px; }
+.mm-seg-bar.len-464 { width: 933px; }
+.mm-seg-bar.len-465 { width: 935px; }
+.mm-seg-bar.len-466 { width: 937px; }
+.mm-seg-bar.len-467 { width: 939px; }
+.mm-seg-bar.len-468 { width: 941px; }
+.mm-seg-bar.len-469 { width: 943px; }
+.mm-seg-bar.len-470 { width: 945px; }
+.mm-seg-bar.len-471 { width: 947px; }
+.mm-seg-bar.len-472 { width: 949px; }
+.mm-seg-bar.len-473 { width: 951px; }
+.mm-seg-bar.len-474 { width: 953px; }
+.mm-seg-bar.len-475 { width: 955px; }
+.mm-seg-bar.len-476 { width: 957px; }
+.mm-seg-bar.len-477 { width: 959px; }
+.mm-seg-bar.len-478 { width: 961px; }
+.mm-seg-bar.len-479 { width: 963px; }
+.mm-seg-bar.len-480 { width: 965px; }
+.mm-seg-bar.len-481 { width: 967px; }
+.mm-seg-bar.len-482 { width: 969px; }
+.mm-seg-bar.len-483 { width: 971px; }
+.mm-seg-bar.len-484 { width: 973px; }
+.mm-seg-bar.len-485 { width: 975px; }
+.mm-seg-bar.len-486 { width: 977px; }
+.mm-seg-bar.len-487 { width: 979px; }
+.mm-seg-bar.len-488 { width: 981px; }
+.mm-seg-bar.len-489 { width: 983px; }
+.mm-seg-bar.len-490 { width: 985px; }
+.mm-seg-bar.len-491 { width: 987px; }
+.mm-seg-bar.len-492 { width: 989px; }
+.mm-seg-bar.len-493 { width: 991px; }
+.mm-seg-bar.len-494 { width: 993px; }
+.mm-seg-bar.len-495 { width: 995px; }
+.mm-seg-bar.len-496 { width: 997px; }
+.mm-seg-bar.len-497 { width: 999px; }
+.mm-seg-bar.len-498 { width: 1001px; }
+.mm-seg-bar.len-499 { width: 1003px; }
+.mm-seg-bar.len-500 { width: 1005px; }
+.mm-seg-bar.len-501 { width: 1007px; }
+.mm-seg-bar.len-502 { width: 1009px; }
+.mm-seg-bar.len-503 { width: 1011px; }
+.mm-seg-bar.len-504 { width: 1013px; }
+.mm-seg-bar.len-505 { width: 1015px; }
+.mm-seg-bar.len-506 { width: 1017px; }
+.mm-seg-bar.len-507 { width: 1019px; }
+.mm-seg-bar.len-508 { width: 1021px; }
+.mm-seg-bar.len-509 { width: 1023px; }
+.mm-seg-bar.len-510 { width: 1025px; }
+.mm-seg-bar.len-511 { width: 1027px; }
+.mm-seg-bar.len-512 { width: 1029px; }
+.mm-seg-bar.len-513 { width: 1031px; }
+.mm-seg-bar.len-514 { width: 1033px; }
+.mm-seg-bar.len-515 { width: 1035px; }
+.mm-seg-bar.len-516 { width: 1037px; }
+.mm-seg-bar.len-517 { width: 1039px; }
+.mm-seg-bar.len-518 { width: 1041px; }
+.mm-seg-bar.len-519 { width: 1043px; }
+.mm-seg-bar.len-520 { width: 1045px; }
+.mm-seg-bar.len-521 { width: 1047px; }
+.mm-seg-bar.len-522 { width: 1049px; }
+.mm-seg-bar.len-523 { width: 1051px; }
+.mm-seg-bar.len-524 { width: 1053px; }
+.mm-seg-bar.len-525 { width: 1055px; }
+.mm-seg-bar.len-526 { width: 1057px; }
+.mm-seg-bar.len-527 { width: 1059px; }
+.mm-seg-bar.len-528 { width: 1061px; }
+.mm-seg-bar.len-529 { width: 1063px; }
+.mm-seg-bar.len-530 { width: 1065px; }
+.mm-seg-bar.len-531 { width: 1067px; }
+.mm-seg-bar.len-532 { width: 1069px; }
+.mm-seg-bar.ang-0 { transform: rotateZ( 0deg ); }
+.mm-seg-bar.ang-1 { transform: rotateZ( 0.5deg ); }
+.mm-seg-bar.ang-2 { transform: rotateZ( 1deg ); }
+.mm-seg-bar.ang-3 { transform: rotateZ( 1.5deg ); }
+.mm-seg-bar.ang-4 { transform: rotateZ( 2deg ); }
+.mm-seg-bar.ang-5 { transform: rotateZ( 2.5deg ); }
+.mm-seg-bar.ang-6 { transform: rotateZ( 3deg ); }
+.mm-seg-bar.ang-7 { transform: rotateZ( 3.5deg ); }
+.mm-seg-bar.ang-8 { transform: rotateZ( 4deg ); }
+.mm-seg-bar.ang-9 { transform: rotateZ( 4.5deg ); }
+.mm-seg-bar.ang-10 { transform: rotateZ( 5deg ); }
+.mm-seg-bar.ang-11 { transform: rotateZ( 5.5deg ); }
+.mm-seg-bar.ang-12 { transform: rotateZ( 6deg ); }
+.mm-seg-bar.ang-13 { transform: rotateZ( 6.5deg ); }
+.mm-seg-bar.ang-14 { transform: rotateZ( 7deg ); }
+.mm-seg-bar.ang-15 { transform: rotateZ( 7.5deg ); }
+.mm-seg-bar.ang-16 { transform: rotateZ( 8deg ); }
+.mm-seg-bar.ang-17 { transform: rotateZ( 8.5deg ); }
+.mm-seg-bar.ang-18 { transform: rotateZ( 9deg ); }
+.mm-seg-bar.ang-19 { transform: rotateZ( 9.5deg ); }
+.mm-seg-bar.ang-20 { transform: rotateZ( 10deg ); }
+.mm-seg-bar.ang-21 { transform: rotateZ( 10.5deg ); }
+.mm-seg-bar.ang-22 { transform: rotateZ( 11deg ); }
+.mm-seg-bar.ang-23 { transform: rotateZ( 11.5deg ); }
+.mm-seg-bar.ang-24 { transform: rotateZ( 12deg ); }
+.mm-seg-bar.ang-25 { transform: rotateZ( 12.5deg ); }
+.mm-seg-bar.ang-26 { transform: rotateZ( 13deg ); }
+.mm-seg-bar.ang-27 { transform: rotateZ( 13.5deg ); }
+.mm-seg-bar.ang-28 { transform: rotateZ( 14deg ); }
+.mm-seg-bar.ang-29 { transform: rotateZ( 14.5deg ); }
+.mm-seg-bar.ang-30 { transform: rotateZ( 15deg ); }
+.mm-seg-bar.ang-31 { transform: rotateZ( 15.5deg ); }
+.mm-seg-bar.ang-32 { transform: rotateZ( 16deg ); }
+.mm-seg-bar.ang-33 { transform: rotateZ( 16.5deg ); }
+.mm-seg-bar.ang-34 { transform: rotateZ( 17deg ); }
+.mm-seg-bar.ang-35 { transform: rotateZ( 17.5deg ); }
+.mm-seg-bar.ang-36 { transform: rotateZ( 18deg ); }
+.mm-seg-bar.ang-37 { transform: rotateZ( 18.5deg ); }
+.mm-seg-bar.ang-38 { transform: rotateZ( 19deg ); }
+.mm-seg-bar.ang-39 { transform: rotateZ( 19.5deg ); }
+.mm-seg-bar.ang-40 { transform: rotateZ( 20deg ); }
+.mm-seg-bar.ang-41 { transform: rotateZ( 20.5deg ); }
+.mm-seg-bar.ang-42 { transform: rotateZ( 21deg ); }
+.mm-seg-bar.ang-43 { transform: rotateZ( 21.5deg ); }
+.mm-seg-bar.ang-44 { transform: rotateZ( 22deg ); }
+.mm-seg-bar.ang-45 { transform: rotateZ( 22.5deg ); }
+.mm-seg-bar.ang-46 { transform: rotateZ( 23deg ); }
+.mm-seg-bar.ang-47 { transform: rotateZ( 23.5deg ); }
+.mm-seg-bar.ang-48 { transform: rotateZ( 24deg ); }
+.mm-seg-bar.ang-49 { transform: rotateZ( 24.5deg ); }
+.mm-seg-bar.ang-50 { transform: rotateZ( 25deg ); }
+.mm-seg-bar.ang-51 { transform: rotateZ( 25.5deg ); }
+.mm-seg-bar.ang-52 { transform: rotateZ( 26deg ); }
+.mm-seg-bar.ang-53 { transform: rotateZ( 26.5deg ); }
+.mm-seg-bar.ang-54 { transform: rotateZ( 27deg ); }
+.mm-seg-bar.ang-55 { transform: rotateZ( 27.5deg ); }
+.mm-seg-bar.ang-56 { transform: rotateZ( 28deg ); }
+.mm-seg-bar.ang-57 { transform: rotateZ( 28.5deg ); }
+.mm-seg-bar.ang-58 { transform: rotateZ( 29deg ); }
+.mm-seg-bar.ang-59 { transform: rotateZ( 29.5deg ); }
+.mm-seg-bar.ang-60 { transform: rotateZ( 30deg ); }
+.mm-seg-bar.ang-61 { transform: rotateZ( 30.5deg ); }
+.mm-seg-bar.ang-62 { transform: rotateZ( 31deg ); }
+.mm-seg-bar.ang-63 { transform: rotateZ( 31.5deg ); }
+.mm-seg-bar.ang-64 { transform: rotateZ( 32deg ); }
+.mm-seg-bar.ang-65 { transform: rotateZ( 32.5deg ); }
+.mm-seg-bar.ang-66 { transform: rotateZ( 33deg ); }
+.mm-seg-bar.ang-67 { transform: rotateZ( 33.5deg ); }
+.mm-seg-bar.ang-68 { transform: rotateZ( 34deg ); }
+.mm-seg-bar.ang-69 { transform: rotateZ( 34.5deg ); }
+.mm-seg-bar.ang-70 { transform: rotateZ( 35deg ); }
+.mm-seg-bar.ang-71 { transform: rotateZ( 35.5deg ); }
+.mm-seg-bar.ang-72 { transform: rotateZ( 36deg ); }
+.mm-seg-bar.ang-73 { transform: rotateZ( 36.5deg ); }
+.mm-seg-bar.ang-74 { transform: rotateZ( 37deg ); }
+.mm-seg-bar.ang-75 { transform: rotateZ( 37.5deg ); }
+.mm-seg-bar.ang-76 { transform: rotateZ( 38deg ); }
+.mm-seg-bar.ang-77 { transform: rotateZ( 38.5deg ); }
+.mm-seg-bar.ang-78 { transform: rotateZ( 39deg ); }
+.mm-seg-bar.ang-79 { transform: rotateZ( 39.5deg ); }
+.mm-seg-bar.ang-80 { transform: rotateZ( 40deg ); }
+.mm-seg-bar.ang-81 { transform: rotateZ( 40.5deg ); }
+.mm-seg-bar.ang-82 { transform: rotateZ( 41deg ); }
+.mm-seg-bar.ang-83 { transform: rotateZ( 41.5deg ); }
+.mm-seg-bar.ang-84 { transform: rotateZ( 42deg ); }
+.mm-seg-bar.ang-85 { transform: rotateZ( 42.5deg ); }
+.mm-seg-bar.ang-86 { transform: rotateZ( 43deg ); }
+.mm-seg-bar.ang-87 { transform: rotateZ( 43.5deg ); }
+.mm-seg-bar.ang-88 { transform: rotateZ( 44deg ); }
+.mm-seg-bar.ang-89 { transform: rotateZ( 44.5deg ); }
+.mm-seg-bar.ang-90 { transform: rotateZ( 45deg ); }
+.mm-seg-bar.ang-91 { transform: rotateZ( 45.5deg ); }
+.mm-seg-bar.ang-92 { transform: rotateZ( 46deg ); }
+.mm-seg-bar.ang-93 { transform: rotateZ( 46.5deg ); }
+.mm-seg-bar.ang-94 { transform: rotateZ( 47deg ); }
+.mm-seg-bar.ang-95 { transform: rotateZ( 47.5deg ); }
+.mm-seg-bar.ang-96 { transform: rotateZ( 48deg ); }
+.mm-seg-bar.ang-97 { transform: rotateZ( 48.5deg ); }
+.mm-seg-bar.ang-98 { transform: rotateZ( 49deg ); }
+.mm-seg-bar.ang-99 { transform: rotateZ( 49.5deg ); }
+.mm-seg-bar.ang-100 { transform: rotateZ( 50deg ); }
+.mm-seg-bar.ang-101 { transform: rotateZ( 50.5deg ); }
+.mm-seg-bar.ang-102 { transform: rotateZ( 51deg ); }
+.mm-seg-bar.ang-103 { transform: rotateZ( 51.5deg ); }
+.mm-seg-bar.ang-104 { transform: rotateZ( 52deg ); }
+.mm-seg-bar.ang-105 { transform: rotateZ( 52.5deg ); }
+.mm-seg-bar.ang-106 { transform: rotateZ( 53deg ); }
+.mm-seg-bar.ang-107 { transform: rotateZ( 53.5deg ); }
+.mm-seg-bar.ang-108 { transform: rotateZ( 54deg ); }
+.mm-seg-bar.ang-109 { transform: rotateZ( 54.5deg ); }
+.mm-seg-bar.ang-110 { transform: rotateZ( 55deg ); }
+.mm-seg-bar.ang-111 { transform: rotateZ( 55.5deg ); }
+.mm-seg-bar.ang-112 { transform: rotateZ( 56deg ); }
+.mm-seg-bar.ang-113 { transform: rotateZ( 56.5deg ); }
+.mm-seg-bar.ang-114 { transform: rotateZ( 57deg ); }
+.mm-seg-bar.ang-115 { transform: rotateZ( 57.5deg ); }
+.mm-seg-bar.ang-116 { transform: rotateZ( 58deg ); }
+.mm-seg-bar.ang-117 { transform: rotateZ( 58.5deg ); }
+.mm-seg-bar.ang-118 { transform: rotateZ( 59deg ); }
+.mm-seg-bar.ang-119 { transform: rotateZ( 59.5deg ); }
+.mm-seg-bar.ang-120 { transform: rotateZ( 60deg ); }
+.mm-seg-bar.ang-121 { transform: rotateZ( 60.5deg ); }
+.mm-seg-bar.ang-122 { transform: rotateZ( 61deg ); }
+.mm-seg-bar.ang-123 { transform: rotateZ( 61.5deg ); }
+.mm-seg-bar.ang-124 { transform: rotateZ( 62deg ); }
+.mm-seg-bar.ang-125 { transform: rotateZ( 62.5deg ); }
+.mm-seg-bar.ang-126 { transform: rotateZ( 63deg ); }
+.mm-seg-bar.ang-127 { transform: rotateZ( 63.5deg ); }
+.mm-seg-bar.ang-128 { transform: rotateZ( 64deg ); }
+.mm-seg-bar.ang-129 { transform: rotateZ( 64.5deg ); }
+.mm-seg-bar.ang-130 { transform: rotateZ( 65deg ); }
+.mm-seg-bar.ang-131 { transform: rotateZ( 65.5deg ); }
+.mm-seg-bar.ang-132 { transform: rotateZ( 66deg ); }
+.mm-seg-bar.ang-133 { transform: rotateZ( 66.5deg ); }
+.mm-seg-bar.ang-134 { transform: rotateZ( 67deg ); }
+.mm-seg-bar.ang-135 { transform: rotateZ( 67.5deg ); }
+.mm-seg-bar.ang-136 { transform: rotateZ( 68deg ); }
+.mm-seg-bar.ang-137 { transform: rotateZ( 68.5deg ); }
+.mm-seg-bar.ang-138 { transform: rotateZ( 69deg ); }
+.mm-seg-bar.ang-139 { transform: rotateZ( 69.5deg ); }
+.mm-seg-bar.ang-140 { transform: rotateZ( 70deg ); }
+.mm-seg-bar.ang-141 { transform: rotateZ( 70.5deg ); }
+.mm-seg-bar.ang-142 { transform: rotateZ( 71deg ); }
+.mm-seg-bar.ang-143 { transform: rotateZ( 71.5deg ); }
+.mm-seg-bar.ang-144 { transform: rotateZ( 72deg ); }
+.mm-seg-bar.ang-145 { transform: rotateZ( 72.5deg ); }
+.mm-seg-bar.ang-146 { transform: rotateZ( 73deg ); }
+.mm-seg-bar.ang-147 { transform: rotateZ( 73.5deg ); }
+.mm-seg-bar.ang-148 { transform: rotateZ( 74deg ); }
+.mm-seg-bar.ang-149 { transform: rotateZ( 74.5deg ); }
+.mm-seg-bar.ang-150 { transform: rotateZ( 75deg ); }
+.mm-seg-bar.ang-151 { transform: rotateZ( 75.5deg ); }
+.mm-seg-bar.ang-152 { transform: rotateZ( 76deg ); }
+.mm-seg-bar.ang-153 { transform: rotateZ( 76.5deg ); }
+.mm-seg-bar.ang-154 { transform: rotateZ( 77deg ); }
+.mm-seg-bar.ang-155 { transform: rotateZ( 77.5deg ); }
+.mm-seg-bar.ang-156 { transform: rotateZ( 78deg ); }
+.mm-seg-bar.ang-157 { transform: rotateZ( 78.5deg ); }
+.mm-seg-bar.ang-158 { transform: rotateZ( 79deg ); }
+.mm-seg-bar.ang-159 { transform: rotateZ( 79.5deg ); }
+.mm-seg-bar.ang-160 { transform: rotateZ( 80deg ); }
+.mm-seg-bar.ang-161 { transform: rotateZ( 80.5deg ); }
+.mm-seg-bar.ang-162 { transform: rotateZ( 81deg ); }
+.mm-seg-bar.ang-163 { transform: rotateZ( 81.5deg ); }
+.mm-seg-bar.ang-164 { transform: rotateZ( 82deg ); }
+.mm-seg-bar.ang-165 { transform: rotateZ( 82.5deg ); }
+.mm-seg-bar.ang-166 { transform: rotateZ( 83deg ); }
+.mm-seg-bar.ang-167 { transform: rotateZ( 83.5deg ); }
+.mm-seg-bar.ang-168 { transform: rotateZ( 84deg ); }
+.mm-seg-bar.ang-169 { transform: rotateZ( 84.5deg ); }
+.mm-seg-bar.ang-170 { transform: rotateZ( 85deg ); }
+.mm-seg-bar.ang-171 { transform: rotateZ( 85.5deg ); }
+.mm-seg-bar.ang-172 { transform: rotateZ( 86deg ); }
+.mm-seg-bar.ang-173 { transform: rotateZ( 86.5deg ); }
+.mm-seg-bar.ang-174 { transform: rotateZ( 87deg ); }
+.mm-seg-bar.ang-175 { transform: rotateZ( 87.5deg ); }
+.mm-seg-bar.ang-176 { transform: rotateZ( 88deg ); }
+.mm-seg-bar.ang-177 { transform: rotateZ( 88.5deg ); }
+.mm-seg-bar.ang-178 { transform: rotateZ( 89deg ); }
+.mm-seg-bar.ang-179 { transform: rotateZ( 89.5deg ); }
+.mm-seg-bar.ang-180 { transform: rotateZ( 90deg ); }
+.mm-seg-bar.ang-181 { transform: rotateZ( 90.5deg ); }
+.mm-seg-bar.ang-182 { transform: rotateZ( 91deg ); }
+.mm-seg-bar.ang-183 { transform: rotateZ( 91.5deg ); }
+.mm-seg-bar.ang-184 { transform: rotateZ( 92deg ); }
+.mm-seg-bar.ang-185 { transform: rotateZ( 92.5deg ); }
+.mm-seg-bar.ang-186 { transform: rotateZ( 93deg ); }
+.mm-seg-bar.ang-187 { transform: rotateZ( 93.5deg ); }
+.mm-seg-bar.ang-188 { transform: rotateZ( 94deg ); }
+.mm-seg-bar.ang-189 { transform: rotateZ( 94.5deg ); }
+.mm-seg-bar.ang-190 { transform: rotateZ( 95deg ); }
+.mm-seg-bar.ang-191 { transform: rotateZ( 95.5deg ); }
+.mm-seg-bar.ang-192 { transform: rotateZ( 96deg ); }
+.mm-seg-bar.ang-193 { transform: rotateZ( 96.5deg ); }
+.mm-seg-bar.ang-194 { transform: rotateZ( 97deg ); }
+.mm-seg-bar.ang-195 { transform: rotateZ( 97.5deg ); }
+.mm-seg-bar.ang-196 { transform: rotateZ( 98deg ); }
+.mm-seg-bar.ang-197 { transform: rotateZ( 98.5deg ); }
+.mm-seg-bar.ang-198 { transform: rotateZ( 99deg ); }
+.mm-seg-bar.ang-199 { transform: rotateZ( 99.5deg ); }
+.mm-seg-bar.ang-200 { transform: rotateZ( 100deg ); }
+.mm-seg-bar.ang-201 { transform: rotateZ( 100.5deg ); }
+.mm-seg-bar.ang-202 { transform: rotateZ( 101deg ); }
+.mm-seg-bar.ang-203 { transform: rotateZ( 101.5deg ); }
+.mm-seg-bar.ang-204 { transform: rotateZ( 102deg ); }
+.mm-seg-bar.ang-205 { transform: rotateZ( 102.5deg ); }
+.mm-seg-bar.ang-206 { transform: rotateZ( 103deg ); }
+.mm-seg-bar.ang-207 { transform: rotateZ( 103.5deg ); }
+.mm-seg-bar.ang-208 { transform: rotateZ( 104deg ); }
+.mm-seg-bar.ang-209 { transform: rotateZ( 104.5deg ); }
+.mm-seg-bar.ang-210 { transform: rotateZ( 105deg ); }
+.mm-seg-bar.ang-211 { transform: rotateZ( 105.5deg ); }
+.mm-seg-bar.ang-212 { transform: rotateZ( 106deg ); }
+.mm-seg-bar.ang-213 { transform: rotateZ( 106.5deg ); }
+.mm-seg-bar.ang-214 { transform: rotateZ( 107deg ); }
+.mm-seg-bar.ang-215 { transform: rotateZ( 107.5deg ); }
+.mm-seg-bar.ang-216 { transform: rotateZ( 108deg ); }
+.mm-seg-bar.ang-217 { transform: rotateZ( 108.5deg ); }
+.mm-seg-bar.ang-218 { transform: rotateZ( 109deg ); }
+.mm-seg-bar.ang-219 { transform: rotateZ( 109.5deg ); }
+.mm-seg-bar.ang-220 { transform: rotateZ( 110deg ); }
+.mm-seg-bar.ang-221 { transform: rotateZ( 110.5deg ); }
+.mm-seg-bar.ang-222 { transform: rotateZ( 111deg ); }
+.mm-seg-bar.ang-223 { transform: rotateZ( 111.5deg ); }
+.mm-seg-bar.ang-224 { transform: rotateZ( 112deg ); }
+.mm-seg-bar.ang-225 { transform: rotateZ( 112.5deg ); }
+.mm-seg-bar.ang-226 { transform: rotateZ( 113deg ); }
+.mm-seg-bar.ang-227 { transform: rotateZ( 113.5deg ); }
+.mm-seg-bar.ang-228 { transform: rotateZ( 114deg ); }
+.mm-seg-bar.ang-229 { transform: rotateZ( 114.5deg ); }
+.mm-seg-bar.ang-230 { transform: rotateZ( 115deg ); }
+.mm-seg-bar.ang-231 { transform: rotateZ( 115.5deg ); }
+.mm-seg-bar.ang-232 { transform: rotateZ( 116deg ); }
+.mm-seg-bar.ang-233 { transform: rotateZ( 116.5deg ); }
+.mm-seg-bar.ang-234 { transform: rotateZ( 117deg ); }
+.mm-seg-bar.ang-235 { transform: rotateZ( 117.5deg ); }
+.mm-seg-bar.ang-236 { transform: rotateZ( 118deg ); }
+.mm-seg-bar.ang-237 { transform: rotateZ( 118.5deg ); }
+.mm-seg-bar.ang-238 { transform: rotateZ( 119deg ); }
+.mm-seg-bar.ang-239 { transform: rotateZ( 119.5deg ); }
+.mm-seg-bar.ang-240 { transform: rotateZ( 120deg ); }
+.mm-seg-bar.ang-241 { transform: rotateZ( 120.5deg ); }
+.mm-seg-bar.ang-242 { transform: rotateZ( 121deg ); }
+.mm-seg-bar.ang-243 { transform: rotateZ( 121.5deg ); }
+.mm-seg-bar.ang-244 { transform: rotateZ( 122deg ); }
+.mm-seg-bar.ang-245 { transform: rotateZ( 122.5deg ); }
+.mm-seg-bar.ang-246 { transform: rotateZ( 123deg ); }
+.mm-seg-bar.ang-247 { transform: rotateZ( 123.5deg ); }
+.mm-seg-bar.ang-248 { transform: rotateZ( 124deg ); }
+.mm-seg-bar.ang-249 { transform: rotateZ( 124.5deg ); }
+.mm-seg-bar.ang-250 { transform: rotateZ( 125deg ); }
+.mm-seg-bar.ang-251 { transform: rotateZ( 125.5deg ); }
+.mm-seg-bar.ang-252 { transform: rotateZ( 126deg ); }
+.mm-seg-bar.ang-253 { transform: rotateZ( 126.5deg ); }
+.mm-seg-bar.ang-254 { transform: rotateZ( 127deg ); }
+.mm-seg-bar.ang-255 { transform: rotateZ( 127.5deg ); }
+.mm-seg-bar.ang-256 { transform: rotateZ( 128deg ); }
+.mm-seg-bar.ang-257 { transform: rotateZ( 128.5deg ); }
+.mm-seg-bar.ang-258 { transform: rotateZ( 129deg ); }
+.mm-seg-bar.ang-259 { transform: rotateZ( 129.5deg ); }
+.mm-seg-bar.ang-260 { transform: rotateZ( 130deg ); }
+.mm-seg-bar.ang-261 { transform: rotateZ( 130.5deg ); }
+.mm-seg-bar.ang-262 { transform: rotateZ( 131deg ); }
+.mm-seg-bar.ang-263 { transform: rotateZ( 131.5deg ); }
+.mm-seg-bar.ang-264 { transform: rotateZ( 132deg ); }
+.mm-seg-bar.ang-265 { transform: rotateZ( 132.5deg ); }
+.mm-seg-bar.ang-266 { transform: rotateZ( 133deg ); }
+.mm-seg-bar.ang-267 { transform: rotateZ( 133.5deg ); }
+.mm-seg-bar.ang-268 { transform: rotateZ( 134deg ); }
+.mm-seg-bar.ang-269 { transform: rotateZ( 134.5deg ); }
+.mm-seg-bar.ang-270 { transform: rotateZ( 135deg ); }
+.mm-seg-bar.ang-271 { transform: rotateZ( 135.5deg ); }
+.mm-seg-bar.ang-272 { transform: rotateZ( 136deg ); }
+.mm-seg-bar.ang-273 { transform: rotateZ( 136.5deg ); }
+.mm-seg-bar.ang-274 { transform: rotateZ( 137deg ); }
+.mm-seg-bar.ang-275 { transform: rotateZ( 137.5deg ); }
+.mm-seg-bar.ang-276 { transform: rotateZ( 138deg ); }
+.mm-seg-bar.ang-277 { transform: rotateZ( 138.5deg ); }
+.mm-seg-bar.ang-278 { transform: rotateZ( 139deg ); }
+.mm-seg-bar.ang-279 { transform: rotateZ( 139.5deg ); }
+.mm-seg-bar.ang-280 { transform: rotateZ( 140deg ); }
+.mm-seg-bar.ang-281 { transform: rotateZ( 140.5deg ); }
+.mm-seg-bar.ang-282 { transform: rotateZ( 141deg ); }
+.mm-seg-bar.ang-283 { transform: rotateZ( 141.5deg ); }
+.mm-seg-bar.ang-284 { transform: rotateZ( 142deg ); }
+.mm-seg-bar.ang-285 { transform: rotateZ( 142.5deg ); }
+.mm-seg-bar.ang-286 { transform: rotateZ( 143deg ); }
+.mm-seg-bar.ang-287 { transform: rotateZ( 143.5deg ); }
+.mm-seg-bar.ang-288 { transform: rotateZ( 144deg ); }
+.mm-seg-bar.ang-289 { transform: rotateZ( 144.5deg ); }
+.mm-seg-bar.ang-290 { transform: rotateZ( 145deg ); }
+.mm-seg-bar.ang-291 { transform: rotateZ( 145.5deg ); }
+.mm-seg-bar.ang-292 { transform: rotateZ( 146deg ); }
+.mm-seg-bar.ang-293 { transform: rotateZ( 146.5deg ); }
+.mm-seg-bar.ang-294 { transform: rotateZ( 147deg ); }
+.mm-seg-bar.ang-295 { transform: rotateZ( 147.5deg ); }
+.mm-seg-bar.ang-296 { transform: rotateZ( 148deg ); }
+.mm-seg-bar.ang-297 { transform: rotateZ( 148.5deg ); }
+.mm-seg-bar.ang-298 { transform: rotateZ( 149deg ); }
+.mm-seg-bar.ang-299 { transform: rotateZ( 149.5deg ); }
+.mm-seg-bar.ang-300 { transform: rotateZ( 150deg ); }
+.mm-seg-bar.ang-301 { transform: rotateZ( 150.5deg ); }
+.mm-seg-bar.ang-302 { transform: rotateZ( 151deg ); }
+.mm-seg-bar.ang-303 { transform: rotateZ( 151.5deg ); }
+.mm-seg-bar.ang-304 { transform: rotateZ( 152deg ); }
+.mm-seg-bar.ang-305 { transform: rotateZ( 152.5deg ); }
+.mm-seg-bar.ang-306 { transform: rotateZ( 153deg ); }
+.mm-seg-bar.ang-307 { transform: rotateZ( 153.5deg ); }
+.mm-seg-bar.ang-308 { transform: rotateZ( 154deg ); }
+.mm-seg-bar.ang-309 { transform: rotateZ( 154.5deg ); }
+.mm-seg-bar.ang-310 { transform: rotateZ( 155deg ); }
+.mm-seg-bar.ang-311 { transform: rotateZ( 155.5deg ); }
+.mm-seg-bar.ang-312 { transform: rotateZ( 156deg ); }
+.mm-seg-bar.ang-313 { transform: rotateZ( 156.5deg ); }
+.mm-seg-bar.ang-314 { transform: rotateZ( 157deg ); }
+.mm-seg-bar.ang-315 { transform: rotateZ( 157.5deg ); }
+.mm-seg-bar.ang-316 { transform: rotateZ( 158deg ); }
+.mm-seg-bar.ang-317 { transform: rotateZ( 158.5deg ); }
+.mm-seg-bar.ang-318 { transform: rotateZ( 159deg ); }
+.mm-seg-bar.ang-319 { transform: rotateZ( 159.5deg ); }
+.mm-seg-bar.ang-320 { transform: rotateZ( 160deg ); }
+.mm-seg-bar.ang-321 { transform: rotateZ( 160.5deg ); }
+.mm-seg-bar.ang-322 { transform: rotateZ( 161deg ); }
+.mm-seg-bar.ang-323 { transform: rotateZ( 161.5deg ); }
+.mm-seg-bar.ang-324 { transform: rotateZ( 162deg ); }
+.mm-seg-bar.ang-325 { transform: rotateZ( 162.5deg ); }
+.mm-seg-bar.ang-326 { transform: rotateZ( 163deg ); }
+.mm-seg-bar.ang-327 { transform: rotateZ( 163.5deg ); }
+.mm-seg-bar.ang-328 { transform: rotateZ( 164deg ); }
+.mm-seg-bar.ang-329 { transform: rotateZ( 164.5deg ); }
+.mm-seg-bar.ang-330 { transform: rotateZ( 165deg ); }
+.mm-seg-bar.ang-331 { transform: rotateZ( 165.5deg ); }
+.mm-seg-bar.ang-332 { transform: rotateZ( 166deg ); }
+.mm-seg-bar.ang-333 { transform: rotateZ( 166.5deg ); }
+.mm-seg-bar.ang-334 { transform: rotateZ( 167deg ); }
+.mm-seg-bar.ang-335 { transform: rotateZ( 167.5deg ); }
+.mm-seg-bar.ang-336 { transform: rotateZ( 168deg ); }
+.mm-seg-bar.ang-337 { transform: rotateZ( 168.5deg ); }
+.mm-seg-bar.ang-338 { transform: rotateZ( 169deg ); }
+.mm-seg-bar.ang-339 { transform: rotateZ( 169.5deg ); }
+.mm-seg-bar.ang-340 { transform: rotateZ( 170deg ); }
+.mm-seg-bar.ang-341 { transform: rotateZ( 170.5deg ); }
+.mm-seg-bar.ang-342 { transform: rotateZ( 171deg ); }
+.mm-seg-bar.ang-343 { transform: rotateZ( 171.5deg ); }
+.mm-seg-bar.ang-344 { transform: rotateZ( 172deg ); }
+.mm-seg-bar.ang-345 { transform: rotateZ( 172.5deg ); }
+.mm-seg-bar.ang-346 { transform: rotateZ( 173deg ); }
+.mm-seg-bar.ang-347 { transform: rotateZ( 173.5deg ); }
+.mm-seg-bar.ang-348 { transform: rotateZ( 174deg ); }
+.mm-seg-bar.ang-349 { transform: rotateZ( 174.5deg ); }
+.mm-seg-bar.ang-350 { transform: rotateZ( 175deg ); }
+.mm-seg-bar.ang-351 { transform: rotateZ( 175.5deg ); }
+.mm-seg-bar.ang-352 { transform: rotateZ( 176deg ); }
+.mm-seg-bar.ang-353 { transform: rotateZ( 176.5deg ); }
+.mm-seg-bar.ang-354 { transform: rotateZ( 177deg ); }
+.mm-seg-bar.ang-355 { transform: rotateZ( 177.5deg ); }
+.mm-seg-bar.ang-356 { transform: rotateZ( 178deg ); }
+.mm-seg-bar.ang-357 { transform: rotateZ( 178.5deg ); }
+.mm-seg-bar.ang-358 { transform: rotateZ( 179deg ); }
+.mm-seg-bar.ang-359 { transform: rotateZ( 179.5deg ); }
+.mm-seg-bar.ang-360 { transform: rotateZ( 180deg ); }
+.mm-seg-bar.ang-361 { transform: rotateZ( 180.5deg ); }
+.mm-seg-bar.ang-362 { transform: rotateZ( 181deg ); }
+.mm-seg-bar.ang-363 { transform: rotateZ( 181.5deg ); }
+.mm-seg-bar.ang-364 { transform: rotateZ( 182deg ); }
+.mm-seg-bar.ang-365 { transform: rotateZ( 182.5deg ); }
+.mm-seg-bar.ang-366 { transform: rotateZ( 183deg ); }
+.mm-seg-bar.ang-367 { transform: rotateZ( 183.5deg ); }
+.mm-seg-bar.ang-368 { transform: rotateZ( 184deg ); }
+.mm-seg-bar.ang-369 { transform: rotateZ( 184.5deg ); }
+.mm-seg-bar.ang-370 { transform: rotateZ( 185deg ); }
+.mm-seg-bar.ang-371 { transform: rotateZ( 185.5deg ); }
+.mm-seg-bar.ang-372 { transform: rotateZ( 186deg ); }
+.mm-seg-bar.ang-373 { transform: rotateZ( 186.5deg ); }
+.mm-seg-bar.ang-374 { transform: rotateZ( 187deg ); }
+.mm-seg-bar.ang-375 { transform: rotateZ( 187.5deg ); }
+.mm-seg-bar.ang-376 { transform: rotateZ( 188deg ); }
+.mm-seg-bar.ang-377 { transform: rotateZ( 188.5deg ); }
+.mm-seg-bar.ang-378 { transform: rotateZ( 189deg ); }
+.mm-seg-bar.ang-379 { transform: rotateZ( 189.5deg ); }
+.mm-seg-bar.ang-380 { transform: rotateZ( 190deg ); }
+.mm-seg-bar.ang-381 { transform: rotateZ( 190.5deg ); }
+.mm-seg-bar.ang-382 { transform: rotateZ( 191deg ); }
+.mm-seg-bar.ang-383 { transform: rotateZ( 191.5deg ); }
+.mm-seg-bar.ang-384 { transform: rotateZ( 192deg ); }
+.mm-seg-bar.ang-385 { transform: rotateZ( 192.5deg ); }
+.mm-seg-bar.ang-386 { transform: rotateZ( 193deg ); }
+.mm-seg-bar.ang-387 { transform: rotateZ( 193.5deg ); }
+.mm-seg-bar.ang-388 { transform: rotateZ( 194deg ); }
+.mm-seg-bar.ang-389 { transform: rotateZ( 194.5deg ); }
+.mm-seg-bar.ang-390 { transform: rotateZ( 195deg ); }
+.mm-seg-bar.ang-391 { transform: rotateZ( 195.5deg ); }
+.mm-seg-bar.ang-392 { transform: rotateZ( 196deg ); }
+.mm-seg-bar.ang-393 { transform: rotateZ( 196.5deg ); }
+.mm-seg-bar.ang-394 { transform: rotateZ( 197deg ); }
+.mm-seg-bar.ang-395 { transform: rotateZ( 197.5deg ); }
+.mm-seg-bar.ang-396 { transform: rotateZ( 198deg ); }
+.mm-seg-bar.ang-397 { transform: rotateZ( 198.5deg ); }
+.mm-seg-bar.ang-398 { transform: rotateZ( 199deg ); }
+.mm-seg-bar.ang-399 { transform: rotateZ( 199.5deg ); }
+.mm-seg-bar.ang-400 { transform: rotateZ( 200deg ); }
+.mm-seg-bar.ang-401 { transform: rotateZ( 200.5deg ); }
+.mm-seg-bar.ang-402 { transform: rotateZ( 201deg ); }
+.mm-seg-bar.ang-403 { transform: rotateZ( 201.5deg ); }
+.mm-seg-bar.ang-404 { transform: rotateZ( 202deg ); }
+.mm-seg-bar.ang-405 { transform: rotateZ( 202.5deg ); }
+.mm-seg-bar.ang-406 { transform: rotateZ( 203deg ); }
+.mm-seg-bar.ang-407 { transform: rotateZ( 203.5deg ); }
+.mm-seg-bar.ang-408 { transform: rotateZ( 204deg ); }
+.mm-seg-bar.ang-409 { transform: rotateZ( 204.5deg ); }
+.mm-seg-bar.ang-410 { transform: rotateZ( 205deg ); }
+.mm-seg-bar.ang-411 { transform: rotateZ( 205.5deg ); }
+.mm-seg-bar.ang-412 { transform: rotateZ( 206deg ); }
+.mm-seg-bar.ang-413 { transform: rotateZ( 206.5deg ); }
+.mm-seg-bar.ang-414 { transform: rotateZ( 207deg ); }
+.mm-seg-bar.ang-415 { transform: rotateZ( 207.5deg ); }
+.mm-seg-bar.ang-416 { transform: rotateZ( 208deg ); }
+.mm-seg-bar.ang-417 { transform: rotateZ( 208.5deg ); }
+.mm-seg-bar.ang-418 { transform: rotateZ( 209deg ); }
+.mm-seg-bar.ang-419 { transform: rotateZ( 209.5deg ); }
+.mm-seg-bar.ang-420 { transform: rotateZ( 210deg ); }
+.mm-seg-bar.ang-421 { transform: rotateZ( 210.5deg ); }
+.mm-seg-bar.ang-422 { transform: rotateZ( 211deg ); }
+.mm-seg-bar.ang-423 { transform: rotateZ( 211.5deg ); }
+.mm-seg-bar.ang-424 { transform: rotateZ( 212deg ); }
+.mm-seg-bar.ang-425 { transform: rotateZ( 212.5deg ); }
+.mm-seg-bar.ang-426 { transform: rotateZ( 213deg ); }
+.mm-seg-bar.ang-427 { transform: rotateZ( 213.5deg ); }
+.mm-seg-bar.ang-428 { transform: rotateZ( 214deg ); }
+.mm-seg-bar.ang-429 { transform: rotateZ( 214.5deg ); }
+.mm-seg-bar.ang-430 { transform: rotateZ( 215deg ); }
+.mm-seg-bar.ang-431 { transform: rotateZ( 215.5deg ); }
+.mm-seg-bar.ang-432 { transform: rotateZ( 216deg ); }
+.mm-seg-bar.ang-433 { transform: rotateZ( 216.5deg ); }
+.mm-seg-bar.ang-434 { transform: rotateZ( 217deg ); }
+.mm-seg-bar.ang-435 { transform: rotateZ( 217.5deg ); }
+.mm-seg-bar.ang-436 { transform: rotateZ( 218deg ); }
+.mm-seg-bar.ang-437 { transform: rotateZ( 218.5deg ); }
+.mm-seg-bar.ang-438 { transform: rotateZ( 219deg ); }
+.mm-seg-bar.ang-439 { transform: rotateZ( 219.5deg ); }
+.mm-seg-bar.ang-440 { transform: rotateZ( 220deg ); }
+.mm-seg-bar.ang-441 { transform: rotateZ( 220.5deg ); }
+.mm-seg-bar.ang-442 { transform: rotateZ( 221deg ); }
+.mm-seg-bar.ang-443 { transform: rotateZ( 221.5deg ); }
+.mm-seg-bar.ang-444 { transform: rotateZ( 222deg ); }
+.mm-seg-bar.ang-445 { transform: rotateZ( 222.5deg ); }
+.mm-seg-bar.ang-446 { transform: rotateZ( 223deg ); }
+.mm-seg-bar.ang-447 { transform: rotateZ( 223.5deg ); }
+.mm-seg-bar.ang-448 { transform: rotateZ( 224deg ); }
+.mm-seg-bar.ang-449 { transform: rotateZ( 224.5deg ); }
+.mm-seg-bar.ang-450 { transform: rotateZ( 225deg ); }
+.mm-seg-bar.ang-451 { transform: rotateZ( 225.5deg ); }
+.mm-seg-bar.ang-452 { transform: rotateZ( 226deg ); }
+.mm-seg-bar.ang-453 { transform: rotateZ( 226.5deg ); }
+.mm-seg-bar.ang-454 { transform: rotateZ( 227deg ); }
+.mm-seg-bar.ang-455 { transform: rotateZ( 227.5deg ); }
+.mm-seg-bar.ang-456 { transform: rotateZ( 228deg ); }
+.mm-seg-bar.ang-457 { transform: rotateZ( 228.5deg ); }
+.mm-seg-bar.ang-458 { transform: rotateZ( 229deg ); }
+.mm-seg-bar.ang-459 { transform: rotateZ( 229.5deg ); }
+.mm-seg-bar.ang-460 { transform: rotateZ( 230deg ); }
+.mm-seg-bar.ang-461 { transform: rotateZ( 230.5deg ); }
+.mm-seg-bar.ang-462 { transform: rotateZ( 231deg ); }
+.mm-seg-bar.ang-463 { transform: rotateZ( 231.5deg ); }
+.mm-seg-bar.ang-464 { transform: rotateZ( 232deg ); }
+.mm-seg-bar.ang-465 { transform: rotateZ( 232.5deg ); }
+.mm-seg-bar.ang-466 { transform: rotateZ( 233deg ); }
+.mm-seg-bar.ang-467 { transform: rotateZ( 233.5deg ); }
+.mm-seg-bar.ang-468 { transform: rotateZ( 234deg ); }
+.mm-seg-bar.ang-469 { transform: rotateZ( 234.5deg ); }
+.mm-seg-bar.ang-470 { transform: rotateZ( 235deg ); }
+.mm-seg-bar.ang-471 { transform: rotateZ( 235.5deg ); }
+.mm-seg-bar.ang-472 { transform: rotateZ( 236deg ); }
+.mm-seg-bar.ang-473 { transform: rotateZ( 236.5deg ); }
+.mm-seg-bar.ang-474 { transform: rotateZ( 237deg ); }
+.mm-seg-bar.ang-475 { transform: rotateZ( 237.5deg ); }
+.mm-seg-bar.ang-476 { transform: rotateZ( 238deg ); }
+.mm-seg-bar.ang-477 { transform: rotateZ( 238.5deg ); }
+.mm-seg-bar.ang-478 { transform: rotateZ( 239deg ); }
+.mm-seg-bar.ang-479 { transform: rotateZ( 239.5deg ); }
+.mm-seg-bar.ang-480 { transform: rotateZ( 240deg ); }
+.mm-seg-bar.ang-481 { transform: rotateZ( 240.5deg ); }
+.mm-seg-bar.ang-482 { transform: rotateZ( 241deg ); }
+.mm-seg-bar.ang-483 { transform: rotateZ( 241.5deg ); }
+.mm-seg-bar.ang-484 { transform: rotateZ( 242deg ); }
+.mm-seg-bar.ang-485 { transform: rotateZ( 242.5deg ); }
+.mm-seg-bar.ang-486 { transform: rotateZ( 243deg ); }
+.mm-seg-bar.ang-487 { transform: rotateZ( 243.5deg ); }
+.mm-seg-bar.ang-488 { transform: rotateZ( 244deg ); }
+.mm-seg-bar.ang-489 { transform: rotateZ( 244.5deg ); }
+.mm-seg-bar.ang-490 { transform: rotateZ( 245deg ); }
+.mm-seg-bar.ang-491 { transform: rotateZ( 245.5deg ); }
+.mm-seg-bar.ang-492 { transform: rotateZ( 246deg ); }
+.mm-seg-bar.ang-493 { transform: rotateZ( 246.5deg ); }
+.mm-seg-bar.ang-494 { transform: rotateZ( 247deg ); }
+.mm-seg-bar.ang-495 { transform: rotateZ( 247.5deg ); }
+.mm-seg-bar.ang-496 { transform: rotateZ( 248deg ); }
+.mm-seg-bar.ang-497 { transform: rotateZ( 248.5deg ); }
+.mm-seg-bar.ang-498 { transform: rotateZ( 249deg ); }
+.mm-seg-bar.ang-499 { transform: rotateZ( 249.5deg ); }
+.mm-seg-bar.ang-500 { transform: rotateZ( 250deg ); }
+.mm-seg-bar.ang-501 { transform: rotateZ( 250.5deg ); }
+.mm-seg-bar.ang-502 { transform: rotateZ( 251deg ); }
+.mm-seg-bar.ang-503 { transform: rotateZ( 251.5deg ); }
+.mm-seg-bar.ang-504 { transform: rotateZ( 252deg ); }
+.mm-seg-bar.ang-505 { transform: rotateZ( 252.5deg ); }
+.mm-seg-bar.ang-506 { transform: rotateZ( 253deg ); }
+.mm-seg-bar.ang-507 { transform: rotateZ( 253.5deg ); }
+.mm-seg-bar.ang-508 { transform: rotateZ( 254deg ); }
+.mm-seg-bar.ang-509 { transform: rotateZ( 254.5deg ); }
+.mm-seg-bar.ang-510 { transform: rotateZ( 255deg ); }
+.mm-seg-bar.ang-511 { transform: rotateZ( 255.5deg ); }
+.mm-seg-bar.ang-512 { transform: rotateZ( 256deg ); }
+.mm-seg-bar.ang-513 { transform: rotateZ( 256.5deg ); }
+.mm-seg-bar.ang-514 { transform: rotateZ( 257deg ); }
+.mm-seg-bar.ang-515 { transform: rotateZ( 257.5deg ); }
+.mm-seg-bar.ang-516 { transform: rotateZ( 258deg ); }
+.mm-seg-bar.ang-517 { transform: rotateZ( 258.5deg ); }
+.mm-seg-bar.ang-518 { transform: rotateZ( 259deg ); }
+.mm-seg-bar.ang-519 { transform: rotateZ( 259.5deg ); }
+.mm-seg-bar.ang-520 { transform: rotateZ( 260deg ); }
+.mm-seg-bar.ang-521 { transform: rotateZ( 260.5deg ); }
+.mm-seg-bar.ang-522 { transform: rotateZ( 261deg ); }
+.mm-seg-bar.ang-523 { transform: rotateZ( 261.5deg ); }
+.mm-seg-bar.ang-524 { transform: rotateZ( 262deg ); }
+.mm-seg-bar.ang-525 { transform: rotateZ( 262.5deg ); }
+.mm-seg-bar.ang-526 { transform: rotateZ( 263deg ); }
+.mm-seg-bar.ang-527 { transform: rotateZ( 263.5deg ); }
+.mm-seg-bar.ang-528 { transform: rotateZ( 264deg ); }
+.mm-seg-bar.ang-529 { transform: rotateZ( 264.5deg ); }
+.mm-seg-bar.ang-530 { transform: rotateZ( 265deg ); }
+.mm-seg-bar.ang-531 { transform: rotateZ( 265.5deg ); }
+.mm-seg-bar.ang-532 { transform: rotateZ( 266deg ); }
+.mm-seg-bar.ang-533 { transform: rotateZ( 266.5deg ); }
+.mm-seg-bar.ang-534 { transform: rotateZ( 267deg ); }
+.mm-seg-bar.ang-535 { transform: rotateZ( 267.5deg ); }
+.mm-seg-bar.ang-536 { transform: rotateZ( 268deg ); }
+.mm-seg-bar.ang-537 { transform: rotateZ( 268.5deg ); }
+.mm-seg-bar.ang-538 { transform: rotateZ( 269deg ); }
+.mm-seg-bar.ang-539 { transform: rotateZ( 269.5deg ); }
+.mm-seg-bar.ang-540 { transform: rotateZ( 270deg ); }
+.mm-seg-bar.ang-541 { transform: rotateZ( 270.5deg ); }
+.mm-seg-bar.ang-542 { transform: rotateZ( 271deg ); }
+.mm-seg-bar.ang-543 { transform: rotateZ( 271.5deg ); }
+.mm-seg-bar.ang-544 { transform: rotateZ( 272deg ); }
+.mm-seg-bar.ang-545 { transform: rotateZ( 272.5deg ); }
+.mm-seg-bar.ang-546 { transform: rotateZ( 273deg ); }
+.mm-seg-bar.ang-547 { transform: rotateZ( 273.5deg ); }
+.mm-seg-bar.ang-548 { transform: rotateZ( 274deg ); }
+.mm-seg-bar.ang-549 { transform: rotateZ( 274.5deg ); }
+.mm-seg-bar.ang-550 { transform: rotateZ( 275deg ); }
+.mm-seg-bar.ang-551 { transform: rotateZ( 275.5deg ); }
+.mm-seg-bar.ang-552 { transform: rotateZ( 276deg ); }
+.mm-seg-bar.ang-553 { transform: rotateZ( 276.5deg ); }
+.mm-seg-bar.ang-554 { transform: rotateZ( 277deg ); }
+.mm-seg-bar.ang-555 { transform: rotateZ( 277.5deg ); }
+.mm-seg-bar.ang-556 { transform: rotateZ( 278deg ); }
+.mm-seg-bar.ang-557 { transform: rotateZ( 278.5deg ); }
+.mm-seg-bar.ang-558 { transform: rotateZ( 279deg ); }
+.mm-seg-bar.ang-559 { transform: rotateZ( 279.5deg ); }
+.mm-seg-bar.ang-560 { transform: rotateZ( 280deg ); }
+.mm-seg-bar.ang-561 { transform: rotateZ( 280.5deg ); }
+.mm-seg-bar.ang-562 { transform: rotateZ( 281deg ); }
+.mm-seg-bar.ang-563 { transform: rotateZ( 281.5deg ); }
+.mm-seg-bar.ang-564 { transform: rotateZ( 282deg ); }
+.mm-seg-bar.ang-565 { transform: rotateZ( 282.5deg ); }
+.mm-seg-bar.ang-566 { transform: rotateZ( 283deg ); }
+.mm-seg-bar.ang-567 { transform: rotateZ( 283.5deg ); }
+.mm-seg-bar.ang-568 { transform: rotateZ( 284deg ); }
+.mm-seg-bar.ang-569 { transform: rotateZ( 284.5deg ); }
+.mm-seg-bar.ang-570 { transform: rotateZ( 285deg ); }
+.mm-seg-bar.ang-571 { transform: rotateZ( 285.5deg ); }
+.mm-seg-bar.ang-572 { transform: rotateZ( 286deg ); }
+.mm-seg-bar.ang-573 { transform: rotateZ( 286.5deg ); }
+.mm-seg-bar.ang-574 { transform: rotateZ( 287deg ); }
+.mm-seg-bar.ang-575 { transform: rotateZ( 287.5deg ); }
+.mm-seg-bar.ang-576 { transform: rotateZ( 288deg ); }
+.mm-seg-bar.ang-577 { transform: rotateZ( 288.5deg ); }
+.mm-seg-bar.ang-578 { transform: rotateZ( 289deg ); }
+.mm-seg-bar.ang-579 { transform: rotateZ( 289.5deg ); }
+.mm-seg-bar.ang-580 { transform: rotateZ( 290deg ); }
+.mm-seg-bar.ang-581 { transform: rotateZ( 290.5deg ); }
+.mm-seg-bar.ang-582 { transform: rotateZ( 291deg ); }
+.mm-seg-bar.ang-583 { transform: rotateZ( 291.5deg ); }
+.mm-seg-bar.ang-584 { transform: rotateZ( 292deg ); }
+.mm-seg-bar.ang-585 { transform: rotateZ( 292.5deg ); }
+.mm-seg-bar.ang-586 { transform: rotateZ( 293deg ); }
+.mm-seg-bar.ang-587 { transform: rotateZ( 293.5deg ); }
+.mm-seg-bar.ang-588 { transform: rotateZ( 294deg ); }
+.mm-seg-bar.ang-589 { transform: rotateZ( 294.5deg ); }
+.mm-seg-bar.ang-590 { transform: rotateZ( 295deg ); }
+.mm-seg-bar.ang-591 { transform: rotateZ( 295.5deg ); }
+.mm-seg-bar.ang-592 { transform: rotateZ( 296deg ); }
+.mm-seg-bar.ang-593 { transform: rotateZ( 296.5deg ); }
+.mm-seg-bar.ang-594 { transform: rotateZ( 297deg ); }
+.mm-seg-bar.ang-595 { transform: rotateZ( 297.5deg ); }
+.mm-seg-bar.ang-596 { transform: rotateZ( 298deg ); }
+.mm-seg-bar.ang-597 { transform: rotateZ( 298.5deg ); }
+.mm-seg-bar.ang-598 { transform: rotateZ( 299deg ); }
+.mm-seg-bar.ang-599 { transform: rotateZ( 299.5deg ); }
+.mm-seg-bar.ang-600 { transform: rotateZ( 300deg ); }
+.mm-seg-bar.ang-601 { transform: rotateZ( 300.5deg ); }
+.mm-seg-bar.ang-602 { transform: rotateZ( 301deg ); }
+.mm-seg-bar.ang-603 { transform: rotateZ( 301.5deg ); }
+.mm-seg-bar.ang-604 { transform: rotateZ( 302deg ); }
+.mm-seg-bar.ang-605 { transform: rotateZ( 302.5deg ); }
+.mm-seg-bar.ang-606 { transform: rotateZ( 303deg ); }
+.mm-seg-bar.ang-607 { transform: rotateZ( 303.5deg ); }
+.mm-seg-bar.ang-608 { transform: rotateZ( 304deg ); }
+.mm-seg-bar.ang-609 { transform: rotateZ( 304.5deg ); }
+.mm-seg-bar.ang-610 { transform: rotateZ( 305deg ); }
+.mm-seg-bar.ang-611 { transform: rotateZ( 305.5deg ); }
+.mm-seg-bar.ang-612 { transform: rotateZ( 306deg ); }
+.mm-seg-bar.ang-613 { transform: rotateZ( 306.5deg ); }
+.mm-seg-bar.ang-614 { transform: rotateZ( 307deg ); }
+.mm-seg-bar.ang-615 { transform: rotateZ( 307.5deg ); }
+.mm-seg-bar.ang-616 { transform: rotateZ( 308deg ); }
+.mm-seg-bar.ang-617 { transform: rotateZ( 308.5deg ); }
+.mm-seg-bar.ang-618 { transform: rotateZ( 309deg ); }
+.mm-seg-bar.ang-619 { transform: rotateZ( 309.5deg ); }
+.mm-seg-bar.ang-620 { transform: rotateZ( 310deg ); }
+.mm-seg-bar.ang-621 { transform: rotateZ( 310.5deg ); }
+.mm-seg-bar.ang-622 { transform: rotateZ( 311deg ); }
+.mm-seg-bar.ang-623 { transform: rotateZ( 311.5deg ); }
+.mm-seg-bar.ang-624 { transform: rotateZ( 312deg ); }
+.mm-seg-bar.ang-625 { transform: rotateZ( 312.5deg ); }
+.mm-seg-bar.ang-626 { transform: rotateZ( 313deg ); }
+.mm-seg-bar.ang-627 { transform: rotateZ( 313.5deg ); }
+.mm-seg-bar.ang-628 { transform: rotateZ( 314deg ); }
+.mm-seg-bar.ang-629 { transform: rotateZ( 314.5deg ); }
+.mm-seg-bar.ang-630 { transform: rotateZ( 315deg ); }
+.mm-seg-bar.ang-631 { transform: rotateZ( 315.5deg ); }
+.mm-seg-bar.ang-632 { transform: rotateZ( 316deg ); }
+.mm-seg-bar.ang-633 { transform: rotateZ( 316.5deg ); }
+.mm-seg-bar.ang-634 { transform: rotateZ( 317deg ); }
+.mm-seg-bar.ang-635 { transform: rotateZ( 317.5deg ); }
+.mm-seg-bar.ang-636 { transform: rotateZ( 318deg ); }
+.mm-seg-bar.ang-637 { transform: rotateZ( 318.5deg ); }
+.mm-seg-bar.ang-638 { transform: rotateZ( 319deg ); }
+.mm-seg-bar.ang-639 { transform: rotateZ( 319.5deg ); }
+.mm-seg-bar.ang-640 { transform: rotateZ( 320deg ); }
+.mm-seg-bar.ang-641 { transform: rotateZ( 320.5deg ); }
+.mm-seg-bar.ang-642 { transform: rotateZ( 321deg ); }
+.mm-seg-bar.ang-643 { transform: rotateZ( 321.5deg ); }
+.mm-seg-bar.ang-644 { transform: rotateZ( 322deg ); }
+.mm-seg-bar.ang-645 { transform: rotateZ( 322.5deg ); }
+.mm-seg-bar.ang-646 { transform: rotateZ( 323deg ); }
+.mm-seg-bar.ang-647 { transform: rotateZ( 323.5deg ); }
+.mm-seg-bar.ang-648 { transform: rotateZ( 324deg ); }
+.mm-seg-bar.ang-649 { transform: rotateZ( 324.5deg ); }
+.mm-seg-bar.ang-650 { transform: rotateZ( 325deg ); }
+.mm-seg-bar.ang-651 { transform: rotateZ( 325.5deg ); }
+.mm-seg-bar.ang-652 { transform: rotateZ( 326deg ); }
+.mm-seg-bar.ang-653 { transform: rotateZ( 326.5deg ); }
+.mm-seg-bar.ang-654 { transform: rotateZ( 327deg ); }
+.mm-seg-bar.ang-655 { transform: rotateZ( 327.5deg ); }
+.mm-seg-bar.ang-656 { transform: rotateZ( 328deg ); }
+.mm-seg-bar.ang-657 { transform: rotateZ( 328.5deg ); }
+.mm-seg-bar.ang-658 { transform: rotateZ( 329deg ); }
+.mm-seg-bar.ang-659 { transform: rotateZ( 329.5deg ); }
+.mm-seg-bar.ang-660 { transform: rotateZ( 330deg ); }
+.mm-seg-bar.ang-661 { transform: rotateZ( 330.5deg ); }
+.mm-seg-bar.ang-662 { transform: rotateZ( 331deg ); }
+.mm-seg-bar.ang-663 { transform: rotateZ( 331.5deg ); }
+.mm-seg-bar.ang-664 { transform: rotateZ( 332deg ); }
+.mm-seg-bar.ang-665 { transform: rotateZ( 332.5deg ); }
+.mm-seg-bar.ang-666 { transform: rotateZ( 333deg ); }
+.mm-seg-bar.ang-667 { transform: rotateZ( 333.5deg ); }
+.mm-seg-bar.ang-668 { transform: rotateZ( 334deg ); }
+.mm-seg-bar.ang-669 { transform: rotateZ( 334.5deg ); }
+.mm-seg-bar.ang-670 { transform: rotateZ( 335deg ); }
+.mm-seg-bar.ang-671 { transform: rotateZ( 335.5deg ); }
+.mm-seg-bar.ang-672 { transform: rotateZ( 336deg ); }
+.mm-seg-bar.ang-673 { transform: rotateZ( 336.5deg ); }
+.mm-seg-bar.ang-674 { transform: rotateZ( 337deg ); }
+.mm-seg-bar.ang-675 { transform: rotateZ( 337.5deg ); }
+.mm-seg-bar.ang-676 { transform: rotateZ( 338deg ); }
+.mm-seg-bar.ang-677 { transform: rotateZ( 338.5deg ); }
+.mm-seg-bar.ang-678 { transform: rotateZ( 339deg ); }
+.mm-seg-bar.ang-679 { transform: rotateZ( 339.5deg ); }
+.mm-seg-bar.ang-680 { transform: rotateZ( 340deg ); }
+.mm-seg-bar.ang-681 { transform: rotateZ( 340.5deg ); }
+.mm-seg-bar.ang-682 { transform: rotateZ( 341deg ); }
+.mm-seg-bar.ang-683 { transform: rotateZ( 341.5deg ); }
+.mm-seg-bar.ang-684 { transform: rotateZ( 342deg ); }
+.mm-seg-bar.ang-685 { transform: rotateZ( 342.5deg ); }
+.mm-seg-bar.ang-686 { transform: rotateZ( 343deg ); }
+.mm-seg-bar.ang-687 { transform: rotateZ( 343.5deg ); }
+.mm-seg-bar.ang-688 { transform: rotateZ( 344deg ); }
+.mm-seg-bar.ang-689 { transform: rotateZ( 344.5deg ); }
+.mm-seg-bar.ang-690 { transform: rotateZ( 345deg ); }
+.mm-seg-bar.ang-691 { transform: rotateZ( 345.5deg ); }
+.mm-seg-bar.ang-692 { transform: rotateZ( 346deg ); }
+.mm-seg-bar.ang-693 { transform: rotateZ( 346.5deg ); }
+.mm-seg-bar.ang-694 { transform: rotateZ( 347deg ); }
+.mm-seg-bar.ang-695 { transform: rotateZ( 347.5deg ); }
+.mm-seg-bar.ang-696 { transform: rotateZ( 348deg ); }
+.mm-seg-bar.ang-697 { transform: rotateZ( 348.5deg ); }
+.mm-seg-bar.ang-698 { transform: rotateZ( 349deg ); }
+.mm-seg-bar.ang-699 { transform: rotateZ( 349.5deg ); }
+.mm-seg-bar.ang-700 { transform: rotateZ( 350deg ); }
+.mm-seg-bar.ang-701 { transform: rotateZ( 350.5deg ); }
+.mm-seg-bar.ang-702 { transform: rotateZ( 351deg ); }
+.mm-seg-bar.ang-703 { transform: rotateZ( 351.5deg ); }
+.mm-seg-bar.ang-704 { transform: rotateZ( 352deg ); }
+.mm-seg-bar.ang-705 { transform: rotateZ( 352.5deg ); }
+.mm-seg-bar.ang-706 { transform: rotateZ( 353deg ); }
+.mm-seg-bar.ang-707 { transform: rotateZ( 353.5deg ); }
+.mm-seg-bar.ang-708 { transform: rotateZ( 354deg ); }
+.mm-seg-bar.ang-709 { transform: rotateZ( 354.5deg ); }
+.mm-seg-bar.ang-710 { transform: rotateZ( 355deg ); }
+.mm-seg-bar.ang-711 { transform: rotateZ( 355.5deg ); }
+.mm-seg-bar.ang-712 { transform: rotateZ( 356deg ); }
+.mm-seg-bar.ang-713 { transform: rotateZ( 356.5deg ); }
+.mm-seg-bar.ang-714 { transform: rotateZ( 357deg ); }
+.mm-seg-bar.ang-715 { transform: rotateZ( 357.5deg ); }
+.mm-seg-bar.ang-716 { transform: rotateZ( 358deg ); }
+.mm-seg-bar.ang-717 { transform: rotateZ( 358.5deg ); }
+.mm-seg-bar.ang-718 { transform: rotateZ( 359deg ); }
+.mm-seg-bar.ang-719 { transform: rotateZ( 359.5deg ); }
+/* GEOMETRY:END */
 
 /* Shrink: dur-N on the next zone's three panels (MinimapLayout.Durations). After the panels' own 0 s. */
 .dur-5 { transition-duration: 5.0s; }

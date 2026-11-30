@@ -32,6 +32,7 @@ IUiHandle handle = kit.Overlays.Show(player, new OverlayOptions
 |---|---|---|
 | `Effect` | required | The effect, class `fx-<name>` on `ov_fx`. See below. Blank hides the overlay. |
 | `Seconds` | `0` | Time on screen. `0` or less keeps it until it is hidden. |
+| `Transition` | `Instant` | `Instant`: on and off at once. `Fade`: fades in, and fades out over 0.4 s before it goes. |
 | `KeepOnDeath` | `false` | Most states end with the player: by default the effect goes when they die. |
 
 ## The effects

@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using PanoramaManager;
@@ -32,7 +34,16 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
     private const string FrameId = "mm_frame";
     private const string MapId = "mm_map";
     private const int SelfSlot = 0;
-    private const int RotSteps = 36;
+
+    /// <summary>Degrees per class of the <c>rot-N</c> ladder.</summary>
+    private const float RotStep = 2.5f;
+
+    /// <summary>
+    /// Lowest and highest unwrapped heading of the ladder: <c>rot-0</c> and <c>rot-288</c>. An icon is kept on the turn
+    /// nearest its last one, so its glide never spins the long way past north.
+    /// </summary>
+    private const float RotMin = -180f;
+    private const float RotMax = 540f;
 
     private const float MinFollowInterval = 0.05f;
 
@@ -66,6 +77,15 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         public MinimapMark? Self { get; set; }
 
         public readonly Dictionary<int, Tracked> Tracks = new();
+
+        /// <summary>Unwrapped heading painted last, per marker slot.</summary>
+        public readonly Dictionary<int, float> Turns = new();
+
+        /// <summary>The player's trace: drawing-grid cells, in click order. Goes with the viewer, so a closed map loses it.</summary>
+        public readonly List<(int C, int R)> Trace = [];
+
+        /// <summary>Attack2 held at the last read: a press is the edge from up to down.</summary>
+        public bool Attack2Held { get; set; }
     }
 
     /// <summary>A followed player: by SteamID for a human (survives a reconnect), by entity slot for a bot.</summary>
@@ -120,6 +140,9 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
 
     protected override Viewer CreateViewer(int slot) => new(NewClient());
 
+    /// <summary>An interactive map takes the mouse: its clickable markers are buttons. Layout is set before the spawn.</summary>
+    protected override bool CapturesInput => Layout is MinimapLayout { Interactive: true };
+
     // Per viewer ----------------------------------------------------------------------------------
 
     public IUiHandle Show(CCSPlayerController player, MinimapOptions options)
@@ -146,6 +169,10 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
             viewer.Self = null;
         }
 
+        // A Show opens the map anew: no trace from before.
+        viewer.Trace.Clear();
+        viewer.Attack2Held = true;
+
         Sample(player, viewer);
         Paint(player, viewer);
         viewer.Client.Class(player, FrameId, "hidden", false);
@@ -153,6 +180,11 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         if (options.FollowSelf)
         {
             Follow(player, viewer, Math.Max(MinFollowInterval, options.FollowInterval));
+        }
+
+        if (Draws(viewer))
+        {
+            WatchErase(player, viewer);
         }
 
         return handle;
@@ -417,12 +449,16 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         }
     }
 
+    /// <summary>The followed player, if on the server: by SteamID for a human, by slot for a bot.</summary>
+    private static CCSPlayerController? Target(Tracked tracked) =>
+        tracked.SteamId != 0UL
+            ? Utilities.GetPlayers().FirstOrDefault(p => p is { IsValid: true } && p.SteamID == tracked.SteamId)
+            : Utilities.GetPlayerFromSlot(tracked.EntitySlot) is { IsValid: true, IsBot: true } bot ? bot : null;
+
     /// <summary>The marker for a tracked player now: alive = live position, dead = last one faded, gone = none.</summary>
     private static MinimapMark? Resolve(Tracked tracked)
     {
-        CCSPlayerController? target = tracked.SteamId != 0UL
-            ? Utilities.GetPlayers().FirstOrDefault(p => p is { IsValid: true } && p.SteamID == tracked.SteamId)
-            : Utilities.GetPlayerFromSlot(tracked.EntitySlot) is { IsValid: true, IsBot: true } bot ? bot : null;
+        CCSPlayerController? target = Target(tracked);
         if (target == null)
         {
             tracked.Last = null;
@@ -434,7 +470,7 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         CCSPlayerPawn? pawn = target.PlayerPawn.Value;
         if (pawn is { IsValid: true } && target.PawnIsAlive && pawn.AbsOrigin is { } origin)
         {
-            tracked.Last = new MinimapMark(track.Slot, track.Kind, origin.X, origin.Y, pawn.EyeAngles.Y, null, label, track.Style);
+            tracked.Last = new MinimapMark(track.Slot, track.Kind, origin.X, origin.Y, pawn.EyeAngles.Y, null, label, track.Style, track.Clickable);
             return tracked.Last;
         }
 
@@ -444,6 +480,152 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         }
 
         return tracked.Last with { State = MinimapNames.Dead, Label = label };
+    }
+
+    /// <summary><c>mm_mark_&lt;slot&gt;_btn</c> clicked: the marker drawn in that slot, if it is clickable, to OnClick.</summary>
+    private void Clicked(CCSPlayerController player, string elementId)
+    {
+        if (Viewers.TryGetValue(player.Slot, out Viewer? drawing) && Draws(drawing))
+        {
+            if (elementId == ClearId)
+            {
+                ClearTrace(player);
+                return;
+            }
+
+            Match cell = CellButton.Match(elementId);
+            if (cell.Success)
+            {
+                AddPoint(player, drawing, int.Parse(cell.Groups[1].Value, CultureInfo.InvariantCulture),
+                    int.Parse(cell.Groups[2].Value, CultureInfo.InvariantCulture));
+                return;
+            }
+        }
+
+        Match match = MarkButton.Match(elementId);
+        if (!match.Success
+            || !Viewers.TryGetValue(player.Slot, out Viewer? viewer)
+            || viewer.Options?.OnClick is not { } onClick)
+        {
+            return;
+        }
+
+        int slot = int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
+        MinimapMark? mark = slot == SelfSlot && viewer.Self != null
+            ? viewer.Self
+            : viewer.Marks.GetValueOrDefault(slot) ?? _globalMarks.GetValueOrDefault(slot);
+        if (mark is not { Clickable: true })
+        {
+            return;
+        }
+
+        Tracked? tracked = viewer.Tracks.GetValueOrDefault(slot) ?? _globalTracks.GetValueOrDefault(slot);
+        CCSPlayerController? target = tracked == null ? null : Target(tracked);
+        onClick(new MinimapClick(player, mark, target));
+    }
+
+    private static readonly Regex MarkButton = new(@"^mm_mark_(\d+)_btn$", RegexOptions.Compiled);
+    private static readonly Regex CellButton = new(@"^mm_cell_(\d+)_(\d+)$", RegexOptions.Compiled);
+    private const string ClearId = "mm_draw_clear";
+
+    /// <summary><c>len-N</c>: N eighths of a cell. <c>ang-N</c>: N half degrees (tools/minimap_css.py LENGTH_STEPS, ANGLE_STEPS).</summary>
+    private const int LengthSteps = 8;
+    private const int AngleSteps = 2;
+
+    // Drawing ---------------------------------------------------------------------------------------
+
+    /// <summary>The viewer draws: asked for, on a layout with a grid and a pool of segments.</summary>
+    private bool Draws(Viewer viewer) =>
+        viewer.Options is { Draw: true } && _layout is { Interactive: true, DrawCells: > 0, DrawSegments: > 0 };
+
+    /// <summary>A point at cell (c, r), joined to the last one. Past the pool, or on the last point, nothing.</summary>
+    private void AddPoint(CCSPlayerController player, Viewer viewer, int c, int r)
+    {
+        int cells = _layout.DrawCells;
+        if (c < 0 || r < 0 || c >= cells || r >= cells || viewer.Trace.Count >= _layout.DrawSegments
+            || (viewer.Trace.Count > 0 && viewer.Trace[^1] == (c, r)))
+        {
+            return;
+        }
+
+        viewer.Trace.Add((c, r));
+        PaintSegment(player, viewer, viewer.Trace.Count - 1);
+    }
+
+    /// <summary>Erases one player's trace on this layout.</summary>
+    public void ClearTrace(CCSPlayerController player)
+    {
+        if (player is not { IsValid: true } || !Viewers.TryGetValue(player.Slot, out Viewer? viewer) || viewer.Trace.Count == 0)
+        {
+            return;
+        }
+
+        viewer.Trace.Clear();
+        PaintTrace(player, viewer);
+    }
+
+    /// <summary>
+    /// Segment <paramref name="index"/>: from point index-1 to point index, the first one a dot. <c>gx-N</c> / <c>gy-N</c>
+    /// put its start on a cell's centre, <c>len-N</c> its length in eighths of a cell, <c>ang-N</c> its angle in half degrees
+    /// clockwise from east: a line within a pixel of both points.
+    /// </summary>
+    private void PaintSegment(CCSPlayerController player, Viewer viewer, int index)
+    {
+        ClientState client = viewer.Client;
+        string id = $"mm_seg_{index}";
+        (int c, int r) = viewer.Trace[index];
+        (int fromC, int fromR) = index == 0 ? (c, r) : viewer.Trace[index - 1];
+        (int dx, int dy) = (c - fromC, r - fromR);
+        int length = (int)Math.Round(Math.Sqrt(dx * dx + dy * dy) * LengthSteps);
+        int angle = length == 0 ? 0 : ((int)Math.Round(Math.Atan2(dy, dx) * 180.0 / Math.PI * AngleSteps) + 360 * AngleSteps) % (360 * AngleSteps);
+        client.Group(player, id, "gx", $"gx-{fromC}");
+        client.Group(player, $"{id}_y", "gy", $"gy-{fromR}");
+        client.Group(player, $"{id}_bar", "len", $"len-{length}");
+        client.Group(player, $"{id}_bar", "ang", $"ang-{angle}");
+        client.Class(player, id, "hidden", false);
+    }
+
+    /// <summary>The whole trace: drawn segments, the rest of the pool hidden.</summary>
+    private void PaintTrace(CCSPlayerController player, Viewer viewer)
+    {
+        for (int s = 0; s < _layout.DrawSegments; s++)
+        {
+            if (s < viewer.Trace.Count)
+            {
+                PaintSegment(player, viewer, s);
+            }
+            else
+            {
+                viewer.Client.Class(player, $"mm_seg_{s}", "hidden", true);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Attack2 erases the trace: its button bit read every tick while the map is up, a press being up then down. Starts
+    /// held, so the press that opened the map does not erase. UNVERIFIED IN GAME: whether the game still reports
+    /// Attack2 while the layout holds the mouse; the hint's button erases either way.
+    /// </summary>
+    private void WatchErase(CCSPlayerController player, Viewer viewer)
+    {
+        After(viewer, MinFollowInterval, Tick);
+
+        void Tick()
+        {
+            if (!IsCurrent(player, viewer) || !Draws(viewer))
+            {
+                return;
+            }
+
+            bool held = (player.Buttons & PlayerButtons.Attack2) != 0;
+            if (held && !viewer.Attack2Held)
+            {
+                ClearTrace(player);
+            }
+
+            viewer.Attack2Held = held;
+            After(viewer, MinFollowInterval, Tick);
+        }
     }
 
     private void RepaintShowing(Action<CCSPlayerController, Viewer> paint)
@@ -460,6 +642,12 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
     /// <summary>Rebuilt after a round restart: the client starts from the layout again, so everything is repainted.</summary>
     protected override void OnPanelEvent(PanelEvent e)
     {
+        if (e.Action == PanelAction.Button && e.ElementId is { } elementId)
+        {
+            Clicked(e.Player, elementId);
+            return;
+        }
+
         if (e.Action == PanelAction.Restored
             && Viewers.TryGetValue(e.Player.Slot, out Viewer? viewer)
             && viewer.Options != null)
@@ -530,6 +718,21 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         client.Group(player, MapId, "map", viewer.MapClass);
         client.OptionalText(player, "mm_title", options.Title);
         client.ExtraTexts(player, "mm", options.Texts);
+
+        bool draws = Draws(viewer);
+        client.Class(player, FrameId, "draw", draws);
+        if (draws)
+        {
+            client.Text(player, "mm_draw_key", options.DrawKey);
+            client.Text(player, "mm_draw_label", options.DrawLabel);
+            client.Text(player, "mm_erase_key", options.EraseKey);
+            client.Text(player, "mm_erase_label", options.EraseLabel);
+        }
+
+        if (_layout.DrawSegments > 0)
+        {
+            PaintTrace(player, viewer);
+        }
 
         PaintZones(player, viewer);
         PaintMarks(player, viewer);
@@ -608,7 +811,8 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         client.Group(player, id, "kind", $"kind-{Names.Token(mark.Kind) ?? MinimapNames.Dot}");
         client.Group(player, id, "state", Names.Token(mark.State) is { } state ? $"state-{state}" : null);
         client.Group(player, id, "style", Names.StyleClass(mark.Style));
-        client.Group(player, $"{id}_icon", "rot", mark.Yaw is { } yaw ? $"rot-{Rot(yaw)}" : null);
+        client.Class(player, id, "click", mark.Clickable);
+        client.Group(player, $"{id}_icon", "rot", mark.Yaw is { } yaw ? $"rot-{Rot(viewer, slot, yaw)}" : null);
         client.OptionalText(player, $"{id}_label", mark.Label);
         client.Class(player, id, "hidden", false);
     }
@@ -716,11 +920,13 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         return Math.Clamp((int)Math.Ceiling(radius / bounds.Width * _layout.Radii), 1, _layout.Radii);
     }
 
-    /// <summary>Game yaw to <c>rot-N</c>: clockwise from north, 10 degrees a step.</summary>
-    private static int Rot(float yaw)
+    /// <summary>Game yaw to <c>rot-N</c>: clockwise from north, 2.5 degrees a step, on the turn nearest the slot's last.</summary>
+    private static int Rot(Viewer viewer, int slot, float yaw)
     {
         float heading = CompassNames.HeadingFromYaw(yaw);
-        return (int)Math.Round(heading / (360f / RotSteps)) % RotSteps;
+        float unwrapped = Headings.Unwrap(heading, viewer.Turns.TryGetValue(slot, out float last) ? last : (float?)null, RotMin, RotMax);
+        viewer.Turns[slot] = unwrapped;
+        return (int)Math.Round((unwrapped - RotMin) / RotStep);
     }
 
     private int NearestDuration(float seconds) => _layout.Durations.MinBy(d => Math.Abs(d - seconds));

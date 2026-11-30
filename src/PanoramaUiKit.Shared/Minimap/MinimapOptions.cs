@@ -46,6 +46,29 @@ public sealed record MinimapOptions : UiContent
     /// <summary>Style of the player's own arrow, see <see cref="MinimapArrows"/>. Null or <c>classic</c> = the gold arrow in its ring.</summary>
     public string? SelfArrow { get; init; }
 
+    /// <summary>
+    /// A <see cref="MinimapMark.Clickable"/> marker was clicked, on an <see cref="MinimapLayout.Interactive"/> layout.
+    /// For a battle royale's spectators: <c>click.Player</c> is the player to watch.
+    /// </summary>
+    public Action<MinimapClick>? OnClick { get; init; }
+
+    /// <summary>
+    /// Drawing on the map, on a layout with a drawing grid (<see cref="MinimapLayout.DrawCells"/>): each click on the
+    /// map adds a point to the player's trace, joined to the last; Attack2 (or the hint's erase button) clears it.
+    /// The trace is the viewer's own and goes when the map closes. A hint under the map shows the keys.
+    /// </summary>
+    public bool Draw { get; init; }
+
+    /// <summary>Hint under the map while <see cref="Draw"/> is on: the key that draws and what it does.</summary>
+    public string DrawKey { get; init; } = "Click";
+
+    public string DrawLabel { get; init; } = "Draw";
+
+    /// <summary>Hint under the map: the key that erases the trace and what it does. The hint's button erases too.</summary>
+    public string EraseKey { get; init; } = "Right click";
+
+    public string EraseLabel { get; init; } = "Clear";
+
     /// <summary>Seconds between two reads of the player's position while following.</summary>
     public float FollowInterval { get; init; } = 0.05f;
 

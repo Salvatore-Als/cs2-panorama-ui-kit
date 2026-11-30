@@ -16,7 +16,8 @@
                   sized per step (no scale: a scale would thin the border too). During a shrink the kit sends
                   a step every 0.1 s and each step glides there, linear.
                   Next zone (mm_zone_next): a white ring, scaled; dur-N runs its move and shrink on the client.
-      rot-N       a marker's icon turned N*10 degrees clockwise from north.
+      rot-N       a marker's icon turned 2.5*N-180 degrees clockwise from north (N of 0..288: two turns). The kit
+                  keeps each icon on the turn nearest its last, so the 0.1 s glide never spins the long way.
       dur-N       the next zone's move: its three panels get the duration, then the target classes.
     Everything moves linear. Markers and the pan glide 0.1 s to each new cell: a running player changes cell (about 6
     world units on Dust II) at every read, every 0.05 s, so each glide is retargeted before
@@ -38,6 +39,10 @@
     pre-transform-scale2d, so they keep their size at every zoom.
 
     `debug` on mm_frame (MinimapOptions.Classes): every marker's cell is outlined in magenta.
+
+    Clicks (MinimapLayout.Interactive, the big map): each marker's box is a button, mm_mark_<n>_btn. `click` on the
+    marker (MinimapMark.Clickable) gives it a faint ring; hovered, the ring lights up, the icon brightens and the
+    label comes forward. Without `click` the button is inert: no hover, and the kit ignores its clicks.
 
     Sizes are in the GEOMETRY block at the end, written by tools/minimap_css.py from the map and marker sizes,
     which writes uikit_bigmap.css from this file too. Edit the look here, the sizes there; then run it.
@@ -137,6 +142,72 @@
 
 .minimap-title.empty { visibility: collapse; }
 
+/*
+    Drawing (MinimapOptions.Draw, a big map with a drawing grid): `draw` on the frame shows a grid of invisible cell
+    buttons over the map and the player's trace, gold segments from click to click. Sizes and the d-DX-DY ladder:
+    GEOMETRY. Under the map, a small dark hint with the keys; its erase part is a button.
+*/
+.mm-draw { visibility: collapse; }
+.minimap.draw .mm-draw { visibility: visible; }
+
+.mm-draw-cells { flow-children: down; }
+.mm-draw-row { flow-children: right; }
+
+.mm-cell {
+    border-radius: 3px;
+    background-color: #ffffff00;
+    transition-property: background-color;
+    transition-duration: 0.08s;
+}
+
+.mm-cell:hover { background-color: #e0a24a2e; }
+
+.mm-seg-bar {
+    background-color: #e0a24a;
+    box-shadow: #000000b3 0px 0px 3px 0px;
+}
+
+.minimap-hint {
+    visibility: collapse;
+    horizontal-align: center;
+    margin-top: 6px;
+    flow-children: right;
+    padding: 5px 10px;
+    border-radius: 3px;
+    background-color: #000000b3;
+    border: 1px solid #ffffff14;
+}
+
+.minimap.draw .minimap-hint { visibility: visible; }
+
+.minimap-hint-clear {
+    flow-children: right;
+    margin-left: 6px;
+    border-radius: 2px;
+}
+
+.minimap-hint-clear:hover { background-color: #ffffff14; }
+
+/* The key, the kit's light chip; then what it does. */
+.minimap-hint-key {
+    vertical-align: center;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background-color: #f2f4f7;
+    font-family: Stratum2 Bold;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #12171e;
+}
+
+.minimap-hint-text {
+    vertical-align: center;
+    margin: 0px 8px 0px 6px;
+    font-size: 12px;
+    color: #f2f4f7;
+}
+
 /* Maps ----------------------------------------------------------------------- */
 
 /* Dust II ships with this addon (1024px, for the zoom): the test map. The others use the game's radar. */
@@ -203,6 +274,11 @@
 
 /* Markers -------------------------------------------------------------------- */
 
+/* The marker's box: halo, icon and label inside it. Sized in the GEOMETRY block. */
+.mm-mark-btn {
+    overflow: noclip;
+}
+
 .mm-mark-icon {
     background-image: url( "s2r://panorama/images/custom_game/uikit/compass/dot.vsvg" );
     background-repeat: no-repeat;
@@ -246,6 +322,34 @@
 
 .mm-mark-label.empty { visibility: collapse; }
 
+/* Clickable (class click): a faint ring says "you can click this"; hovered, it lights up. */
+.mm-mark.click .mm-mark-halo {
+    visibility: visible;
+    border: 1px solid #f2f4f766;
+    background-color: #f2f4f714;
+    transform: scale3d( 1.0, 1.0, 1.0 );
+    transition-property: transform, background-color, border;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.mm-mark.click .mm-mark-btn:hover .mm-mark-halo {
+    border: 2px solid #f2f4f7;
+    background-color: #f2f4f733;
+    transform: scale3d( 1.35, 1.35, 1.0 );
+}
+
+.mm-mark.click .mm-mark-btn:hover .mm-mark-icon { brightness: 1.6; }
+
+.mm-mark.click .mm-mark-btn:hover .mm-mark-label {
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.mm-mark.click .mm-mark-btn:active .mm-mark-halo {
+    transform: scale3d( 1.1, 1.1, 1.0 );
+}
+
 /* Kinds: picture, colour, stacking (markers are siblings, so z-index orders them). Sizes: GEOMETRY. */
 .mm-mark.kind-self { z-index: 60; }
 .mm-mark.kind-self .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/arrow.vsvg" ); wash-color: #ffd75e; }
@@ -263,6 +367,75 @@
 .mm-mark.kind-loot { z-index: 10; }
 .mm-mark.kind-loot .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/compass/crate.vsvg" ); wash-color: #e0a24a; }
 .mm-mark.kind-dot { z-index: 5; }
+
+/* MARKS:BEGIN */
+/* Written by tools/minimap_marks.py. Do not edit. */
+.mm-mark.kind-loot .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/crate.vsvg" ); }
+.mm-mark.kind-npc .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/npc.vsvg" ); }
+.mm-mark.kind-npc-boss .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/boss.vsvg" ); }
+.mm-mark.kind-crate-open { z-index: 9; }
+.mm-mark.kind-crate-open .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/crate_open.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-chest { z-index: 11; }
+.mm-mark.kind-chest .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/chest.vsvg" ); wash-color: #8847ff; }
+.mm-mark.kind-airdrop { z-index: 12; }
+.mm-mark.kind-airdrop .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/airdrop.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-supply { z-index: 10; }
+.mm-mark.kind-supply .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/supply.vsvg" ); wash-color: #9ccf4f; }
+.mm-mark.kind-weapon-crate { z-index: 10; }
+.mm-mark.kind-weapon-crate .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/weapon_crate.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-ammo-box { z-index: 9; }
+.mm-mark.kind-ammo-box .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/ammo_box.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-bag { z-index: 8; }
+.mm-mark.kind-bag .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/bag.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-coins { z-index: 8; }
+.mm-mark.kind-coins .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/coin_pile.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-skull { z-index: 21; }
+.mm-mark.kind-skull .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/skull.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-skull-crossbones { z-index: 21; }
+.mm-mark.kind-skull-crossbones .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/skull_crossbones.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-danger { z-index: 34; }
+.mm-mark.kind-danger .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/danger.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-explosion { z-index: 35; }
+.mm-mark.kind-explosion .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/explosion.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-biohazard { z-index: 34; }
+.mm-mark.kind-biohazard .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/biohazard.vsvg" ); wash-color: #9ccf4f; }
+.mm-mark.kind-fire { z-index: 34; }
+.mm-mark.kind-fire .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/fire.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-npc-zombie { z-index: 20; }
+.mm-mark.kind-npc-zombie .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/zombie.vsvg" ); wash-color: #9ccf4f; }
+.mm-mark.kind-npc-soldier { z-index: 22; }
+.mm-mark.kind-npc-soldier .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/soldier.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-npc-merchant { z-index: 18; }
+.mm-mark.kind-npc-merchant .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/merchant.vsvg" ); wash-color: #e0a24a; }
+.mm-mark.kind-npc-animal { z-index: 18; }
+.mm-mark.kind-npc-animal .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/animal.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-npc-robot { z-index: 22; }
+.mm-mark.kind-npc-robot .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/robot.vsvg" ); wash-color: #56a0dd; }
+.mm-mark.kind-npc-ghost { z-index: 19; }
+.mm-mark.kind-npc-ghost .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/ghost.vsvg" ); wash-color: #f2f4f7; }
+.mm-mark.kind-npc-guard { z-index: 24; }
+.mm-mark.kind-npc-guard .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/guard.vsvg" ); wash-color: #56a0dd; }
+.mm-mark.kind-flag { z-index: 38; }
+.mm-mark.kind-flag .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/flag.vsvg" ); wash-color: #f2f4f7; }
+.mm-mark.kind-target { z-index: 38; }
+.mm-mark.kind-target .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/target.vsvg" ); wash-color: #e0432f; }
+.mm-mark.kind-exit { z-index: 16; }
+.mm-mark.kind-exit .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/exit.vsvg" ); wash-color: #9ccf4f; }
+.mm-mark.kind-house { z-index: 14; }
+.mm-mark.kind-house .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/house.vsvg" ); wash-color: #f2f4f7; }
+.mm-mark.kind-tent { z-index: 14; }
+.mm-mark.kind-tent .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/tent.vsvg" ); wash-color: #f2f4f7; }
+.mm-mark.kind-vehicle { z-index: 16; }
+.mm-mark.kind-vehicle .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/vehicle.vsvg" ); wash-color: #56a0dd; }
+.mm-mark.kind-helicopter { z-index: 26; }
+.mm-mark.kind-helicopter .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/helicopter.vsvg" ); wash-color: #56a0dd; }
+.mm-mark.kind-portal { z-index: 32; }
+.mm-mark.kind-portal .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/portal.vsvg" ); wash-color: #8847ff; }
+.mm-mark.kind-objective { z-index: 39; }
+.mm-mark.kind-objective .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/objective.vsvg" ); wash-color: #f0a531; }
+.mm-mark.kind-question { z-index: 15; }
+.mm-mark.kind-question .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/marks/question.vsvg" ); wash-color: #f2f4f7; }
+/* MARKS:END */
 
 
 /* Player arrows (MinimapOptions.SelfArrow, MinimapArrows): arrow-<name> on the frame. The icon turns with the view,
@@ -375,6 +548,7 @@
 }
 
 .mm-mark-icon { width: 24px; height: 24px; background-size: 14px 14px; }
+.mm-mark-btn { width: 24px; height: 24px; }
 .mm-mark.kind-self .mm-mark-icon { background-size: 75% 75%; }
 .mm-mark.kind-mate .mm-mark-icon { background-size: 16px 16px; }
 .mm-mark.kind-npc-boss .mm-mark-icon { background-size: 20px 20px; }
@@ -449,8 +623,8 @@
     transition-timing-function: linear;
 }
 
-/* Next: a ring as wide as two maps, scaled by r-N. Thick at full size so a small one keeps a border. */
-.mm-zone-next .mm-ring { width: 512px; height: 512px; border: 6px solid #f2f4f7cc; transform: scale3d( 0.0, 0.0, 1.0 ); }
+/* Next: a ring as wide as two maps, scaled by r-N; its border scales with it (Geometry.ring). */
+.mm-zone-next .mm-ring { width: 512px; height: 512px; border: 4px solid #f2f4f7cc; transform: scale3d( 0.0, 0.0, 1.0 ); }
 
 /* Current: a circle of the zone's radius plus a 384px border, the veil; sized, not scaled. */
 .mm-zone-cur .mm-ring { width: 768px; height: 768px; border: 384px solid #c8281a59; transition-duration: 0.0s; }
@@ -5071,45 +5245,299 @@
 .mm-pan-y.py-765 { transform: translateY( -127px ); }
 .mm-pan-y.py-766 { transform: translateY( -127px ); }
 .mm-pan-y.py-767 { transform: translateY( -128px ); }
-/* GEOMETRY:END */
 
-/* Heading: rot-N, 10 degrees a step. ------------------------------------------ */
-.mm-mark-icon.rot-0 { transform: rotateZ( 0deg ); }
-.mm-mark-icon.rot-1 { transform: rotateZ( 10deg ); }
-.mm-mark-icon.rot-2 { transform: rotateZ( 20deg ); }
-.mm-mark-icon.rot-3 { transform: rotateZ( 30deg ); }
-.mm-mark-icon.rot-4 { transform: rotateZ( 40deg ); }
-.mm-mark-icon.rot-5 { transform: rotateZ( 50deg ); }
-.mm-mark-icon.rot-6 { transform: rotateZ( 60deg ); }
-.mm-mark-icon.rot-7 { transform: rotateZ( 70deg ); }
-.mm-mark-icon.rot-8 { transform: rotateZ( 80deg ); }
-.mm-mark-icon.rot-9 { transform: rotateZ( 90deg ); }
-.mm-mark-icon.rot-10 { transform: rotateZ( 100deg ); }
-.mm-mark-icon.rot-11 { transform: rotateZ( 110deg ); }
-.mm-mark-icon.rot-12 { transform: rotateZ( 120deg ); }
-.mm-mark-icon.rot-13 { transform: rotateZ( 130deg ); }
-.mm-mark-icon.rot-14 { transform: rotateZ( 140deg ); }
-.mm-mark-icon.rot-15 { transform: rotateZ( 150deg ); }
-.mm-mark-icon.rot-16 { transform: rotateZ( 160deg ); }
-.mm-mark-icon.rot-17 { transform: rotateZ( 170deg ); }
-.mm-mark-icon.rot-18 { transform: rotateZ( 180deg ); }
-.mm-mark-icon.rot-19 { transform: rotateZ( 190deg ); }
-.mm-mark-icon.rot-20 { transform: rotateZ( 200deg ); }
-.mm-mark-icon.rot-21 { transform: rotateZ( 210deg ); }
-.mm-mark-icon.rot-22 { transform: rotateZ( 220deg ); }
-.mm-mark-icon.rot-23 { transform: rotateZ( 230deg ); }
-.mm-mark-icon.rot-24 { transform: rotateZ( 240deg ); }
-.mm-mark-icon.rot-25 { transform: rotateZ( 250deg ); }
-.mm-mark-icon.rot-26 { transform: rotateZ( 260deg ); }
-.mm-mark-icon.rot-27 { transform: rotateZ( 270deg ); }
-.mm-mark-icon.rot-28 { transform: rotateZ( 280deg ); }
-.mm-mark-icon.rot-29 { transform: rotateZ( 290deg ); }
-.mm-mark-icon.rot-30 { transform: rotateZ( 300deg ); }
-.mm-mark-icon.rot-31 { transform: rotateZ( 310deg ); }
-.mm-mark-icon.rot-32 { transform: rotateZ( 320deg ); }
-.mm-mark-icon.rot-33 { transform: rotateZ( 330deg ); }
-.mm-mark-icon.rot-34 { transform: rotateZ( 340deg ); }
-.mm-mark-icon.rot-35 { transform: rotateZ( 350deg ); }
+/* Heading: rot-N = 2.5*N-180 degrees clockwise from north, gliding like the markers. */
+.mm-mark-icon { transition-property: transform; transition-duration: 0.1s; transition-timing-function: linear; }
+.mm-mark-icon.rot-0 { transform: rotateZ( -180deg ); }
+.mm-mark-icon.rot-1 { transform: rotateZ( -177.5deg ); }
+.mm-mark-icon.rot-2 { transform: rotateZ( -175deg ); }
+.mm-mark-icon.rot-3 { transform: rotateZ( -172.5deg ); }
+.mm-mark-icon.rot-4 { transform: rotateZ( -170deg ); }
+.mm-mark-icon.rot-5 { transform: rotateZ( -167.5deg ); }
+.mm-mark-icon.rot-6 { transform: rotateZ( -165deg ); }
+.mm-mark-icon.rot-7 { transform: rotateZ( -162.5deg ); }
+.mm-mark-icon.rot-8 { transform: rotateZ( -160deg ); }
+.mm-mark-icon.rot-9 { transform: rotateZ( -157.5deg ); }
+.mm-mark-icon.rot-10 { transform: rotateZ( -155deg ); }
+.mm-mark-icon.rot-11 { transform: rotateZ( -152.5deg ); }
+.mm-mark-icon.rot-12 { transform: rotateZ( -150deg ); }
+.mm-mark-icon.rot-13 { transform: rotateZ( -147.5deg ); }
+.mm-mark-icon.rot-14 { transform: rotateZ( -145deg ); }
+.mm-mark-icon.rot-15 { transform: rotateZ( -142.5deg ); }
+.mm-mark-icon.rot-16 { transform: rotateZ( -140deg ); }
+.mm-mark-icon.rot-17 { transform: rotateZ( -137.5deg ); }
+.mm-mark-icon.rot-18 { transform: rotateZ( -135deg ); }
+.mm-mark-icon.rot-19 { transform: rotateZ( -132.5deg ); }
+.mm-mark-icon.rot-20 { transform: rotateZ( -130deg ); }
+.mm-mark-icon.rot-21 { transform: rotateZ( -127.5deg ); }
+.mm-mark-icon.rot-22 { transform: rotateZ( -125deg ); }
+.mm-mark-icon.rot-23 { transform: rotateZ( -122.5deg ); }
+.mm-mark-icon.rot-24 { transform: rotateZ( -120deg ); }
+.mm-mark-icon.rot-25 { transform: rotateZ( -117.5deg ); }
+.mm-mark-icon.rot-26 { transform: rotateZ( -115deg ); }
+.mm-mark-icon.rot-27 { transform: rotateZ( -112.5deg ); }
+.mm-mark-icon.rot-28 { transform: rotateZ( -110deg ); }
+.mm-mark-icon.rot-29 { transform: rotateZ( -107.5deg ); }
+.mm-mark-icon.rot-30 { transform: rotateZ( -105deg ); }
+.mm-mark-icon.rot-31 { transform: rotateZ( -102.5deg ); }
+.mm-mark-icon.rot-32 { transform: rotateZ( -100deg ); }
+.mm-mark-icon.rot-33 { transform: rotateZ( -97.5deg ); }
+.mm-mark-icon.rot-34 { transform: rotateZ( -95deg ); }
+.mm-mark-icon.rot-35 { transform: rotateZ( -92.5deg ); }
+.mm-mark-icon.rot-36 { transform: rotateZ( -90deg ); }
+.mm-mark-icon.rot-37 { transform: rotateZ( -87.5deg ); }
+.mm-mark-icon.rot-38 { transform: rotateZ( -85deg ); }
+.mm-mark-icon.rot-39 { transform: rotateZ( -82.5deg ); }
+.mm-mark-icon.rot-40 { transform: rotateZ( -80deg ); }
+.mm-mark-icon.rot-41 { transform: rotateZ( -77.5deg ); }
+.mm-mark-icon.rot-42 { transform: rotateZ( -75deg ); }
+.mm-mark-icon.rot-43 { transform: rotateZ( -72.5deg ); }
+.mm-mark-icon.rot-44 { transform: rotateZ( -70deg ); }
+.mm-mark-icon.rot-45 { transform: rotateZ( -67.5deg ); }
+.mm-mark-icon.rot-46 { transform: rotateZ( -65deg ); }
+.mm-mark-icon.rot-47 { transform: rotateZ( -62.5deg ); }
+.mm-mark-icon.rot-48 { transform: rotateZ( -60deg ); }
+.mm-mark-icon.rot-49 { transform: rotateZ( -57.5deg ); }
+.mm-mark-icon.rot-50 { transform: rotateZ( -55deg ); }
+.mm-mark-icon.rot-51 { transform: rotateZ( -52.5deg ); }
+.mm-mark-icon.rot-52 { transform: rotateZ( -50deg ); }
+.mm-mark-icon.rot-53 { transform: rotateZ( -47.5deg ); }
+.mm-mark-icon.rot-54 { transform: rotateZ( -45deg ); }
+.mm-mark-icon.rot-55 { transform: rotateZ( -42.5deg ); }
+.mm-mark-icon.rot-56 { transform: rotateZ( -40deg ); }
+.mm-mark-icon.rot-57 { transform: rotateZ( -37.5deg ); }
+.mm-mark-icon.rot-58 { transform: rotateZ( -35deg ); }
+.mm-mark-icon.rot-59 { transform: rotateZ( -32.5deg ); }
+.mm-mark-icon.rot-60 { transform: rotateZ( -30deg ); }
+.mm-mark-icon.rot-61 { transform: rotateZ( -27.5deg ); }
+.mm-mark-icon.rot-62 { transform: rotateZ( -25deg ); }
+.mm-mark-icon.rot-63 { transform: rotateZ( -22.5deg ); }
+.mm-mark-icon.rot-64 { transform: rotateZ( -20deg ); }
+.mm-mark-icon.rot-65 { transform: rotateZ( -17.5deg ); }
+.mm-mark-icon.rot-66 { transform: rotateZ( -15deg ); }
+.mm-mark-icon.rot-67 { transform: rotateZ( -12.5deg ); }
+.mm-mark-icon.rot-68 { transform: rotateZ( -10deg ); }
+.mm-mark-icon.rot-69 { transform: rotateZ( -7.5deg ); }
+.mm-mark-icon.rot-70 { transform: rotateZ( -5deg ); }
+.mm-mark-icon.rot-71 { transform: rotateZ( -2.5deg ); }
+.mm-mark-icon.rot-72 { transform: rotateZ( 0deg ); }
+.mm-mark-icon.rot-73 { transform: rotateZ( 2.5deg ); }
+.mm-mark-icon.rot-74 { transform: rotateZ( 5deg ); }
+.mm-mark-icon.rot-75 { transform: rotateZ( 7.5deg ); }
+.mm-mark-icon.rot-76 { transform: rotateZ( 10deg ); }
+.mm-mark-icon.rot-77 { transform: rotateZ( 12.5deg ); }
+.mm-mark-icon.rot-78 { transform: rotateZ( 15deg ); }
+.mm-mark-icon.rot-79 { transform: rotateZ( 17.5deg ); }
+.mm-mark-icon.rot-80 { transform: rotateZ( 20deg ); }
+.mm-mark-icon.rot-81 { transform: rotateZ( 22.5deg ); }
+.mm-mark-icon.rot-82 { transform: rotateZ( 25deg ); }
+.mm-mark-icon.rot-83 { transform: rotateZ( 27.5deg ); }
+.mm-mark-icon.rot-84 { transform: rotateZ( 30deg ); }
+.mm-mark-icon.rot-85 { transform: rotateZ( 32.5deg ); }
+.mm-mark-icon.rot-86 { transform: rotateZ( 35deg ); }
+.mm-mark-icon.rot-87 { transform: rotateZ( 37.5deg ); }
+.mm-mark-icon.rot-88 { transform: rotateZ( 40deg ); }
+.mm-mark-icon.rot-89 { transform: rotateZ( 42.5deg ); }
+.mm-mark-icon.rot-90 { transform: rotateZ( 45deg ); }
+.mm-mark-icon.rot-91 { transform: rotateZ( 47.5deg ); }
+.mm-mark-icon.rot-92 { transform: rotateZ( 50deg ); }
+.mm-mark-icon.rot-93 { transform: rotateZ( 52.5deg ); }
+.mm-mark-icon.rot-94 { transform: rotateZ( 55deg ); }
+.mm-mark-icon.rot-95 { transform: rotateZ( 57.5deg ); }
+.mm-mark-icon.rot-96 { transform: rotateZ( 60deg ); }
+.mm-mark-icon.rot-97 { transform: rotateZ( 62.5deg ); }
+.mm-mark-icon.rot-98 { transform: rotateZ( 65deg ); }
+.mm-mark-icon.rot-99 { transform: rotateZ( 67.5deg ); }
+.mm-mark-icon.rot-100 { transform: rotateZ( 70deg ); }
+.mm-mark-icon.rot-101 { transform: rotateZ( 72.5deg ); }
+.mm-mark-icon.rot-102 { transform: rotateZ( 75deg ); }
+.mm-mark-icon.rot-103 { transform: rotateZ( 77.5deg ); }
+.mm-mark-icon.rot-104 { transform: rotateZ( 80deg ); }
+.mm-mark-icon.rot-105 { transform: rotateZ( 82.5deg ); }
+.mm-mark-icon.rot-106 { transform: rotateZ( 85deg ); }
+.mm-mark-icon.rot-107 { transform: rotateZ( 87.5deg ); }
+.mm-mark-icon.rot-108 { transform: rotateZ( 90deg ); }
+.mm-mark-icon.rot-109 { transform: rotateZ( 92.5deg ); }
+.mm-mark-icon.rot-110 { transform: rotateZ( 95deg ); }
+.mm-mark-icon.rot-111 { transform: rotateZ( 97.5deg ); }
+.mm-mark-icon.rot-112 { transform: rotateZ( 100deg ); }
+.mm-mark-icon.rot-113 { transform: rotateZ( 102.5deg ); }
+.mm-mark-icon.rot-114 { transform: rotateZ( 105deg ); }
+.mm-mark-icon.rot-115 { transform: rotateZ( 107.5deg ); }
+.mm-mark-icon.rot-116 { transform: rotateZ( 110deg ); }
+.mm-mark-icon.rot-117 { transform: rotateZ( 112.5deg ); }
+.mm-mark-icon.rot-118 { transform: rotateZ( 115deg ); }
+.mm-mark-icon.rot-119 { transform: rotateZ( 117.5deg ); }
+.mm-mark-icon.rot-120 { transform: rotateZ( 120deg ); }
+.mm-mark-icon.rot-121 { transform: rotateZ( 122.5deg ); }
+.mm-mark-icon.rot-122 { transform: rotateZ( 125deg ); }
+.mm-mark-icon.rot-123 { transform: rotateZ( 127.5deg ); }
+.mm-mark-icon.rot-124 { transform: rotateZ( 130deg ); }
+.mm-mark-icon.rot-125 { transform: rotateZ( 132.5deg ); }
+.mm-mark-icon.rot-126 { transform: rotateZ( 135deg ); }
+.mm-mark-icon.rot-127 { transform: rotateZ( 137.5deg ); }
+.mm-mark-icon.rot-128 { transform: rotateZ( 140deg ); }
+.mm-mark-icon.rot-129 { transform: rotateZ( 142.5deg ); }
+.mm-mark-icon.rot-130 { transform: rotateZ( 145deg ); }
+.mm-mark-icon.rot-131 { transform: rotateZ( 147.5deg ); }
+.mm-mark-icon.rot-132 { transform: rotateZ( 150deg ); }
+.mm-mark-icon.rot-133 { transform: rotateZ( 152.5deg ); }
+.mm-mark-icon.rot-134 { transform: rotateZ( 155deg ); }
+.mm-mark-icon.rot-135 { transform: rotateZ( 157.5deg ); }
+.mm-mark-icon.rot-136 { transform: rotateZ( 160deg ); }
+.mm-mark-icon.rot-137 { transform: rotateZ( 162.5deg ); }
+.mm-mark-icon.rot-138 { transform: rotateZ( 165deg ); }
+.mm-mark-icon.rot-139 { transform: rotateZ( 167.5deg ); }
+.mm-mark-icon.rot-140 { transform: rotateZ( 170deg ); }
+.mm-mark-icon.rot-141 { transform: rotateZ( 172.5deg ); }
+.mm-mark-icon.rot-142 { transform: rotateZ( 175deg ); }
+.mm-mark-icon.rot-143 { transform: rotateZ( 177.5deg ); }
+.mm-mark-icon.rot-144 { transform: rotateZ( 180deg ); }
+.mm-mark-icon.rot-145 { transform: rotateZ( 182.5deg ); }
+.mm-mark-icon.rot-146 { transform: rotateZ( 185deg ); }
+.mm-mark-icon.rot-147 { transform: rotateZ( 187.5deg ); }
+.mm-mark-icon.rot-148 { transform: rotateZ( 190deg ); }
+.mm-mark-icon.rot-149 { transform: rotateZ( 192.5deg ); }
+.mm-mark-icon.rot-150 { transform: rotateZ( 195deg ); }
+.mm-mark-icon.rot-151 { transform: rotateZ( 197.5deg ); }
+.mm-mark-icon.rot-152 { transform: rotateZ( 200deg ); }
+.mm-mark-icon.rot-153 { transform: rotateZ( 202.5deg ); }
+.mm-mark-icon.rot-154 { transform: rotateZ( 205deg ); }
+.mm-mark-icon.rot-155 { transform: rotateZ( 207.5deg ); }
+.mm-mark-icon.rot-156 { transform: rotateZ( 210deg ); }
+.mm-mark-icon.rot-157 { transform: rotateZ( 212.5deg ); }
+.mm-mark-icon.rot-158 { transform: rotateZ( 215deg ); }
+.mm-mark-icon.rot-159 { transform: rotateZ( 217.5deg ); }
+.mm-mark-icon.rot-160 { transform: rotateZ( 220deg ); }
+.mm-mark-icon.rot-161 { transform: rotateZ( 222.5deg ); }
+.mm-mark-icon.rot-162 { transform: rotateZ( 225deg ); }
+.mm-mark-icon.rot-163 { transform: rotateZ( 227.5deg ); }
+.mm-mark-icon.rot-164 { transform: rotateZ( 230deg ); }
+.mm-mark-icon.rot-165 { transform: rotateZ( 232.5deg ); }
+.mm-mark-icon.rot-166 { transform: rotateZ( 235deg ); }
+.mm-mark-icon.rot-167 { transform: rotateZ( 237.5deg ); }
+.mm-mark-icon.rot-168 { transform: rotateZ( 240deg ); }
+.mm-mark-icon.rot-169 { transform: rotateZ( 242.5deg ); }
+.mm-mark-icon.rot-170 { transform: rotateZ( 245deg ); }
+.mm-mark-icon.rot-171 { transform: rotateZ( 247.5deg ); }
+.mm-mark-icon.rot-172 { transform: rotateZ( 250deg ); }
+.mm-mark-icon.rot-173 { transform: rotateZ( 252.5deg ); }
+.mm-mark-icon.rot-174 { transform: rotateZ( 255deg ); }
+.mm-mark-icon.rot-175 { transform: rotateZ( 257.5deg ); }
+.mm-mark-icon.rot-176 { transform: rotateZ( 260deg ); }
+.mm-mark-icon.rot-177 { transform: rotateZ( 262.5deg ); }
+.mm-mark-icon.rot-178 { transform: rotateZ( 265deg ); }
+.mm-mark-icon.rot-179 { transform: rotateZ( 267.5deg ); }
+.mm-mark-icon.rot-180 { transform: rotateZ( 270deg ); }
+.mm-mark-icon.rot-181 { transform: rotateZ( 272.5deg ); }
+.mm-mark-icon.rot-182 { transform: rotateZ( 275deg ); }
+.mm-mark-icon.rot-183 { transform: rotateZ( 277.5deg ); }
+.mm-mark-icon.rot-184 { transform: rotateZ( 280deg ); }
+.mm-mark-icon.rot-185 { transform: rotateZ( 282.5deg ); }
+.mm-mark-icon.rot-186 { transform: rotateZ( 285deg ); }
+.mm-mark-icon.rot-187 { transform: rotateZ( 287.5deg ); }
+.mm-mark-icon.rot-188 { transform: rotateZ( 290deg ); }
+.mm-mark-icon.rot-189 { transform: rotateZ( 292.5deg ); }
+.mm-mark-icon.rot-190 { transform: rotateZ( 295deg ); }
+.mm-mark-icon.rot-191 { transform: rotateZ( 297.5deg ); }
+.mm-mark-icon.rot-192 { transform: rotateZ( 300deg ); }
+.mm-mark-icon.rot-193 { transform: rotateZ( 302.5deg ); }
+.mm-mark-icon.rot-194 { transform: rotateZ( 305deg ); }
+.mm-mark-icon.rot-195 { transform: rotateZ( 307.5deg ); }
+.mm-mark-icon.rot-196 { transform: rotateZ( 310deg ); }
+.mm-mark-icon.rot-197 { transform: rotateZ( 312.5deg ); }
+.mm-mark-icon.rot-198 { transform: rotateZ( 315deg ); }
+.mm-mark-icon.rot-199 { transform: rotateZ( 317.5deg ); }
+.mm-mark-icon.rot-200 { transform: rotateZ( 320deg ); }
+.mm-mark-icon.rot-201 { transform: rotateZ( 322.5deg ); }
+.mm-mark-icon.rot-202 { transform: rotateZ( 325deg ); }
+.mm-mark-icon.rot-203 { transform: rotateZ( 327.5deg ); }
+.mm-mark-icon.rot-204 { transform: rotateZ( 330deg ); }
+.mm-mark-icon.rot-205 { transform: rotateZ( 332.5deg ); }
+.mm-mark-icon.rot-206 { transform: rotateZ( 335deg ); }
+.mm-mark-icon.rot-207 { transform: rotateZ( 337.5deg ); }
+.mm-mark-icon.rot-208 { transform: rotateZ( 340deg ); }
+.mm-mark-icon.rot-209 { transform: rotateZ( 342.5deg ); }
+.mm-mark-icon.rot-210 { transform: rotateZ( 345deg ); }
+.mm-mark-icon.rot-211 { transform: rotateZ( 347.5deg ); }
+.mm-mark-icon.rot-212 { transform: rotateZ( 350deg ); }
+.mm-mark-icon.rot-213 { transform: rotateZ( 352.5deg ); }
+.mm-mark-icon.rot-214 { transform: rotateZ( 355deg ); }
+.mm-mark-icon.rot-215 { transform: rotateZ( 357.5deg ); }
+.mm-mark-icon.rot-216 { transform: rotateZ( 360deg ); }
+.mm-mark-icon.rot-217 { transform: rotateZ( 362.5deg ); }
+.mm-mark-icon.rot-218 { transform: rotateZ( 365deg ); }
+.mm-mark-icon.rot-219 { transform: rotateZ( 367.5deg ); }
+.mm-mark-icon.rot-220 { transform: rotateZ( 370deg ); }
+.mm-mark-icon.rot-221 { transform: rotateZ( 372.5deg ); }
+.mm-mark-icon.rot-222 { transform: rotateZ( 375deg ); }
+.mm-mark-icon.rot-223 { transform: rotateZ( 377.5deg ); }
+.mm-mark-icon.rot-224 { transform: rotateZ( 380deg ); }
+.mm-mark-icon.rot-225 { transform: rotateZ( 382.5deg ); }
+.mm-mark-icon.rot-226 { transform: rotateZ( 385deg ); }
+.mm-mark-icon.rot-227 { transform: rotateZ( 387.5deg ); }
+.mm-mark-icon.rot-228 { transform: rotateZ( 390deg ); }
+.mm-mark-icon.rot-229 { transform: rotateZ( 392.5deg ); }
+.mm-mark-icon.rot-230 { transform: rotateZ( 395deg ); }
+.mm-mark-icon.rot-231 { transform: rotateZ( 397.5deg ); }
+.mm-mark-icon.rot-232 { transform: rotateZ( 400deg ); }
+.mm-mark-icon.rot-233 { transform: rotateZ( 402.5deg ); }
+.mm-mark-icon.rot-234 { transform: rotateZ( 405deg ); }
+.mm-mark-icon.rot-235 { transform: rotateZ( 407.5deg ); }
+.mm-mark-icon.rot-236 { transform: rotateZ( 410deg ); }
+.mm-mark-icon.rot-237 { transform: rotateZ( 412.5deg ); }
+.mm-mark-icon.rot-238 { transform: rotateZ( 415deg ); }
+.mm-mark-icon.rot-239 { transform: rotateZ( 417.5deg ); }
+.mm-mark-icon.rot-240 { transform: rotateZ( 420deg ); }
+.mm-mark-icon.rot-241 { transform: rotateZ( 422.5deg ); }
+.mm-mark-icon.rot-242 { transform: rotateZ( 425deg ); }
+.mm-mark-icon.rot-243 { transform: rotateZ( 427.5deg ); }
+.mm-mark-icon.rot-244 { transform: rotateZ( 430deg ); }
+.mm-mark-icon.rot-245 { transform: rotateZ( 432.5deg ); }
+.mm-mark-icon.rot-246 { transform: rotateZ( 435deg ); }
+.mm-mark-icon.rot-247 { transform: rotateZ( 437.5deg ); }
+.mm-mark-icon.rot-248 { transform: rotateZ( 440deg ); }
+.mm-mark-icon.rot-249 { transform: rotateZ( 442.5deg ); }
+.mm-mark-icon.rot-250 { transform: rotateZ( 445deg ); }
+.mm-mark-icon.rot-251 { transform: rotateZ( 447.5deg ); }
+.mm-mark-icon.rot-252 { transform: rotateZ( 450deg ); }
+.mm-mark-icon.rot-253 { transform: rotateZ( 452.5deg ); }
+.mm-mark-icon.rot-254 { transform: rotateZ( 455deg ); }
+.mm-mark-icon.rot-255 { transform: rotateZ( 457.5deg ); }
+.mm-mark-icon.rot-256 { transform: rotateZ( 460deg ); }
+.mm-mark-icon.rot-257 { transform: rotateZ( 462.5deg ); }
+.mm-mark-icon.rot-258 { transform: rotateZ( 465deg ); }
+.mm-mark-icon.rot-259 { transform: rotateZ( 467.5deg ); }
+.mm-mark-icon.rot-260 { transform: rotateZ( 470deg ); }
+.mm-mark-icon.rot-261 { transform: rotateZ( 472.5deg ); }
+.mm-mark-icon.rot-262 { transform: rotateZ( 475deg ); }
+.mm-mark-icon.rot-263 { transform: rotateZ( 477.5deg ); }
+.mm-mark-icon.rot-264 { transform: rotateZ( 480deg ); }
+.mm-mark-icon.rot-265 { transform: rotateZ( 482.5deg ); }
+.mm-mark-icon.rot-266 { transform: rotateZ( 485deg ); }
+.mm-mark-icon.rot-267 { transform: rotateZ( 487.5deg ); }
+.mm-mark-icon.rot-268 { transform: rotateZ( 490deg ); }
+.mm-mark-icon.rot-269 { transform: rotateZ( 492.5deg ); }
+.mm-mark-icon.rot-270 { transform: rotateZ( 495deg ); }
+.mm-mark-icon.rot-271 { transform: rotateZ( 497.5deg ); }
+.mm-mark-icon.rot-272 { transform: rotateZ( 500deg ); }
+.mm-mark-icon.rot-273 { transform: rotateZ( 502.5deg ); }
+.mm-mark-icon.rot-274 { transform: rotateZ( 505deg ); }
+.mm-mark-icon.rot-275 { transform: rotateZ( 507.5deg ); }
+.mm-mark-icon.rot-276 { transform: rotateZ( 510deg ); }
+.mm-mark-icon.rot-277 { transform: rotateZ( 512.5deg ); }
+.mm-mark-icon.rot-278 { transform: rotateZ( 515deg ); }
+.mm-mark-icon.rot-279 { transform: rotateZ( 517.5deg ); }
+.mm-mark-icon.rot-280 { transform: rotateZ( 520deg ); }
+.mm-mark-icon.rot-281 { transform: rotateZ( 522.5deg ); }
+.mm-mark-icon.rot-282 { transform: rotateZ( 525deg ); }
+.mm-mark-icon.rot-283 { transform: rotateZ( 527.5deg ); }
+.mm-mark-icon.rot-284 { transform: rotateZ( 530deg ); }
+.mm-mark-icon.rot-285 { transform: rotateZ( 532.5deg ); }
+.mm-mark-icon.rot-286 { transform: rotateZ( 535deg ); }
+.mm-mark-icon.rot-287 { transform: rotateZ( 537.5deg ); }
+.mm-mark-icon.rot-288 { transform: rotateZ( 540deg ); }
+/* GEOMETRY:END */
 
 /* Shrink: dur-N on the next zone's three panels (MinimapLayout.Durations). After the panels' own 0 s. */
 .dur-5 { transition-duration: 5.0s; }

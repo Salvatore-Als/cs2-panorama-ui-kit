@@ -13,6 +13,8 @@ namespace PanoramaUiKit.Shared.Minimap;
 /// <param name="State"><c>state-&lt;name&gt;</c>, see <see cref="MinimapNames"/>; null = none.</param>
 /// <param name="Label">Small text under the icon (a name, "x5"); blank = none.</param>
 /// <param name="Style"><c>style-&lt;name&gt;</c>: replaces the kind's colour; null = the kind's.</param>
+/// <param name="Clickable">On an <see cref="MinimapLayout.Interactive"/> layout: lit on hover, and a click runs
+/// <see cref="MinimapOptions.OnClick"/>. Class <c>click</c> on <c>mm_mark_&lt;slot&gt;</c>.</param>
 public sealed record MinimapMark(
     int Slot,
     string Kind,
@@ -21,4 +23,5 @@ public sealed record MinimapMark(
     float? Yaw = null,
     string? State = null,
     string? Label = null,
-    string? Style = null);
+    string? Style = null,
+    bool Clickable = false);

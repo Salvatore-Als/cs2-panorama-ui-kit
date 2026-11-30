@@ -60,7 +60,7 @@
     margin-right: 8px;
     vertical-align: center;
     background-image: url( "s2r://panorama/images/custom_game/uikit/zone/ring.vsvg" );
-    background-size: contains;
+    background-size: 100% 100%;
     background-repeat: no-repeat;
     background-position: 50% 50%;
     wash-color: #56a0dd;
@@ -345,7 +345,7 @@
     height: 34px;
     horizontal-align: center;
     background-image: url( "s2r://panorama/images/custom_game/uikit/zone/closing.vsvg" );
-    background-size: contains;
+    background-size: 100% 100%;
     background-repeat: no-repeat;
     background-position: 50% 50%;
     wash-color: #f0a531;

@@ -21,7 +21,7 @@ internal sealed class OverlayService(LayoutRegistry registry) : ComponentService
             return Dead;
         }
 
-        OverlayContent content = new(effect, options.Seconds, options.KeepOnDeath, options);
+        OverlayContent content = new(effect, options.Seconds, options.KeepOnDeath, options.Transition, options);
         return WhenWarm(channel, player, overlay => overlay.Show(player, OverlayChannel.Key, content));
     }
 

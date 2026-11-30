@@ -1,0 +1,148 @@
+{
+  "component": "randomizer",
+  "csharp": "RandomizerLayout / IRandomizerService",
+  "summary": "Two reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for. One reel works too. The result comes back in a callback.",
+  "params": {
+    "reels": {
+      "default": [
+        "l",
+        "r"
+      ],
+      "doc": "Reels the layout has (RandomizerLayout.Reels): l left, r right."
+    },
+    "cells": {
+      "default": 20,
+      "doc": "Cells per reel strip (RandomizerLayout.Cells)."
+    },
+    "winner": {
+      "default": 16,
+      "doc": "The cell each strip stops on (RandomizerLayout.WinnerCell). The stylesheet's stop offset is built on it."
+    }
+  },
+  "repeat": {
+    "p": "reels",
+    "n": "cells"
+  },
+  "panels": [
+    {
+      "id": "rz_screen",
+      "required": true,
+      "classes": [
+        "show",
+        "done",
+        "style-*"
+      ],
+      "doc": "The whole thing. `show` brings it in, `done` once every reel has stopped."
+    },
+    {
+      "id": "rz_kicker",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label above the title, `empty` when blank."
+    },
+    {
+      "id": "rz_title",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label of the title: RandomizerOptions.Title while rolling, ResultTitle once done."
+    },
+    {
+      "id": "rz_join",
+      "required": false,
+      "classes": [
+        "hidden"
+      ],
+      "doc": "The + between the reels. `hidden` with a single reel."
+    },
+    {
+      "id": "rz_{p}",
+      "required": true,
+      "classes": [
+        "hidden",
+        "done"
+      ],
+      "doc": "One reel. `hidden` when unused, `done` once its strip has stopped."
+    },
+    {
+      "id": "rz_{p}_label",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Caption over the reel, `empty` when blank."
+    },
+    {
+      "id": "rz_{p}_strip",
+      "required": true,
+      "classes": [
+        "spin",
+        "dur-*"
+      ],
+      "doc": "The strip. `spin` moves it onto cell `winner` in one transition of `dur-N` seconds."
+    },
+    {
+      "id": "rz_{p}_cell_{n}",
+      "required": true,
+      "classes": [
+        "style-*",
+        "won"
+      ],
+      "doc": "One cell. `won` on the winner cell once the reel is done."
+    },
+    {
+      "id": "rz_{p}_cell_{n}_icon",
+      "required": false,
+      "classes": [
+        "hidden",
+        "icon-*"
+      ],
+      "doc": "Cell picture, `icon-<name>`. `hidden` without one."
+    }
+  ],
+  "texts": [
+    {
+      "var": "rz_kicker",
+      "required": false,
+      "doc": "RandomizerOptions.Kicker"
+    },
+    {
+      "var": "rz_title",
+      "required": false,
+      "doc": "RandomizerOptions.Title, then ResultTitle"
+    },
+    {
+      "var": "rz_{p}_label",
+      "required": false,
+      "doc": "RandomizerReel.Label"
+    },
+    {
+      "var": "rz_{p}_cell_{n}_name",
+      "required": true,
+      "doc": "RandomizerItem.Name"
+    },
+    {
+      "var": "rz_<key>",
+      "required": false,
+      "doc": "RandomizerOptions.Texts[key]",
+      "extra": true
+    }
+  ],
+  "css": [
+    "show",
+    "done",
+    "spin",
+    "won",
+    "hidden",
+    "dur-2",
+    "dur-4",
+    "style-neutral",
+    "style-info",
+    "style-success",
+    "style-warn",
+    "style-danger"
+  ]
+}

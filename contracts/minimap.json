@@ -6,10 +6,21 @@
     "marks": {
       "default": 64,
       "doc": "Markers in the pool (MinimapLayout.Marks)."
+    },
+    "draw": {
+      "default": 0,
+      "doc": "Drawing grid: draw x draw cell buttons over the map (MinimapLayout.DrawCells). 0 = no drawing."
+    },
+    "segments": {
+      "default": 0,
+      "doc": "Trace segments in the pool (MinimapLayout.DrawSegments)."
     }
   },
   "repeat": {
-    "m": "marks"
+    "m": "marks",
+    "c": "draw",
+    "r": "draw",
+    "s": "segments"
   },
   "panels": [
     {
@@ -19,9 +30,10 @@
         "hidden",
         "at-*",
         "size-*",
-        "style-*"
+        "style-*",
+        "draw"
       ],
-      "doc": "The minimap. Author it `hidden`. `at-tl|tr|bl|br` is MinimapOptions.Placement, `size-sm|md|lg` MinimapOptions.Size (a ui-scale of the 256px map), `style-*` the frame's accent.",
+      "doc": "The minimap. Author it `hidden`. `at-tl|tr|bl|br` is MinimapOptions.Placement, `size-sm|md|lg` MinimapOptions.Size (a ui-scale of the 256px map), `style-*` the frame's accent. `draw` while MinimapOptions.Draw is on: the drawing grid and the hint show.",
       "once": true
     },
     {
@@ -139,9 +151,10 @@
         "x-*",
         "kind-*",
         "state-*",
-        "style-*"
+        "style-*",
+        "click"
       ],
-      "doc": "A marker, X axis. Author it `hidden`. `kind-<name>` its icon and stacking order (MinimapNames), `state-downed|dead|alerted`, `style-*` a colour over the kind's."
+      "doc": "A marker, X axis. Author it `hidden`. `kind-<name>` its icon and stacking order (MinimapNames), `state-downed|dead|alerted`, `style-*` a colour over the kind's. `click` (MinimapMark.Clickable): its button is lit on hover and a click reaches MinimapOptions.OnClick, on an interactive layout."
     },
     {
       "id": "mm_mark_{m}_y",
@@ -152,12 +165,19 @@
       "doc": "Y axis of the marker."
     },
     {
+      "id": "mm_mark_{m}_btn",
+      "required": false,
+      "tag": "Button",
+      "classes": [],
+      "doc": "The marker's box (halo, icon, label inside it), a button: on an interactive layout (MinimapLayout.Interactive) a click on a `click` marker runs MinimapOptions.OnClick."
+    },
+    {
       "id": "mm_mark_{m}_icon",
       "required": false,
       "classes": [
         "rot-*"
       ],
-      "doc": "The icon: `rot-N` turns it N*10 degrees clockwise from north (N of 0..35)."
+      "doc": "The icon: `rot-N` turns it 2.5*N-180 degrees clockwise from north (N of 0..288, two turns: the kit keeps it near its last turn)."
     },
     {
       "id": "mm_mark_{m}_label",
@@ -166,6 +186,61 @@
         "empty"
       ],
       "doc": "Label of the marker, `empty` when blank."
+    },
+    {
+      "id": "mm_draw",
+      "required": false,
+      "classes": [],
+      "doc": "The drawing layer over the map, under the markers: the cell grid and the trace. Shown by `draw` on mm_frame.",
+      "once": true
+    },
+    {
+      "id": "mm_cell_{c}_{r}",
+      "required": false,
+      "tag": "Button",
+      "classes": [],
+      "doc": "A drawing cell, column c, row r: a click adds a point to the trace."
+    },
+    {
+      "id": "mm_seg_{s}",
+      "required": false,
+      "classes": [
+        "hidden",
+        "gx-*"
+      ],
+      "doc": "Trace segment s, X axis: `gx-N` puts its start on column N's centre. Author it `hidden`."
+    },
+    {
+      "id": "mm_seg_{s}_y",
+      "required": false,
+      "classes": [
+        "gy-*"
+      ],
+      "doc": "Y axis of the segment: `gy-N`, row N's centre."
+    },
+    {
+      "id": "mm_seg_{s}_bar",
+      "required": false,
+      "classes": [
+        "len-*",
+        "ang-*"
+      ],
+      "doc": "The segment's line: `len-N` its length in eighths of a cell, `ang-N` its angle in half degrees clockwise from east. A dot is len-0."
+    },
+    {
+      "id": "mm_draw_hint",
+      "required": false,
+      "classes": [],
+      "doc": "The hint under the map: the keys that draw and erase. Shown by `draw` on mm_frame.",
+      "once": true
+    },
+    {
+      "id": "mm_draw_clear",
+      "required": false,
+      "tag": "Button",
+      "classes": [],
+      "doc": "The hint's erase part, a button: a click erases the trace.",
+      "once": true
     }
   ],
   "texts": [
@@ -184,6 +259,26 @@
       "required": false,
       "extra": true,
       "doc": "MinimapOptions.Texts[key]"
+    },
+    {
+      "var": "mm_draw_key",
+      "required": false,
+      "doc": "MinimapOptions.DrawKey"
+    },
+    {
+      "var": "mm_draw_label",
+      "required": false,
+      "doc": "MinimapOptions.DrawLabel"
+    },
+    {
+      "var": "mm_erase_key",
+      "required": false,
+      "doc": "MinimapOptions.EraseKey"
+    },
+    {
+      "var": "mm_erase_label",
+      "required": false,
+      "doc": "MinimapOptions.EraseLabel"
     }
   ],
   "css": [
@@ -199,7 +294,7 @@
     "x-32",
     "y-32",
     "r-32",
-    "rot-9",
+    "rot-72",
     "dur-60",
     "kind-self",
     "kind-mate",
@@ -207,6 +302,8 @@
     "style-danger",
     "zoom-200",
     "px-32",
-    "py-32"
+    "py-32",
+    "click",
+    "draw"
   ]
 }

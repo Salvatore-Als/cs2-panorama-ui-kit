@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using PanoramaUiKit.Channels;
 using PanoramaUiKit.Channels.Base;
 using PanoramaUiKit.Shared.Abilities;
+using PanoramaUiKit.Shared.Actions;
 using PanoramaUiKit.Shared.Announcements;
 using PanoramaUiKit.Shared.Banners;
 using PanoramaUiKit.Shared.Cards;
@@ -10,17 +11,21 @@ using PanoramaUiKit.Shared.Common;
 using PanoramaUiKit.Shared.Comms;
 using PanoramaUiKit.Shared.Compass;
 using PanoramaUiKit.Shared.Dials;
+using PanoramaUiKit.Shared.Hints;
 using PanoramaUiKit.Shared.Inventory;
 using PanoramaUiKit.Shared.KillFeed;
+using PanoramaUiKit.Shared.Loadout;
 using PanoramaUiKit.Shared.Match;
 using PanoramaUiKit.Shared.Menus;
 using PanoramaUiKit.Shared.Minimap;
 using PanoramaUiKit.Shared.Overlays;
 using PanoramaUiKit.Shared.Panels;
 using PanoramaUiKit.Shared.Progress;
+using PanoramaUiKit.Shared.Randomizer;
 using PanoramaUiKit.Shared.Recap;
 using PanoramaUiKit.Shared.Roulette;
 using PanoramaUiKit.Shared.Screamers;
+using PanoramaUiKit.Shared.Status;
 using PanoramaUiKit.Shared.Targets;
 using PanoramaUiKit.Shared.Toasts;
 using PanoramaUiKit.Shared.Victory;
@@ -148,6 +153,16 @@ internal sealed class LayoutRegistry : IDisposable
         {
             if (existing is T typed && existing.Layout.GetType() == layout.GetType())
             {
+                // The first declaration of a name wins: a later one with other settings draws with the first's.
+                if (existing.Layout is MinimapLayout first && layout is MinimapLayout later
+                    && (first.Interactive, first.DrawCells, first.DrawSegments) != (later.Interactive, later.DrawCells, later.DrawSegments)
+                    && _reported.Add($"{layout.Name}|settings"))
+                {
+                    _logger.LogWarning(
+                        "Panorama UI Kit: minimap layout '{Name}' was first declared with Interactive={Interactive}, DrawCells={Cells}, DrawSegments={Segments}; a later declaration's settings are ignored.",
+                        layout.Name, first.Interactive, first.DrawCells, first.DrawSegments);
+                }
+
                 return typed;
             }
 
@@ -195,6 +210,11 @@ internal sealed class LayoutRegistry : IDisposable
         CommsLayout comms => new CommsChannel(_plugin, comms),
         RecapLayout recap => new RecapChannel(_plugin, recap),
         MinimapLayout minimap => new MinimapChannel(_plugin, minimap, Maps),
+        ActionLayout action => new ActionChannel(_plugin, action),
+        HintLayout hint => new HintChannel(_plugin, hint),
+        StatusLayout status => new StatusChannel(_plugin, status),
+        LoadoutLayout loadout => new LoadoutChannel(_plugin, loadout),
+        RandomizerLayout randomizer => new RandomizerChannel(_plugin, randomizer),
         _ => throw new ArgumentOutOfRangeException(nameof(layout), layout.GetType().Name, "Unknown layout type"),
     };
 
@@ -243,6 +263,20 @@ internal sealed class LayoutRegistry : IDisposable
             MinimapLayout { Marks: < 0 } => "Marks cannot be negative",
             MinimapLayout { Radii: < 1 } => "Radii must be at least 1",
             MinimapLayout { Durations.Count: 0 } => "no Durations",
+            ActionLayout { Placements.Count: 0 } => "no Placements",
+            ActionLayout { Rows: < 1 } => "Rows must be at least 1",
+            ActionLayout { Steps: < 1 } => "Steps must be at least 1",
+            ActionLayout { Durations.Count: 0 } => "no Durations",
+            HintLayout { Placements.Count: 0 } => "no Placements",
+            HintLayout { Depth: < 1 } => "Depth must be at least 1",
+            HintLayout { Steps: < 1 } => "Steps must be at least 1",
+            StatusLayout { Slots: < 1 } => "Slots must be at least 1",
+            StatusLayout { Steps: < 1 } => "Steps must be at least 1",
+            LoadoutLayout { Entries: < 1 } => "Entries must be at least 1",
+            LoadoutLayout { Facts: < 0 } => "Facts cannot be negative",
+            RandomizerLayout { Cells: < 3 } => "Cells must be at least 3",
+            RandomizerLayout { Durations.Count: 0 } => "no Durations",
+            RandomizerLayout randomizer when randomizer.WinnerCell < 0 || randomizer.WinnerCell >= randomizer.Cells => "WinnerCell must be one of the Cells",
             _ => null,
         };
     }

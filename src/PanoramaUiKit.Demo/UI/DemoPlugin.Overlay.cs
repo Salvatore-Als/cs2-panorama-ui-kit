@@ -13,10 +13,10 @@ public sealed partial class DemoPlugin
 
     /// <summary>
     /// A full-screen effect: a name (frozen7, burn3, poison, custom1, debug1...), "next" / "prev" to walk through the
-    /// bundled ones, "off" to take it off. Optional seconds.
+    /// bundled ones, "off" to take it off. Optional seconds, and "fade" to fade it in and out (OverlayTransition.Fade).
     /// </summary>
     [ConsoleCommand("css_uikit_demo_overlay", "Full-screen overlay effect: frozen1..20, burn1..20, zombie1..3, knock1, poison, custom1..8, debug1/2...")]
-    [CommandHelper(usage: "<effect|next|prev|off> [seconds]", whoCanExecute: CommandUsage.CLIENT_ONLY)]
+    [CommandHelper(usage: "<effect|next|prev|off> [seconds] [fade]", whoCanExecute: CommandUsage.CLIENT_ONLY)]
     public void OnDemoOverlay(CCSPlayerController? player, CommandInfo command)
     {
         if (!TryKitFor(player, command, out IPanoramaUiKit kit, out CCSPlayerController target))
@@ -45,7 +45,14 @@ public sealed partial class DemoPlugin
             seconds = asked;
         }
 
-        kit.Overlay(target, DemoLayouts.Overlay, effect, seconds);
-        command.ReplyToCommand($"[uikit] overlay: {effect}");
+        OverlayTransition transition = HasArg(command, "fade") ? OverlayTransition.Fade : OverlayTransition.Instant;
+        kit.Overlays.Show(target, new OverlayOptions
+        {
+            Layout = DemoLayouts.Overlay,
+            Effect = effect,
+            Seconds = seconds,
+            Transition = transition,
+        });
+        command.ReplyToCommand($"[uikit] overlay: {effect}, {transition}");
     }
 }

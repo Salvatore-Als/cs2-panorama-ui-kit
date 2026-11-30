@@ -1,0 +1,217 @@
+/*
+    uikit_status - ability status at the bottom centre, where the ability bar sits, just above it.
+    Contract "status" (docs/CONTRACTS.md).
+
+    No plate: text over the game with a heavy shadow, like CS2's own centre messages.
+
+            Time Rewind
+         READY  CHARGES 2
+            ━━━━━━                 short rule in the style colour, or the bar when there is a progress
+
+    The state, the label and the value share one line, so a status is three short lines. Two statuses sit
+    side by side, not on top of each other: the second one costs no height. An unused one collapses and the
+    other stays centred. "plate" (StatusOptions.Classes) adds a soft dark backing for bright maps.
+    The bar is a clip, never a width (step-N of StatusLayout.Steps = 50). "has-bar" swaps the rule for it.
+*/
+
+.status-row {
+    flow-children: right;
+    horizontal-align: center;
+    vertical-align: bottom;
+    margin-bottom: 112px;
+}
+
+.status {
+    width: 340px;
+    flow-children: down;
+    margin: 0px 10px;
+    padding: 6px 0px 8px 0px;
+}
+
+.status.plate {
+    border-radius: 4px;
+    background-color: gradient( radial, 50% 50%, 0% 0%, 55% 60%, from( #0b0e12b3 ), to( #0b0e1200 ) );
+}
+
+.status-head {
+    flow-children: right;
+    horizontal-align: center;
+}
+
+.status-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    vertical-align: center;
+    wash-color: #f2f4f7;
+}
+
+.status-title {
+    max-width: 300px;
+    vertical-align: center;
+    font-family: Stratum2 Bold;
+    font-size: 27px;
+    color: #f2f4f7;
+    text-shadow: 0px 1px 4px 1.6 #000000e6;
+    white-space: nowrap;
+    text-overflow: shrink min( 14px ) ellipsis;
+}
+
+.status-line {
+    flow-children: right;
+    horizontal-align: center;
+    margin-top: 1px;
+}
+
+.status-state {
+    vertical-align: bottom;
+    margin: 0px 6px;
+    font-family: Stratum2 Bold;
+    font-size: 15px;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: #9aa2ac;
+    text-shadow: 0px 1px 3px 1.4 #000000e6;
+    white-space: nowrap;
+}
+
+.status-label {
+    vertical-align: bottom;
+    margin: 0px 0px 0px 6px;
+    font-family: Stratum2 Bold;
+    font-size: 14px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: #c9ced4;
+    text-shadow: 0px 1px 3px 1.4 #000000e6;
+    white-space: nowrap;
+}
+
+.status-value {
+    vertical-align: bottom;
+    margin: 0px 6px 0px 6px;
+    y: 2px;
+    font-family: Stratum2 Bold;
+    font-size: 20px;
+    color: #f2f4f7;
+    text-shadow: 0px 1px 3px 1.4 #000000e6;
+    white-space: nowrap;
+}
+
+.status-rule {
+    width: 56px;
+    height: 3px;
+    margin-top: 6px;
+    horizontal-align: center;
+    border-radius: 2px;
+    background-color: #9aa2ac;
+    box-shadow: #00000099 0px 1px 3px 0px;
+}
+
+.status.has-bar .status-rule { visibility: collapse; }
+
+.status-bar {
+    width: 240px;
+    height: 4px;
+    margin-top: 7px;
+    horizontal-align: center;
+    border-radius: 2px;
+    background-color: #0b0e12a6;
+    box-shadow: #00000099 0px 1px 3px 0px;
+    overflow: clip;
+}
+
+.status-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    background-color: #9aa2ac;
+    clip: rect( 0%, 100%, 100%, 0% );
+    transition-property: clip;
+    transition-duration: 0.12s;
+    transition-timing-function: linear;
+}
+
+/* Pushed value (50 steps) ---------------------------------------------------- */
+
+.status-fill.step-0 { clip: rect( 0%, 0%, 100%, 0% ); }
+.status-fill.step-1 { clip: rect( 0%, 2%, 100%, 0% ); }
+.status-fill.step-2 { clip: rect( 0%, 4%, 100%, 0% ); }
+.status-fill.step-3 { clip: rect( 0%, 6%, 100%, 0% ); }
+.status-fill.step-4 { clip: rect( 0%, 8%, 100%, 0% ); }
+.status-fill.step-5 { clip: rect( 0%, 10%, 100%, 0% ); }
+.status-fill.step-6 { clip: rect( 0%, 12%, 100%, 0% ); }
+.status-fill.step-7 { clip: rect( 0%, 14%, 100%, 0% ); }
+.status-fill.step-8 { clip: rect( 0%, 16%, 100%, 0% ); }
+.status-fill.step-9 { clip: rect( 0%, 18%, 100%, 0% ); }
+.status-fill.step-10 { clip: rect( 0%, 20%, 100%, 0% ); }
+.status-fill.step-11 { clip: rect( 0%, 22%, 100%, 0% ); }
+.status-fill.step-12 { clip: rect( 0%, 24%, 100%, 0% ); }
+.status-fill.step-13 { clip: rect( 0%, 26%, 100%, 0% ); }
+.status-fill.step-14 { clip: rect( 0%, 28%, 100%, 0% ); }
+.status-fill.step-15 { clip: rect( 0%, 30%, 100%, 0% ); }
+.status-fill.step-16 { clip: rect( 0%, 32%, 100%, 0% ); }
+.status-fill.step-17 { clip: rect( 0%, 34%, 100%, 0% ); }
+.status-fill.step-18 { clip: rect( 0%, 36%, 100%, 0% ); }
+.status-fill.step-19 { clip: rect( 0%, 38%, 100%, 0% ); }
+.status-fill.step-20 { clip: rect( 0%, 40%, 100%, 0% ); }
+.status-fill.step-21 { clip: rect( 0%, 42%, 100%, 0% ); }
+.status-fill.step-22 { clip: rect( 0%, 44%, 100%, 0% ); }
+.status-fill.step-23 { clip: rect( 0%, 46%, 100%, 0% ); }
+.status-fill.step-24 { clip: rect( 0%, 48%, 100%, 0% ); }
+.status-fill.step-25 { clip: rect( 0%, 50%, 100%, 0% ); }
+.status-fill.step-26 { clip: rect( 0%, 52%, 100%, 0% ); }
+.status-fill.step-27 { clip: rect( 0%, 54%, 100%, 0% ); }
+.status-fill.step-28 { clip: rect( 0%, 56%, 100%, 0% ); }
+.status-fill.step-29 { clip: rect( 0%, 58%, 100%, 0% ); }
+.status-fill.step-30 { clip: rect( 0%, 60%, 100%, 0% ); }
+.status-fill.step-31 { clip: rect( 0%, 62%, 100%, 0% ); }
+.status-fill.step-32 { clip: rect( 0%, 64%, 100%, 0% ); }
+.status-fill.step-33 { clip: rect( 0%, 66%, 100%, 0% ); }
+.status-fill.step-34 { clip: rect( 0%, 68%, 100%, 0% ); }
+.status-fill.step-35 { clip: rect( 0%, 70%, 100%, 0% ); }
+.status-fill.step-36 { clip: rect( 0%, 72%, 100%, 0% ); }
+.status-fill.step-37 { clip: rect( 0%, 74%, 100%, 0% ); }
+.status-fill.step-38 { clip: rect( 0%, 76%, 100%, 0% ); }
+.status-fill.step-39 { clip: rect( 0%, 78%, 100%, 0% ); }
+.status-fill.step-40 { clip: rect( 0%, 80%, 100%, 0% ); }
+.status-fill.step-41 { clip: rect( 0%, 82%, 100%, 0% ); }
+.status-fill.step-42 { clip: rect( 0%, 84%, 100%, 0% ); }
+.status-fill.step-43 { clip: rect( 0%, 86%, 100%, 0% ); }
+.status-fill.step-44 { clip: rect( 0%, 88%, 100%, 0% ); }
+.status-fill.step-45 { clip: rect( 0%, 90%, 100%, 0% ); }
+.status-fill.step-46 { clip: rect( 0%, 92%, 100%, 0% ); }
+.status-fill.step-47 { clip: rect( 0%, 94%, 100%, 0% ); }
+.status-fill.step-48 { clip: rect( 0%, 96%, 100%, 0% ); }
+.status-fill.step-49 { clip: rect( 0%, 98%, 100%, 0% ); }
+.status-fill.step-50 { clip: rect( 0%, 100%, 100%, 0% ); }
+
+/* Styles (UiStyle): state, rule, bar -------------------------------------------- */
+
+.status.style-neutral .status-state { color: #c9ced4; }
+.status.style-neutral .status-rule { background-color: #9aa2ac; }
+.status.style-neutral .status-fill { background-color: #9aa2ac; }
+
+.status.style-info .status-state { color: #56a0dd; }
+.status.style-info .status-rule { background-color: #56a0dd; }
+.status.style-info .status-fill { background-color: #56a0dd; }
+
+.status.style-success .status-state { color: #9ccf4f; }
+.status.style-success .status-rule { background-color: #9ccf4f; }
+.status.style-success .status-fill { background-color: #9ccf4f; }
+
+.status.style-warn .status-state { color: #f0a531; }
+.status.style-warn .status-rule { background-color: #f0a531; }
+.status.style-warn .status-fill { background-color: #f0a531; }
+
+.status.style-danger .status-state { color: #e0432f; }
+.status.style-danger .status-rule { background-color: #e0432f; }
+.status.style-danger .status-fill { background-color: #e0432f; }
+
+.status.style-purple .status-state { color: #8847ff; }
+.status.style-purple .status-rule { background-color: #8847ff; }
+.status.style-purple .status-fill { background-color: #8847ff; }
+
+.status.style-gold .status-state { color: #e0a24a; }
+.status.style-gold .status-rule { background-color: #e0a24a; }
+.status.style-gold .status-fill { background-color: #e0a24a; }

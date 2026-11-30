@@ -95,13 +95,51 @@ kit.Minimap.ClearMark(player, Minimap, 1);
 | `self` | arrow, turned by `Yaw` | yellow | top |
 | `mate` | arrow | cyan | |
 | `ping` | flag | orange | |
-| `npc-boss` | skull, larger | red | |
+| `npc-boss` | crowned skull, larger | red | |
 | `cluster` | dot, put the count in `Label` | red | |
-| `npc` | skull | red | |
+| `npc` | head and shoulders | red | |
 | `loot` | crate | gold | |
 | `dot` | dot | white | bottom |
 
-`State`: `downed` (red, pulsing), `dead` (faded), `alerted` (pulsing). `Style` replaces the kind's colour: a `UiStyle` name, or one of `MinimapColors` (`white`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `pink`). The icons are the compass's shapes plus `uikit/minimap/arrow.svg`.
+Map kinds, drawn for a battle royale / survival map (`uikit/minimap/marks/*.svg`, written with the MARKS block of `uikit_minimap.css` by `python tools/minimap_marks.py`; run `tools/minimap_css.py` after it for the big map). Order: under `ping`, objectives and dangers first, then npcs, places, loot at the bottom.
+
+| Group | Kind | Icon | Colour |
+|---|---|---|---|
+| Loot | `crate-open` | opened crate | gold |
+| | `chest` | treasure chest | purple |
+| | `airdrop` | crate under a parachute | orange |
+| | `supply` | box with a cross | green |
+| | `weapon-crate` | gun case | gold |
+| | `ammo-box` | rounds on a box | gold |
+| | `bag` | tied sack | gold |
+| | `coins` | stack of coins | gold |
+| Danger | `skull` | skull | red |
+| | `skull-crossbones` | skull and crossbones | red |
+| | `danger` | warning triangle | orange |
+| | `explosion` | starburst | red |
+| | `biohazard` | trefoil | green |
+| | `fire` | flame | orange |
+| NPCs | `npc-zombie` | figure, arms out | green |
+| | `npc-soldier` | helmeted bust | red |
+| | `npc-merchant` | bust with a coin | gold |
+| | `npc-animal` | paw print | orange |
+| | `npc-robot` | robot head | blue |
+| | `npc-ghost` | ghost | white |
+| | `npc-guard` | bust on a shield | blue |
+| Places | `flag` | waving flag | white |
+| | `target` | bullseye | red |
+| | `exit` | open door | green |
+| | `house` | house | white |
+| | `tent` | tent | white |
+| | `vehicle` | car | blue |
+| | `helicopter` | helicopter | blue |
+| | `portal` | spiral | purple |
+| | `objective` | star in a ring | orange |
+| | `question` | question mark | white |
+
+All are constants of `MinimapNames`. Contact sheet: `previews/minimap_marks.png`.
+
+`State`: `downed` (red, pulsing), `dead` (faded), `alerted` (pulsing). `Style` replaces the kind's colour: a `UiStyle` name, or one of `MinimapColors` (`white`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `pink`). The icons are `uikit/minimap/marks/*.svg`, the compass's flag and `uikit/minimap/arrow.svg`.
 
 ## Maps
 
@@ -241,3 +279,33 @@ Survives a round restart: the layout is rebuilt and everything repainted.
 The way to calibrate a new map: open the corner map, stand on something you can recognise on the picture (a corner of a building, the edge of the map), drop a landmark, and nudge the bounds until the landmark sits on it. The menu takes the mouse: close it to walk, `css_uikit_dev` again to come back.
 
 "Sauvegarder" writes every map calibrated here to `maps.json` next to the kit plugin, loaded at every start. A calibration from this menu wins over a plugin's `RegisterMap` for the same map, so what you set in game stays. To ship it in your plugin instead, "Imprimer le code" and paste the line; then "Oublier la calibration dev" and save.
+
+## Clickable markers (big map)
+
+A layout declared `Interactive` takes the mouse while it is open: its `Clickable` markers light up on hover and a click
+reaches `MinimapOptions.OnClick`. Meant for a big map the player opens on purpose (they cannot aim while it is open),
+for example a battle royale's spectators picking who to watch.
+
+```csharp
+static readonly MinimapLayout BigMap = new() { Name = "uikit_bigmap", Interactive = true };
+
+kit.Minimap.Show(player, new MinimapOptions
+{
+    Layout = BigMap,
+    OnClick = click =>
+    {
+        if (click.Player is { } watched)
+        {
+            // spectate watched
+        }
+    },
+});
+
+kit.Minimap.SetGlobalMark(BigMap, new MinimapMark(4, MinimapNames.Loot, x, y, Label: "Loot", Clickable: true));
+kit.Minimap.TrackPlayers(BigMap, alive, new MinimapTrackList { Clickable = true });
+```
+
+`click.Mark` is the marker as drawn; `click.Player` is the player it follows (`MinimapTrack.Clickable`,
+`MinimapTrackList.Clickable`), when it follows one. Each marker's box is a button, `mm_mark_<n>_btn`; `click` on
+`mm_mark_<n>` turns it on. Freehand drawing is not possible: the layout only reports clicks on buttons, never the
+mouse position.

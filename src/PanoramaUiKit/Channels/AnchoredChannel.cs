@@ -30,6 +30,9 @@ internal sealed class Box<TContent> where TContent : BoxContent
     /// <summary>A timed fill is applied (timed, dur-N, run). Used by progress bars.</summary>
     public bool TimedActive;
 
+    /// <summary>Playing its exit animation: the hide lands when it ends.</summary>
+    public bool Exiting;
+
     /// <summary>When the fill was last reset. Used by progress bars.</summary>
     public float ResetAt = float.MinValue;
 
@@ -98,6 +101,14 @@ internal abstract class AnchoredChannel<TContent> : LayoutChannel<BoxViewer<TCon
     {
     }
 
+    /// <summary>Seconds the box plays an exit before it is hidden; 0 hides it at once.</summary>
+    protected virtual float ExitSeconds(TContent content) => 0f;
+
+    /// <summary>Starts the exit animation (<see cref="ExitSeconds"/> above 0). The next Paint must undo it.</summary>
+    protected virtual void BeginExit(CCSPlayerController player, BoxViewer<TContent> viewer, Box<TContent> box)
+    {
+    }
+
     public IUiHandle Show(CCSPlayerController player, string key, TContent content)
     {
         if (player is not { IsValid: true, IsBot: false })
@@ -124,6 +135,7 @@ internal abstract class AnchoredChannel<TContent> : LayoutChannel<BoxViewer<TCon
         handle.OnClear = () => Retire(player, viewer, box, handle);
         box.Handle = handle;
         box.Content = content;
+        box.Exiting = false;
 
         Paint(player, viewer, box, content);
         viewer.Client.Class(player, box.Id, "hidden", false);
@@ -184,6 +196,17 @@ internal abstract class AnchoredChannel<TContent> : LayoutChannel<BoxViewer<TCon
         }
 
         box.KillTimers();
+        float exit = box.Content is { } content ? ExitSeconds(content) : 0f;
+        if (exit > 0f && !box.Exiting)
+        {
+            // Still showing, still current: a Show during the exit replaces it and cancels this timer.
+            box.Exiting = true;
+            BeginExit(player, viewer, box);
+            box.Timers.Add(Later(exit, () => Retire(player, viewer, box, handle)));
+            return;
+        }
+
+        box.Exiting = false;
         box.Handle?.MarkGone();
         box.Handle = null;
         box.Content = null;

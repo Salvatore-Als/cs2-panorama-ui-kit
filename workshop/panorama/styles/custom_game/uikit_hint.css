@@ -1,0 +1,204 @@
+/*
+    uikit_hint - sticky hints down the left or right edge: a toast that stays. Contract "hint" (docs/CONTRACTS.md).
+
+    One hint is a dark plate with the style colour on its outer edge: icon, title and a boxed badge on one line,
+    a muted description under it and an optional thin bar. Every part collapses on its own ("empty" on a label,
+    "hidden" on the icon and the bar), so a hint can be a title alone or the whole thing.
+
+    Stacks: l sits on the left edge, r on the right, both a little above the middle of the screen, where the
+    radar, the kill feed and the HUD leave room. Move them with the margins of .hint-stack-*.
+    The bar is a clip, never a width (step-N of HintLayout.Steps = 50, so 2% a step).
+    Pictures: icon-<name> from uikit_icons.css.
+*/
+
+.hint-stack {
+    width: 380px;
+    flow-children: down;
+    vertical-align: center;
+    margin-bottom: 120px;
+}
+
+.hint-stack-l { horizontal-align: left; }
+.hint-stack-r { horizontal-align: right; }
+
+.hint {
+    width: 100%;
+    flow-children: right;
+    margin-bottom: 6px;
+    background-color: gradient( linear, 0% 0%, 100% 0%, from( #12171ef2 ), to( #12171ebf ) );
+    box-shadow: #00000066 0px 3px 10px 0px;
+}
+
+.hint-stack-l .hint {
+    border-left: 3px solid #9aa2ac;
+    border-radius: 0px 3px 3px 0px;
+}
+
+.hint-stack-r .hint {
+    border-right: 3px solid #9aa2ac;
+    border-radius: 3px 0px 0px 3px;
+    background-color: gradient( linear, 0% 0%, 100% 0%, from( #12171ebf ), to( #12171ef2 ) );
+}
+
+.hint-icon {
+    width: 36px;
+    height: 36px;
+    margin: 10px 0px 10px 14px;
+    vertical-align: center;
+    wash-color: #f2f4f7;
+}
+
+.hint-body {
+    width: fill-parent-flow( 1.0 );
+    flow-children: down;
+    padding: 9px 12px 10px 14px;
+}
+
+.hint-head {
+    width: 100%;
+    flow-children: right;
+}
+
+.hint-title {
+    width: fill-parent-flow( 1.0 );
+    vertical-align: center;
+    font-family: Stratum2 Bold;
+    font-size: 18px;
+    color: #f2f4f7;
+    white-space: nowrap;
+    text-overflow: shrink min( 12px ) ellipsis;
+}
+
+.hint-badge {
+    vertical-align: center;
+    margin-left: 10px;
+    padding: 3px 8px 2px 8px;
+    font-family: Stratum2 Bold;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #f2f4f7;
+    border: 1px solid #ffffff2e;
+    background-color: #00000066;
+    white-space: nowrap;
+}
+
+.hint-desc {
+    width: 100%;
+    margin-top: 3px;
+    font-size: 14px;
+    line-height: 18px;
+    color: #9aa2ac;
+    white-space: normal;
+}
+
+.hint-bar {
+    width: 100%;
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 2px;
+    background-color: #ffffff17;
+    overflow: clip;
+}
+
+.hint-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    background-color: #9aa2ac;
+    clip: rect( 0%, 100%, 100%, 0% );
+    transition-property: clip;
+    transition-duration: 0.18s;
+    transition-timing-function: linear;
+}
+
+/* Pushed value (50 steps) ---------------------------------------------------- */
+
+.hint-fill.step-0 { clip: rect( 0%, 0%, 100%, 0% ); }
+.hint-fill.step-1 { clip: rect( 0%, 2%, 100%, 0% ); }
+.hint-fill.step-2 { clip: rect( 0%, 4%, 100%, 0% ); }
+.hint-fill.step-3 { clip: rect( 0%, 6%, 100%, 0% ); }
+.hint-fill.step-4 { clip: rect( 0%, 8%, 100%, 0% ); }
+.hint-fill.step-5 { clip: rect( 0%, 10%, 100%, 0% ); }
+.hint-fill.step-6 { clip: rect( 0%, 12%, 100%, 0% ); }
+.hint-fill.step-7 { clip: rect( 0%, 14%, 100%, 0% ); }
+.hint-fill.step-8 { clip: rect( 0%, 16%, 100%, 0% ); }
+.hint-fill.step-9 { clip: rect( 0%, 18%, 100%, 0% ); }
+.hint-fill.step-10 { clip: rect( 0%, 20%, 100%, 0% ); }
+.hint-fill.step-11 { clip: rect( 0%, 22%, 100%, 0% ); }
+.hint-fill.step-12 { clip: rect( 0%, 24%, 100%, 0% ); }
+.hint-fill.step-13 { clip: rect( 0%, 26%, 100%, 0% ); }
+.hint-fill.step-14 { clip: rect( 0%, 28%, 100%, 0% ); }
+.hint-fill.step-15 { clip: rect( 0%, 30%, 100%, 0% ); }
+.hint-fill.step-16 { clip: rect( 0%, 32%, 100%, 0% ); }
+.hint-fill.step-17 { clip: rect( 0%, 34%, 100%, 0% ); }
+.hint-fill.step-18 { clip: rect( 0%, 36%, 100%, 0% ); }
+.hint-fill.step-19 { clip: rect( 0%, 38%, 100%, 0% ); }
+.hint-fill.step-20 { clip: rect( 0%, 40%, 100%, 0% ); }
+.hint-fill.step-21 { clip: rect( 0%, 42%, 100%, 0% ); }
+.hint-fill.step-22 { clip: rect( 0%, 44%, 100%, 0% ); }
+.hint-fill.step-23 { clip: rect( 0%, 46%, 100%, 0% ); }
+.hint-fill.step-24 { clip: rect( 0%, 48%, 100%, 0% ); }
+.hint-fill.step-25 { clip: rect( 0%, 50%, 100%, 0% ); }
+.hint-fill.step-26 { clip: rect( 0%, 52%, 100%, 0% ); }
+.hint-fill.step-27 { clip: rect( 0%, 54%, 100%, 0% ); }
+.hint-fill.step-28 { clip: rect( 0%, 56%, 100%, 0% ); }
+.hint-fill.step-29 { clip: rect( 0%, 58%, 100%, 0% ); }
+.hint-fill.step-30 { clip: rect( 0%, 60%, 100%, 0% ); }
+.hint-fill.step-31 { clip: rect( 0%, 62%, 100%, 0% ); }
+.hint-fill.step-32 { clip: rect( 0%, 64%, 100%, 0% ); }
+.hint-fill.step-33 { clip: rect( 0%, 66%, 100%, 0% ); }
+.hint-fill.step-34 { clip: rect( 0%, 68%, 100%, 0% ); }
+.hint-fill.step-35 { clip: rect( 0%, 70%, 100%, 0% ); }
+.hint-fill.step-36 { clip: rect( 0%, 72%, 100%, 0% ); }
+.hint-fill.step-37 { clip: rect( 0%, 74%, 100%, 0% ); }
+.hint-fill.step-38 { clip: rect( 0%, 76%, 100%, 0% ); }
+.hint-fill.step-39 { clip: rect( 0%, 78%, 100%, 0% ); }
+.hint-fill.step-40 { clip: rect( 0%, 80%, 100%, 0% ); }
+.hint-fill.step-41 { clip: rect( 0%, 82%, 100%, 0% ); }
+.hint-fill.step-42 { clip: rect( 0%, 84%, 100%, 0% ); }
+.hint-fill.step-43 { clip: rect( 0%, 86%, 100%, 0% ); }
+.hint-fill.step-44 { clip: rect( 0%, 88%, 100%, 0% ); }
+.hint-fill.step-45 { clip: rect( 0%, 90%, 100%, 0% ); }
+.hint-fill.step-46 { clip: rect( 0%, 92%, 100%, 0% ); }
+.hint-fill.step-47 { clip: rect( 0%, 94%, 100%, 0% ); }
+.hint-fill.step-48 { clip: rect( 0%, 96%, 100%, 0% ); }
+.hint-fill.step-49 { clip: rect( 0%, 98%, 100%, 0% ); }
+.hint-fill.step-50 { clip: rect( 0%, 100%, 100%, 0% ); }
+
+/* Styles (UiStyle): outer edge, badge, bar ------------------------------------ */
+
+.hint-stack-l .hint.style-neutral { border-left: 3px solid #9aa2ac; }
+.hint-stack-r .hint.style-neutral { border-right: 3px solid #9aa2ac; }
+.hint.style-neutral .hint-badge { color: #f2f4f7; border: 1px solid #ffffff2e; }
+.hint.style-neutral .hint-fill { background-color: #9aa2ac; }
+
+.hint-stack-l .hint.style-info { border-left: 3px solid #56a0dd; }
+.hint-stack-r .hint.style-info { border-right: 3px solid #56a0dd; }
+.hint.style-info .hint-badge { color: #56a0dd; border: 1px solid #56a0dd8c; }
+.hint.style-info .hint-fill { background-color: #56a0dd; }
+
+.hint-stack-l .hint.style-success { border-left: 3px solid #9ccf4f; }
+.hint-stack-r .hint.style-success { border-right: 3px solid #9ccf4f; }
+.hint.style-success .hint-badge { color: #9ccf4f; border: 1px solid #9ccf4f8c; }
+.hint.style-success .hint-fill { background-color: #9ccf4f; }
+
+.hint-stack-l .hint.style-warn { border-left: 3px solid #f0a531; }
+.hint-stack-r .hint.style-warn { border-right: 3px solid #f0a531; }
+.hint.style-warn .hint-badge { color: #f0a531; border: 1px solid #f0a5318c; }
+.hint.style-warn .hint-fill { background-color: #f0a531; }
+
+.hint-stack-l .hint.style-danger { border-left: 3px solid #e0432f; }
+.hint-stack-r .hint.style-danger { border-right: 3px solid #e0432f; }
+.hint.style-danger .hint-badge { color: #e0432f; border: 1px solid #e0432f8c; }
+.hint.style-danger .hint-fill { background-color: #e0432f; }
+
+.hint-stack-l .hint.style-purple { border-left: 3px solid #8847ff; }
+.hint-stack-r .hint.style-purple { border-right: 3px solid #8847ff; }
+.hint.style-purple .hint-badge { color: #8847ff; border: 1px solid #8847ff8c; }
+.hint.style-purple .hint-fill { background-color: #8847ff; }
+
+.hint-stack-l .hint.style-gold { border-left: 3px solid #e0a24a; }
+.hint-stack-r .hint.style-gold { border-right: 3px solid #e0a24a; }
+.hint.style-gold .hint-badge { color: #e0a24a; border: 1px solid #e0a24a8c; }
+.hint.style-gold .hint-fill { background-color: #e0a24a; }

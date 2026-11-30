@@ -73,6 +73,14 @@ internal sealed class MinimapService(LayoutRegistry registry) : ComponentService
         }
     }
 
+    public void ClearTrace(CCSPlayerController player, MinimapLayout? layout = null)
+    {
+        foreach (MinimapChannel channel in Targets(layout))
+        {
+            channel.ClearTrace(player);
+        }
+    }
+
     public bool IsShowing(CCSPlayerController player, MinimapLayout? layout = null) =>
         player is { IsValid: true } && Targets(layout).Any(channel => channel.IsShowing(player));
 

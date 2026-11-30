@@ -23,7 +23,8 @@ public sealed partial class PanoramaUiKitPlugin
 
     private static readonly MenuLayout DevMenuLayout = new() { Name = "uikit_menu" };
     private static readonly MinimapLayout DevMinimap = new() { Name = "uikit_minimap" };
-    private static readonly MinimapLayout DevBigMap = new() { Name = "uikit_bigmap" };
+    /// <summary>As the bundled big map is built: interactive, with its drawing grid. The first declaration of a name wins.</summary>
+    private static readonly MinimapLayout DevBigMap = new() { Name = "uikit_bigmap", Interactive = true, DrawCells = 48, DrawSegments = 64 };
 
     private static readonly float[] DevSteps = [10f, 50f, 250f, 1000f];
 

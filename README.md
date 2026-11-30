@@ -1,6 +1,6 @@
 # Panorama UI Kit
 
-**Version 1.4.0.** I built this out of necessity: I needed UI for my own projects. It turned out to be practical enough to share.
+**Version 1.6.0.** I built this out of necessity: I needed UI for my own projects. It turned out to be practical enough to share.
 
 Shared Panorama HUD components for [CounterStrikeSharp](https://docs.cssharp.dev/) plugins. Built with [PanoramaManager](https://github.com/Next-il/PanoramaManager).
 
@@ -11,6 +11,18 @@ The `PanoramaUiKit` plugin runs on the server and exposes an API. Your plugins c
 You can ship your own look. Colours, spacing and animation are yours, as long as the layout follows the contract of its component: the same panel ids, the same `{s:...}` text slots and the same classes. The calls do not change.
 
 Each contract, generated from `contracts/*.json`: [docs/contracts](docs/contracts/README.md).
+
+## Themes
+
+Two bundled themes, on the same contracts: **Night**, the default (`uikit_<component>`, night-blue panels), and
+**Dark** (`uikit_dark_<component>`, CS2's own greys and black). Pick one by naming the layout:
+
+```csharp
+static readonly ToastLayout Toasts = new() { Name = UiThemes.Layout("uikit_toast", UiThemes.Dark) };
+```
+
+The Dark files are written from the Night ones by `python3 tools/theme.py` (run by `./build.sh`): never edit them by
+hand. In the demo, `css_uikit_demo_theme dark` (or the showcase's Theme entry) switches every demo.
 
 ## Validate a layout
 
@@ -41,6 +53,7 @@ python3 -m uikit check-all
 | [Menu](docs/components/menu.md)              | Paginated menu with sub-menus                    |
 | [Card](docs/components/card.md)              | Info card in a screen corner, every part optional |
 | [Target](docs/components/target.md)          | Text next to the crosshair                       |
+| [Action](docs/components/action.md)          | Key prompts: [E] Pick up, stacked, hold ring     |
 | [Progress bar](docs/components/progress.md)  | Bar pushed by value, or timed and run by the client |
 | [Dial](docs/components/dial.md)              | Radial ring for cooldowns and charges            |
 | [Screamer](docs/components/screamer.md)      | Full-screen picture with its sound               |
@@ -50,6 +63,10 @@ python3 -m uikit check-all
 | [Zone](docs/components/zone.md)              | Safe zone status, countdown and alerts           |
 | [Comms](docs/components/comms.md)            | Radio transmission, villain face as a glitching hologram |
 | [Recap](docs/components/recap.md)            | End of match screen: placement, name and stat tiles |
+| [Hint](docs/components/hint.md)              | Sticky hints on an edge: icon, title, badge, bar |
+| [Ability status](docs/components/status.md)  | Ability state at the bottom centre, two side by side |
+| [Loadout](docs/components/loadout.md)        | Picked powers: icon tile, badge, description, facts |
+| [Randomizer](docs/components/randomizer.md)  | Two reels that stop on the targets you give      |
 
 
 Concepts shared by every component: [docs/components](docs/components/README.md#common-concepts).
@@ -94,6 +111,7 @@ To browse them without typing, `css_uikit_demo` (chat: `!uikit_demo`) opens a sh
 | Menu           | [DemoPlugin.Menu.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Menu.cs)           | `css_uikit_demo_menu`      |
 | Card           | [DemoPlugin.Card.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Card.cs)           | `css_uikit_demo_card`      |
 | Target         | [DemoPlugin.Target.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Target.cs)       | `css_uikit_demo_target`    |
+| Action         | [DemoPlugin.Action.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Action.cs)       | `css_uikit_demo_action`    |
 | Progress bar   | [DemoPlugin.Progress.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Progress.cs)   | `css_uikit_demo_progress`  |
 | Dial           | [DemoPlugin.Dial.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Dial.cs)           | `css_uikit_demo_dial`      |
 | Screamer       | [DemoPlugin.Screamer.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Screamer.cs)   | `css_uikit_demo_screamer`  |
@@ -104,6 +122,10 @@ To browse them without typing, `css_uikit_demo` (chat: `!uikit_demo`) opens a sh
 | Comms          | [DemoPlugin.Comms.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Comms.cs)         | `css_uikit_demo_comms`     |
 | Recap          | [DemoPlugin.Recap.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Recap.cs)         | `css_uikit_demo_recap`     |
 | Minimap        | [DemoPlugin.Minimap.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Minimap.cs)     | `css_uikit_demo_minimap`   |
+| Hint           | [DemoPlugin.Hint.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Hint.cs)           | `css_uikit_demo_hint`      |
+| Ability status | [DemoPlugin.Status.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Status.cs)       | `css_uikit_demo_status`    |
+| Loadout        | [DemoPlugin.Loadout.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Loadout.cs)     | `css_uikit_demo_loadout`   |
+| Randomizer     | [DemoPlugin.Randomizer.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Randomizer.cs) | `css_uikit_demo_randomizer` |
 
 
 

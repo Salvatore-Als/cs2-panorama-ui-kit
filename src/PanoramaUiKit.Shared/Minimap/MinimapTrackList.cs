@@ -30,6 +30,9 @@ public sealed record MinimapTrackList
     /// <summary>Dead: keep the marker where they fell, faded. False = hide it until they respawn.</summary>
     public bool ShowDead { get; init; } = true;
 
+    /// <summary>Every marker <see cref="MinimapTrack.Clickable"/>: on an interactive map, click a player to spectate them.</summary>
+    public bool Clickable { get; init; }
+
     /// <summary>The track for the player at <paramref name="index"/> of the list.</summary>
     public MinimapTrack Track(int index) => new()
     {
@@ -38,5 +41,6 @@ public sealed record MinimapTrackList
         Style = Colors is { Count: > 0 } colors ? colors[index % colors.Count] : null,
         Label = Names ? null : string.Empty,
         ShowDead = ShowDead,
+        Clickable = Clickable,
     };
 }

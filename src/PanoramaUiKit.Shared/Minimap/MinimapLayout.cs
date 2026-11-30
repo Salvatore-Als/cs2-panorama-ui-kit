@@ -42,4 +42,20 @@ public sealed class MinimapLayout : UiLayout
 
     /// <summary><c>dur-N</c> classes a zone shrink can run over. The time left snaps to the nearest.</summary>
     public IReadOnlyList<int> Durations { get; init; } = DefaultDurations;
+
+    /// <summary>
+    /// The layout takes the mouse while open, so <see cref="MinimapMark.Clickable"/> markers can be hovered and clicked
+    /// (<see cref="MinimapOptions.OnClick"/>). For a big map the player opens on purpose, not a corner map: while it is
+    /// open the player cannot aim. Read once, when the layout is registered.
+    /// </summary>
+    public bool Interactive { get; init; }
+
+    /// <summary>
+    /// Drawing grid of an <see cref="Interactive"/> layout: <c>mm_cell_&lt;c&gt;_&lt;r&gt;</c>, DrawCells x DrawCells buttons over
+    /// the map. 0 = no drawing (the corner map). The bundled big map has 48.
+    /// </summary>
+    public int DrawCells { get; init; }
+
+    /// <summary>Points a trace can have: the pool <c>mm_seg_&lt;s&gt;</c>. Clicks past it are ignored. The bundled big map has 64.</summary>
+    public int DrawSegments { get; init; }
 }

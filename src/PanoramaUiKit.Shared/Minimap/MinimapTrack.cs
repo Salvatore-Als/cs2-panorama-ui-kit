@@ -21,4 +21,7 @@ public sealed record MinimapTrack
 
     /// <summary>Dead: keep the marker where they fell, <c>state-dead</c>. False = hide it until they respawn.</summary>
     public bool ShowDead { get; init; } = true;
+
+    /// <summary>The marker is <see cref="MinimapMark.Clickable"/>; a click hands the followed player to <see cref="MinimapOptions.OnClick"/>.</summary>
+    public bool Clickable { get; init; }
 }

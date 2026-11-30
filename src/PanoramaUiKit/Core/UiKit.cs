@@ -2,6 +2,7 @@ using CounterStrikeSharp.API.Core;
 using PanoramaUiKit.Channels.Base;
 using PanoramaUiKit.Services;
 using PanoramaUiKit.Shared.Abilities;
+using PanoramaUiKit.Shared.Actions;
 using PanoramaUiKit.Shared.Announcements;
 using PanoramaUiKit.Shared.Api;
 using PanoramaUiKit.Shared.Banners;
@@ -10,17 +11,21 @@ using PanoramaUiKit.Shared.Common;
 using PanoramaUiKit.Shared.Comms;
 using PanoramaUiKit.Shared.Compass;
 using PanoramaUiKit.Shared.Dials;
+using PanoramaUiKit.Shared.Hints;
 using PanoramaUiKit.Shared.Inventory;
 using PanoramaUiKit.Shared.KillFeed;
+using PanoramaUiKit.Shared.Loadout;
 using PanoramaUiKit.Shared.Match;
 using PanoramaUiKit.Shared.Menus;
 using PanoramaUiKit.Shared.Minimap;
 using PanoramaUiKit.Shared.Overlays;
 using PanoramaUiKit.Shared.Panels;
 using PanoramaUiKit.Shared.Progress;
+using PanoramaUiKit.Shared.Randomizer;
 using PanoramaUiKit.Shared.Recap;
 using PanoramaUiKit.Shared.Roulette;
 using PanoramaUiKit.Shared.Screamers;
+using PanoramaUiKit.Shared.Status;
 using PanoramaUiKit.Shared.Targets;
 using PanoramaUiKit.Shared.Toasts;
 using PanoramaUiKit.Shared.Victory;
@@ -61,6 +66,11 @@ internal sealed class UiKit : IPanoramaUiKit, IDisposable
         Comms = new CommsService(registry);
         Recap = new RecapService(registry);
         Minimap = new MinimapService(registry);
+        Actions = new ActionService(registry);
+        Hints = new HintService(registry);
+        Status = new StatusService(registry);
+        Loadout = new LoadoutService(registry);
+        Randomizers = new RandomizerService(registry);
         _overlays = new OverlayService(registry);
     }
 
@@ -109,6 +119,16 @@ internal sealed class UiKit : IPanoramaUiKit, IDisposable
     public IRecapService Recap { get; }
 
     public IMinimapService Minimap { get; }
+
+    public IActionService Actions { get; }
+
+    public IHintService Hints { get; }
+
+    public IStatusService Status { get; }
+
+    public ILoadoutService Loadout { get; }
+
+    public IRandomizerService Randomizers { get; }
 
     public IOverlayService Overlays => _overlays;
 

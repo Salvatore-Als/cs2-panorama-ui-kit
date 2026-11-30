@@ -73,6 +73,9 @@ public interface IMinimapService
                          MinimapTrackList? list = null);
 
     /// <summary>True while a map is on this player's screen, on that layout or on any when null.</summary>
+    /// <summary>Erases a player's trace (<see cref="MinimapOptions.Draw"/>) on a layout, or on every one.</summary>
+    void ClearTrace(CCSPlayerController player, MinimapLayout? layout = null);
+
     bool IsShowing(CCSPlayerController player, MinimapLayout? layout = null);
 
     /// <summary>Takes it off this player's screen. Null layout = every minimap layout.</summary>
