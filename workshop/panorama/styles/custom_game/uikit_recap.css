@@ -221,15 +221,15 @@
 .recap-stats {
     horizontal-align: center;
     flow-children: right;
-    margin-top: 12px;
+    margin-top: 18px;
 }
 
 /* Stats: one line each, hairline between them --------------------------------- */
 
 .recap-stat {
-    height: 30px;
+    height: 32px;
     flow-children: right;
-    padding: 0px 18px;
+    padding: 0px 22px;
     border-left: 1px solid #ffffff1f;
     overflow: noclip;
 
@@ -266,7 +266,7 @@
     height: 18px;
     vertical-align: center;
     margin-right: 8px;
-    background-size: contains;
+    background-size: 100% 100%;
     background-position: 50% 50%;
     background-repeat: no-repeat;
     wash-color: #9aa2ac;
@@ -303,28 +303,32 @@
 .recap-rows {
     horizontal-align: center;
     flow-children: down;
+    margin-top: 4px;
 }
 
 .recap-row {
     horizontal-align: center;
     flow-children: right;
-    margin-top: 8px;
+    margin-top: 14px;
 }
 
 .recap-row:first-child {
     margin-top: 0px;
 }
 
+/*
+    Name column, a fixed width so every row's stats start at the same x. Laid out right to left: the name against
+    the stats, its tag ("YOU") on its left, so the names line up on their right edge whatever the tag.
+*/
 .recap-row-who {
-    width: 220px;
-    flow-children: right;
+    width: 240px;
+    flow-children: left;
     vertical-align: center;
-    padding-right: 18px;
+    padding-right: 24px;
 }
 
 .recap-row-name {
     max-width: 200px;
-    horizontal-align: right;
     vertical-align: center;
     font-family: Stratum2 Bold;
     font-size: 18px;
@@ -335,9 +339,8 @@
 }
 
 .recap-row-sub {
-    horizontal-align: right;
     vertical-align: center;
-    margin-left: 8px;
+    margin-right: 10px;
     font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -352,6 +355,11 @@
     vertical-align: center;
 }
 
+/* Columns: each stat a fixed width, so the same stat sits at the same x on every row. */
+.recap-row-stats .recap-stat {
+    width: 190px;
+}
+
 .recap-row.style-info .recap-row-name { color: #56a0dd; }
 .recap-row.style-success .recap-row-name { color: #9ccf4f; }
 .recap-row.style-warn .recap-row-name { color: #f0a531; }
@@ -359,7 +367,7 @@
 .recap-row.style-purple .recap-row-name { color: #8847ff; }
 .recap-row.style-gold .recap-row-name { color: #e0a24a; }
 
- Two names so a swap always restarts it. */
+/* A stat that changed pulses: pulse-a / pulse-b. Two names so a swap always restarts it. */
 .recap-stat.pulse-a {
     animation-name: recap-pulse-a;
     animation-duration: 0.6s;

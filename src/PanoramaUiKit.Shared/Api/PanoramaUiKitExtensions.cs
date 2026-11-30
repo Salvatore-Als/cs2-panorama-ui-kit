@@ -1,4 +1,5 @@
 using CounterStrikeSharp.API.Core;
+using PanoramaUiKit.Shared.Actions;
 using PanoramaUiKit.Shared.Announcements;
 using PanoramaUiKit.Shared.Banners;
 using PanoramaUiKit.Shared.Cards;
@@ -25,6 +26,7 @@ namespace PanoramaUiKit.Shared.Api;
 /// kit.Roulette(player, Roulettes, "Title", items, result => Give(result.Player, result.Item));
 /// kit.Card(player, Cards, CardPlacement.TopLeft, "Title", "Description", new CardLine("Label", "Value"));
 /// kit.Target(player, Targets, "Press E to open", TargetPosition.Below);
+/// kit.KeyPrompt(player, Actions, ActionKeys.E, "Pick up");
 /// kit.Progress(player, Bars, "Defusing", seconds: 5);
 /// kit.Dial(player, Dials, "Dash", seconds: 8);
 /// kit.Screamer(player, Screamers, ScreamerNames.Momo);
@@ -128,6 +130,20 @@ public static class PanoramaUiKitExtensions
             Position = position,
             Style = style,
             Seconds = seconds,
+        });
+    }
+
+    /// <summary>One key prompt ("[E] Pick up"), right of the crosshair by default. For a stack or a hold, use <c>kit.Actions.Show</c>.</summary>
+    public static IUiHandle KeyPrompt(this IPanoramaUiKit kit, CCSPlayerController player, ActionLayout layout, string key, string text,
+                                      ActionPlacement placement = ActionPlacement.Right, string? sub = null,
+                                      float seconds = 0f)
+    {
+        return kit.Actions.Show(player, new ActionOptions
+        {
+            Layout = layout,
+            Placement = placement,
+            Seconds = seconds,
+            Prompts = [new ActionPrompt(key, text) { Sub = sub }],
         });
     }
 

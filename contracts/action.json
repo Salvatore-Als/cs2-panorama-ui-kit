@@ -1,0 +1,163 @@
+{
+  "component": "action",
+  "csharp": "ActionLayout / IActionService",
+  "summary": "Key prompts in the player's view, CS2-style: a small light keycap ([E], a mouse button, an arrow), what it does and an optional highlighted word, up to a few stacked per placement. A prompt can be a hold: a thin ring around its keycap fills while the key is held, pushed by value or timed and run by the client.",
+  "params": {
+    "placements": {
+      "default": [
+        "r",
+        "l",
+        "t",
+        "b",
+        "bc"
+      ],
+      "doc": "Placement codes the layout has a stack for: r right of the crosshair, l left of it, t above it, b below it, bc bottom centre above the inventory (ActionLayout.Placements)."
+    },
+    "rows": {
+      "default": 3,
+      "doc": "Prompts per stack (ActionLayout.Rows)."
+    }
+  },
+  "repeat": {
+    "p": "placements",
+    "n": "rows"
+  },
+  "panels": [
+    {
+      "id": "ac_{p}",
+      "required": true,
+      "classes": [
+        "hidden",
+        "style-*",
+        "size-*"
+      ],
+      "doc": "The stack. Author it with class `hidden`. `size-sm`, `size-md`, `size-lg` set the keycap and text size. ActionOptions.Style (the text colour) and Classes go here: the bundled stylesheet has the looks `plate`, `minimal` and `neon` as classes (ActionVariants); none is the native CS2 look."
+    },
+    {
+      "id": "ac_{p}_{n}",
+      "required": true,
+      "classes": [
+        "hidden",
+        "hold",
+        "style-*"
+      ],
+      "doc": "One prompt, top to bottom. Author it `hidden`; unused prompts stay hidden. `hold` when the prompt is held rather than pressed (its ring shows). Style = ActionPrompt.Style (gold by default), the prompt's accent: the ring, the sub-label and the tag."
+    },
+    {
+      "id": "ac_{p}_{n}_cap",
+      "required": true,
+      "classes": [
+        "cap-*"
+      ],
+      "doc": "The keycap. `cap-sq` for one glyph (E, 4, F5), `cap-wide` for a word (Ctrl, Esc) or a wide pictogram (Shift, Enter), `cap-xl` for Space, `cap-mouse` for a mouse pictogram with no keycap (ActionKeys)."
+    },
+    {
+      "id": "ac_{p}_{n}_icon",
+      "required": true,
+      "classes": [
+        "key-*",
+        "empty"
+      ],
+      "doc": "Pictogram of a key that has no text (mouse buttons, wheel, arrows, Space, Enter, Shift, Backspace, Tab). `key-<name>` sets its `background-image`: one rule per key in the stylesheet. `empty` when the key is drawn by its glyph instead."
+    },
+    {
+      "id": "ac_{p}_{n}_glyph",
+      "required": true,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label of the key's text (E, F5, Ctrl), `empty` when the key is a pictogram."
+    },
+    {
+      "id": "ac_{p}_{n}_fill",
+      "required": true,
+      "classes": [
+        "step-*",
+        "timed",
+        "dur-*",
+        "run"
+      ],
+      "doc": "The hold ring around the keycap, drawn with `clip: radial()`. `step-N` is a pushed value (N of ActionLayout.Steps). `timed` runs on its own: `dur-N` is its length in milliseconds (ActionLayout.Durations), `run` starts it."
+    },
+    {
+      "id": "ac_{p}_{n}_tag",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Small label before the keycap (\"HOLD\"), `empty` when blank."
+    },
+    {
+      "id": "ac_{p}_{n}_text",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label of what the key does, `empty` when blank."
+    },
+    {
+      "id": "ac_{p}_{n}_sub",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label after the text, in the prompt's colour (\"CZ75-Auto\"), `empty` when blank."
+    }
+  ],
+  "texts": [
+    {
+      "var": "ac_{p}_{n}_glyph",
+      "required": true,
+      "doc": "The key's text, from ActionPrompt.Key (ActionKeys.Glyph)"
+    },
+    {
+      "var": "ac_{p}_{n}_text",
+      "required": true,
+      "doc": "ActionPrompt.Text"
+    },
+    {
+      "var": "ac_{p}_{n}_tag",
+      "required": false,
+      "doc": "ActionPrompt.Tag"
+    },
+    {
+      "var": "ac_{p}_{n}_sub",
+      "required": false,
+      "doc": "ActionPrompt.Sub"
+    },
+    {
+      "var": "ac_{p}_<key>",
+      "required": false,
+      "extra": true,
+      "doc": "ActionOptions.Texts[key]"
+    }
+  ],
+  "css": [
+    "hidden",
+    "empty",
+    "hold",
+    "timed",
+    "run",
+    "step-0",
+    "step-10",
+    "step-20",
+    "dur-500",
+    "dur-1000",
+    "cap-sq",
+    "cap-wide",
+    "cap-xl",
+    "cap-mouse",
+    "key-mouse1",
+    "key-space",
+    "key-up",
+    "size-sm",
+    "size-md",
+    "size-lg",
+    "style-neutral",
+    "style-info",
+    "style-success",
+    "style-warn",
+    "style-danger",
+    "style-gold"
+  ]
+}

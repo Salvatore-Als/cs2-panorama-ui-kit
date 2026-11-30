@@ -162,9 +162,10 @@
 
 .comms-face-layer {
     width: 100%;
-    height: 100%;
+    height: width-percentage( 100% );
+    vertical-align: center;
     margin-top: 6px;
-    background-size: contains;
+    background-size: 100% 100%;
     background-position: 50% 50%;
     background-repeat: no-repeat;
 }
@@ -511,6 +512,7 @@
     full frame - while the red / blue ghosts of a glitch keep theirs. Same recipe for any photo face.
 */
 .comms-face.face-villain .comms-face-layer {
+    height: 100%;
     margin-top: 0px;
     background-size: 100% 100%;
     background-image: url( "s2r://panorama/images/custom_game/uikit/comms/villain_png.vtex" );

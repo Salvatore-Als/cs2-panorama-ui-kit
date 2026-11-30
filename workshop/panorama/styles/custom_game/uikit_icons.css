@@ -1,0 +1,485 @@
+/*
+    uikit_icons - the item pictures (tools/inventory_icons.py) as icon-<name> on a .uikit-icon panel. Shared by
+    the hint, status, loadout and randomizer: include it after the component's own sheet. Same names as
+    InventoryItems. The panel's own sheet sets its size (keep it square: the picture fills it, 100% 100%; "contains"
+    is refused by the game) and wash-color; this one only picks the picture.
+    Written by tools/inventory_icons.py. Do not edit.
+*/
+
+.uikit-icon {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+}
+
+/* ITEMS:BEGIN */
+/* Written by tools/inventory_icons.py. Do not edit. */
+
+.uikit-icon.icon-medkit {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/medkit.vsvg" );
+}
+
+.uikit-icon.icon-bandage {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bandage.vsvg" );
+}
+
+.uikit-icon.icon-syringe {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/syringe.vsvg" );
+}
+
+.uikit-icon.icon-pills {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pills.vsvg" );
+}
+
+.uikit-icon.icon-adrenaline {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/adrenaline.vsvg" );
+}
+
+.uikit-icon.icon-painkillers {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/painkillers.vsvg" );
+}
+
+.uikit-icon.icon-splint {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/splint.vsvg" );
+}
+
+.uikit-icon.icon-defibrillator {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/defibrillator.vsvg" );
+}
+
+.uikit-icon.icon-energy_drink {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/energy_drink.vsvg" );
+}
+
+.uikit-icon.icon-pistol {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pistol.vsvg" );
+}
+
+.uikit-icon.icon-revolver {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/revolver.vsvg" );
+}
+
+.uikit-icon.icon-smg {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/smg.vsvg" );
+}
+
+.uikit-icon.icon-rifle {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/rifle.vsvg" );
+}
+
+.uikit-icon.icon-assault_rifle {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/assault_rifle.vsvg" );
+}
+
+.uikit-icon.icon-shotgun {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/shotgun.vsvg" );
+}
+
+.uikit-icon.icon-sniper {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/sniper.vsvg" );
+}
+
+.uikit-icon.icon-lmg {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/lmg.vsvg" );
+}
+
+.uikit-icon.icon-rocket_launcher {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/rocket_launcher.vsvg" );
+}
+
+.uikit-icon.icon-flamethrower {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/flamethrower.vsvg" );
+}
+
+.uikit-icon.icon-taser {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/taser.vsvg" );
+}
+
+.uikit-icon.icon-crossbow {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/crossbow.vsvg" );
+}
+
+.uikit-icon.icon-bow {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bow.vsvg" );
+}
+
+.uikit-icon.icon-arrow {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/arrow.vsvg" );
+}
+
+.uikit-icon.icon-knife {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/knife.vsvg" );
+}
+
+.uikit-icon.icon-machete {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/machete.vsvg" );
+}
+
+.uikit-icon.icon-axe {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/axe.vsvg" );
+}
+
+.uikit-icon.icon-bat {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bat.vsvg" );
+}
+
+.uikit-icon.icon-ammo {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ammo.vsvg" );
+}
+
+.uikit-icon.icon-ammo_pistol {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ammo_pistol.vsvg" );
+}
+
+.uikit-icon.icon-ammo_rifle {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ammo_rifle.vsvg" );
+}
+
+.uikit-icon.icon-ammo_shotgun {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ammo_shotgun.vsvg" );
+}
+
+.uikit-icon.icon-ammo_sniper {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ammo_sniper.vsvg" );
+}
+
+.uikit-icon.icon-magazine {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/magazine.vsvg" );
+}
+
+.uikit-icon.icon-arrows_quiver {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/arrows_quiver.vsvg" );
+}
+
+.uikit-icon.icon-grenade {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/grenade.vsvg" );
+}
+
+.uikit-icon.icon-smoke {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/smoke.vsvg" );
+}
+
+.uikit-icon.icon-flashbang {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/flashbang.vsvg" );
+}
+
+.uikit-icon.icon-molotov {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/molotov.vsvg" );
+}
+
+.uikit-icon.icon-decoy {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/decoy.vsvg" );
+}
+
+.uikit-icon.icon-c4 {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/c4.vsvg" );
+}
+
+.uikit-icon.icon-mine {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/mine.vsvg" );
+}
+
+.uikit-icon.icon-claymore {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/claymore.vsvg" );
+}
+
+.uikit-icon.icon-armor {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/armor.vsvg" );
+}
+
+.uikit-icon.icon-helmet {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/helmet.vsvg" );
+}
+
+.uikit-icon.icon-vest {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/vest.vsvg" );
+}
+
+.uikit-icon.icon-backpack {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/backpack.vsvg" );
+}
+
+.uikit-icon.icon-gas_mask {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/gas_mask.vsvg" );
+}
+
+.uikit-icon.icon-night_vision {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/night_vision.vsvg" );
+}
+
+.uikit-icon.icon-binoculars {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/binoculars.vsvg" );
+}
+
+.uikit-icon.icon-scope {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/scope.vsvg" );
+}
+
+.uikit-icon.icon-radio {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/radio.vsvg" );
+}
+
+.uikit-icon.icon-compass {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/compass.vsvg" );
+}
+
+.uikit-icon.icon-map {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/map.vsvg" );
+}
+
+.uikit-icon.icon-gps {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/gps.vsvg" );
+}
+
+.uikit-icon.icon-parachute {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/parachute.vsvg" );
+}
+
+.uikit-icon.icon-rope {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/rope.vsvg" );
+}
+
+.uikit-icon.icon-toolbox {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/toolbox.vsvg" );
+}
+
+.uikit-icon.icon-wrench {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/wrench.vsvg" );
+}
+
+.uikit-icon.icon-lockpick {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/lockpick.vsvg" );
+}
+
+.uikit-icon.icon-key {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/key.vsvg" );
+}
+
+.uikit-icon.icon-keycard {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/keycard.vsvg" );
+}
+
+.uikit-icon.icon-battery {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/battery.vsvg" );
+}
+
+.uikit-icon.icon-flashlight_on {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/flashlight_on.vsvg" );
+}
+
+.uikit-icon.icon-flashlight_off {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/flashlight_off.vsvg" );
+}
+
+.uikit-icon.icon-lantern {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/lantern.vsvg" );
+}
+
+.uikit-icon.icon-flare {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/flare.vsvg" );
+}
+
+.uikit-icon.icon-campfire {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/campfire.vsvg" );
+}
+
+.uikit-icon.icon-food {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/food.vsvg" );
+}
+
+.uikit-icon.icon-water {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/water.vsvg" );
+}
+
+.uikit-icon.icon-canned_food {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/canned_food.vsvg" );
+}
+
+.uikit-icon.icon-meat {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/meat.vsvg" );
+}
+
+.uikit-icon.icon-apple {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/apple.vsvg" );
+}
+
+.uikit-icon.icon-coffee {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/coffee.vsvg" );
+}
+
+.uikit-icon.icon-tent {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/tent.vsvg" );
+}
+
+.uikit-icon.icon-fuel {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/fuel.vsvg" );
+}
+
+.uikit-icon.icon-matches {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/matches.vsvg" );
+}
+
+.uikit-icon.icon-coin {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/coin.vsvg" );
+}
+
+.uikit-icon.icon-cash {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/cash.vsvg" );
+}
+
+.uikit-icon.icon-gem {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/gem.vsvg" );
+}
+
+.uikit-icon.icon-trophy {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/trophy.vsvg" );
+}
+
+.uikit-icon.icon-crate {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/crate.vsvg" );
+}
+
+.uikit-icon.icon-skull {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/skull.vsvg" );
+}
+
+.uikit-icon.icon-eye {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/eye.vsvg" );
+}
+
+.uikit-icon.icon-shield {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/shield.vsvg" );
+}
+
+.uikit-icon.icon-lightning {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/lightning.vsvg" );
+}
+
+.uikit-icon.icon-heart {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/heart.vsvg" );
+}
+
+.uikit-icon.icon-fist {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/fist.vsvg" );
+}
+
+.uikit-icon.icon-rewind {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/rewind.vsvg" );
+}
+
+.uikit-icon.icon-ghost {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ghost.vsvg" );
+}
+
+.uikit-icon.icon-teleport {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/teleport.vsvg" );
+}
+
+.uikit-icon.icon-speed {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/speed.vsvg" );
+}
+
+.uikit-icon.icon-hourglass {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/hourglass.vsvg" );
+}
+
+.uikit-icon.icon-web {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/web.vsvg" );
+}
+
+.uikit-icon.icon-footstep_mute {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/footstep_mute.vsvg" );
+}
+
+.uikit-icon.icon-stab {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/stab.vsvg" );
+}
+
+.uikit-icon.icon-pin {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pin.vsvg" );
+}
+
+.uikit-icon.icon-swap {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/swap.vsvg" );
+}
+
+.uikit-icon.icon-crosshair_warp {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/crosshair_warp.vsvg" );
+}
+
+.uikit-icon.icon-turtle_shell {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/turtle_shell.vsvg" );
+}
+
+.uikit-icon.icon-muscle {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/muscle.vsvg" );
+}
+
+.uikit-icon.icon-heal_up {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/heal_up.vsvg" );
+}
+
+.uikit-icon.icon-drumstick {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/drumstick.vsvg" );
+}
+
+.uikit-icon.icon-fangs {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/fangs.vsvg" );
+}
+
+.uikit-icon.icon-double_axe {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/double_axe.vsvg" );
+}
+
+.uikit-icon.icon-bullet_line {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bullet_line.vsvg" );
+}
+
+.uikit-icon.icon-magazine_infinite {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/magazine_infinite.vsvg" );
+}
+
+.uikit-icon.icon-cat_eye {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/cat_eye.vsvg" );
+}
+
+.uikit-icon.icon-gun_drop {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/gun_drop.vsvg" );
+}
+
+.uikit-icon.icon-grenade_arc {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/grenade_arc.vsvg" );
+}
+
+.uikit-icon.icon-grenade_cluster {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/grenade_cluster.vsvg" );
+}
+
+.uikit-icon.icon-grenade_cycle {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/grenade_cycle.vsvg" );
+}
+
+.uikit-icon.icon-toxic_cloud {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/toxic_cloud.vsvg" );
+}
+
+.uikit-icon.icon-x_ray {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/x_ray.vsvg" );
+}
+
+.uikit-icon.icon-radar {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/radar.vsvg" );
+}
+
+.uikit-icon.icon-eagle {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/eagle.vsvg" );
+}
+
+.uikit-icon.icon-grenade_camera {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/grenade_camera.vsvg" );
+}
+
+.uikit-icon.icon-rotate_360 {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/rotate_360.vsvg" );
+}
+/* ITEMS:END */

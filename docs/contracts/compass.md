@@ -17,10 +17,11 @@ Placeholders: `{n}` = each of `pins`.
 | Element | Kind | Required | Kit writes | Meaning |
 |---|---|---|---|---|
 | `id="cp_bar"` | panel | yes | `hidden`, `style-*`, `at-*` | The compass. Author it with class `hidden`. Style = accent of the caret and of the north. `at-*` is CompassOptions.Placement: `at-hud` under the game's team bar (default), `at-top` against the top edge, `at-bottom` above the inventory, `at-tl` under the radar, `at-tr` under the kill feed, `at-right` on the right edge, centred, `at-band` in the band of a match bar (MatchOptions.Band). |
-| `id="cp_strip"` | panel | yes | `hd-*` | The strip of ticks and letters. `hd-N` puts the heading 2.5*N-90 degrees under the caret (N of 0..216: the strip runs from -180 to 540 degrees so the kit can follow a turn past north without sliding back). |
+| `id="cp_strip"` | panel | yes | `hd-*` | The ruler of ticks, numbers and letters. `hd-N` puts the heading 2.5*N-90 degrees under the caret (N of 0..216: the strip runs from -180 to 540 degrees so the kit can follow a turn past north without sliding back). |
 | `id="cp_pin_{n}"` | panel | no | `hidden`, `rel-*`, `edge-l`, `edge-r`, `kind-*`, `style-*` | A pin. Author it `hidden`. `rel-N` places it 2.5*N-90 degrees from the caret (N of 0..72); beyond 90 degrees it gets `edge-l` or `edge-r` instead, at that edge. `kind-<name>` is its shape (CompassNames), `style-*` its colour. |
 | `id="cp_pin_{n}_dist"` | panel | no | `empty` | Label of the pin's distance, `empty` when there is none. |
-| `text="{s:cp_deg}"` | Label text | no | string | Heading in whole degrees, 0 = north |
+| `text="{s:cp_deg}"` | Label text | no | string | Heading in whole degrees on three digits, `000`..`359`, 0 = north |
+| `text="{s:cp_dir}"` | Label text | no | string | Heading as one of 16 points: `N`, `NNE`, `NE`... (CompassNames.Point16) |
 | `text="{s:cp_pin_{n}_dist}"` | Label text | no | string | Distance to the pin (CompassPin.ShowDistance), `240m` or `1.2km` |
 | `text="{s:cp_<key>}"` | Label text | no | string | CompassOptions.Texts[key] |
 

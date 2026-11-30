@@ -1,0 +1,120 @@
+{
+  "component": "hint",
+  "csharp": "HintLayout / IHintService",
+  "summary": "Sticky hints down the left or right edge, like a toast that stays: icon, title, badge, description and an optional bar. Keyed: showing the same key again rewrites it in place.",
+  "params": {
+    "placements": {
+      "default": [
+        "l",
+        "r"
+      ],
+      "doc": "Edges the layout has a stack for (HintLayout.Placements): l left, r right."
+    },
+    "depth": {
+      "default": 4,
+      "doc": "Hints per edge (HintLayout.Depth). A new key on a full edge pushes the oldest out."
+    }
+  },
+  "repeat": {
+    "p": "placements",
+    "n": "depth"
+  },
+  "panels": [
+    {
+      "id": "h_{p}_{n}",
+      "required": true,
+      "classes": [
+        "hidden",
+        "style-*"
+      ],
+      "doc": "One hint, top to bottom. Author it with class `hidden`; unused ones stay hidden."
+    },
+    {
+      "id": "h_{p}_{n}_icon",
+      "required": false,
+      "classes": [
+        "hidden",
+        "icon-*"
+      ],
+      "doc": "Picture on the left, `icon-<name>` (uikit_icons.css). `hidden` without one."
+    },
+    {
+      "id": "h_{p}_{n}_title",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label of the title, `empty` when blank."
+    },
+    {
+      "id": "h_{p}_{n}_badge",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label of the badge on the right (READY, ACTIVE), `empty` when blank."
+    },
+    {
+      "id": "h_{p}_{n}_desc",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label of the description, `empty` when blank."
+    },
+    {
+      "id": "h_{p}_{n}_bar",
+      "required": false,
+      "classes": [
+        "hidden"
+      ],
+      "doc": "Track of the bar. `hidden` without a progress."
+    },
+    {
+      "id": "h_{p}_{n}_fill",
+      "required": false,
+      "classes": [
+        "step-*",
+        "timed",
+        "ds-*"
+      ],
+      "doc": "Fill of the bar, a `clip`: `step-N` of HintLayout.Steps. Pushed, the step follows the value. Timed (HintOptions.ProgressSeconds): `timed` snaps the start step in, `ds-N` (N tenths of a second, 1..600) sets the run, then the target's `step-N` lands and the client runs to it. The `ds-*` rules are written by `python -m uikit durations`."
+    }
+  ],
+  "texts": [
+    {
+      "var": "h_{p}_{n}_title",
+      "required": false,
+      "doc": "HintOptions.Title"
+    },
+    {
+      "var": "h_{p}_{n}_badge",
+      "required": false,
+      "doc": "HintOptions.Badge"
+    },
+    {
+      "var": "h_{p}_{n}_desc",
+      "required": false,
+      "doc": "HintOptions.Description"
+    },
+    {
+      "var": "h_{p}_{n}_<key>",
+      "required": false,
+      "doc": "HintOptions.Texts[key]",
+      "extra": true
+    }
+  ],
+  "css": [
+    "hidden",
+    "step-0",
+    "step-25",
+    "step-50",
+    "ds-73",
+    "timed",
+    "style-neutral",
+    "style-info",
+    "style-success",
+    "style-warn",
+    "style-danger"
+  ]
+}

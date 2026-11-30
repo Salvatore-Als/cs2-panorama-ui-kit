@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+	<path fill="#ffffff" fill-rule="evenodd" d="M32 14 L41.53 19.5 L41.53 30.5 L32 36 L22.47 30.5 L22.47 19.5 Z M32 18 L38.06 21.5 L38.06 28.5 L32 32 L25.94 28.5 L25.94 21.5 Z" />
+	<path fill="#ffffff" fill-rule="evenodd" d="M32 5 L49.32 15 L49.32 35 L32 45 L14.68 35 L14.68 15 Z M32 9 L45.86 17 L45.86 33 L32 41 L18.14 33 L18.14 17 Z" />
+	<path fill="#ffffff" fill-rule="evenodd" d="M34 25 L34 4 L30 4 L30 25 Z" />
+	<path fill="#ffffff" fill-rule="evenodd" d="M33 26.73 L51.19 16.23 L49.19 12.77 L31 23.27 Z" />
+	<path fill="#ffffff" fill-rule="evenodd" d="M31 26.73 L49.19 37.23 L51.19 33.77 L33 23.27 Z" />
+	<path fill="#ffffff" fill-rule="evenodd" d="M30 25 L30 46 L34 46 L34 25 Z" />
+	<path fill="#ffffff" fill-rule="evenodd" d="M31 23.27 L12.81 33.77 L14.81 37.23 L33 26.73 Z" />
+	<path fill="#ffffff" fill-rule="evenodd" d="M33 23.27 L14.81 12.77 L12.81 16.23 L31 26.73 Z" />
+	<path fill="#ffffff" fill-rule="evenodd" d="M30 44 L34 44 L34 54 L30 54 Z" />
+	<path fill="#ffffff" fill-rule="evenodd" d="M27 55 A5 5 0 1 0 37 55 A5 5 0 1 0 27 55 Z" />
+</svg>

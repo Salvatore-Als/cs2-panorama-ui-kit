@@ -6,17 +6,19 @@ Map in a corner: the map picture, the current zone (red) and the next one (white
 
 C#: `MinimapLayout / IMinimapService`
 
-Marker: `<!-- uikit:minimap marks=64 -->`
+Marker: `<!-- uikit:minimap marks=64 draw=0 segments=0 -->`
 
 Pool parameters (marker and C# layout descriptor must agree):
 
 - `marks` (default `64`): Markers in the pool (MinimapLayout.Marks).
+- `draw` (default `0`): Drawing grid: draw x draw cell buttons over the map (MinimapLayout.DrawCells). 0 = no drawing.
+- `segments` (default `0`): Trace segments in the pool (MinimapLayout.DrawSegments).
 
-Placeholders: `{m}` = each of `marks`.
+Placeholders: `{m}` = each of `marks`, `{c}` = each of `draw`, `{r}` = each of `draw`, `{s}` = each of `segments`.
 
 | Element | Kind | Required | Kit writes | Meaning |
 |---|---|---|---|---|
-| `id="mm_frame"` | panel | yes | `hidden`, `at-*`, `size-*`, `style-*` | The minimap. Author it `hidden`. `at-tl|tr|bl|br` is MinimapOptions.Placement, `size-sm|md|lg` MinimapOptions.Size (a ui-scale of the 256px map), `style-*` the frame's accent. |
+| `id="mm_frame"` | panel | yes | `hidden`, `at-*`, `size-*`, `style-*`, `draw` | The minimap. Author it `hidden`. `at-tl|tr|bl|br` is MinimapOptions.Placement, `size-sm|md|lg` MinimapOptions.Size (a ui-scale of the 256px map), `style-*` the frame's accent. `draw` while MinimapOptions.Draw is on: the drawing grid and the hint show. |
 | `id="mm_map"` | panel | yes | `map-*` | The map viewport: `map-<name>` is its picture (MinimapMaps), drawn on the `.minimap-world` panel inside. Clips what goes past its edges. |
 | `id="mm_zoom"` | panel | no | `zoom-*` | Everything on the map. `zoom-N` (N of MinimapLayout.Zooms, a percentage) scales it about the viewport's centre; none = the whole map. Markers are scaled back to their size. |
 | `id="mm_pan"` | panel | no | `px-*` | Inside mm_zoom: `px-N` moves cell N to the centre (X axis), so a zoom follows the player. |
@@ -28,12 +30,24 @@ Placeholders: `{m}` = each of `marks`.
 | `id="mm_zone_next"` | panel | no | `hidden`, `x-*`, `dur-*` | Next zone, same as the current one. |
 | `id="mm_zone_next_y"` | panel | no | `y-*`, `dur-*` | Y axis of the next zone's centre. |
 | `id="mm_zone_next_ring"` | panel | no | `r-*`, `dur-*` | The next zone's circle. |
-| `id="mm_mark_{m}"` | panel | no | `hidden`, `x-*`, `kind-*`, `state-*`, `style-*` | A marker, X axis. Author it `hidden`. `kind-<name>` its icon and stacking order (MinimapNames), `state-downed|dead|alerted`, `style-*` a colour over the kind's. |
+| `id="mm_mark_{m}"` | panel | no | `hidden`, `x-*`, `kind-*`, `state-*`, `style-*`, `click` | A marker, X axis. Author it `hidden`. `kind-<name>` its icon and stacking order (MinimapNames), `state-downed|dead|alerted`, `style-*` a colour over the kind's. `click` (MinimapMark.Clickable): its button is lit on hover and a click reaches MinimapOptions.OnClick, on an interactive layout. |
 | `id="mm_mark_{m}_y"` | panel | no | `y-*` | Y axis of the marker. |
-| `id="mm_mark_{m}_icon"` | panel | no | `rot-*` | The icon: `rot-N` turns it N*10 degrees clockwise from north (N of 0..35). |
+| `id="mm_mark_{m}_btn"` | button | no | click | The marker's box (halo, icon, label inside it), a button: on an interactive layout (MinimapLayout.Interactive) a click on a `click` marker runs MinimapOptions.OnClick. |
+| `id="mm_mark_{m}_icon"` | panel | no | `rot-*` | The icon: `rot-N` turns it 2.5*N-180 degrees clockwise from north (N of 0..288, two turns: the kit keeps it near its last turn). |
 | `id="mm_mark_{m}_label"` | panel | no | `empty` | Label of the marker, `empty` when blank. |
+| `id="mm_draw"` | panel | no | click | The drawing layer over the map, under the markers: the cell grid and the trace. Shown by `draw` on mm_frame. |
+| `id="mm_cell_{c}_{r}"` | button | no | click | A drawing cell, column c, row r: a click adds a point to the trace. |
+| `id="mm_seg_{s}"` | panel | no | `hidden`, `gx-*` | Trace segment s, X axis: `gx-N` puts its start on column N's centre. Author it `hidden`. |
+| `id="mm_seg_{s}_y"` | panel | no | `gy-*` | Y axis of the segment: `gy-N`, row N's centre. |
+| `id="mm_seg_{s}_bar"` | panel | no | `len-*`, `ang-*` | The segment's line: `len-N` its length in eighths of a cell, `ang-N` its angle in half degrees clockwise from east. A dot is len-0. |
+| `id="mm_draw_hint"` | panel | no | click | The hint under the map: the keys that draw and erase. Shown by `draw` on mm_frame. |
+| `id="mm_draw_clear"` | button | no | click | The hint's erase part, a button: a click erases the trace. |
 | `text="{s:mm_title}"` | Label text | no | string | MinimapOptions.Title |
 | `text="{s:mm_mark_{m}_label}"` | Label text | no | string | MinimapMark.Label |
 | `text="{s:mm_<key>}"` | Label text | no | string | MinimapOptions.Texts[key] |
+| `text="{s:mm_draw_key}"` | Label text | no | string | MinimapOptions.DrawKey |
+| `text="{s:mm_draw_label}"` | Label text | no | string | MinimapOptions.DrawLabel |
+| `text="{s:mm_erase_key}"` | Label text | no | string | MinimapOptions.EraseKey |
+| `text="{s:mm_erase_label}"` | Label text | no | string | MinimapOptions.EraseLabel |
 
-Stylesheet should define: `.hidden`, `.empty`, `.at-tl`, `.at-tr`, `.at-bl`, `.at-br`, `.size-md`, `.map-de_dust2`, `.map-slot-1`, `.x-32`, `.y-32`, `.r-32`, `.rot-9`, `.dur-60`, `.kind-self`, `.kind-mate`, `.state-downed`, `.style-danger`, `.zoom-200`, `.px-32`, `.py-32`.
+Stylesheet should define: `.hidden`, `.empty`, `.at-tl`, `.at-tr`, `.at-bl`, `.at-br`, `.size-md`, `.map-de_dust2`, `.map-slot-1`, `.x-32`, `.y-32`, `.r-32`, `.rot-72`, `.dur-60`, `.kind-self`, `.kind-mate`, `.state-downed`, `.style-danger`, `.zoom-200`, `.px-32`, `.py-32`, `.click`, `.draw`.

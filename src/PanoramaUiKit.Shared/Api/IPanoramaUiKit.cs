@@ -1,5 +1,6 @@
 using CounterStrikeSharp.API.Core;
 using PanoramaUiKit.Shared.Abilities;
+using PanoramaUiKit.Shared.Actions;
 using PanoramaUiKit.Shared.Announcements;
 using PanoramaUiKit.Shared.Banners;
 using PanoramaUiKit.Shared.Cards;
@@ -7,17 +8,21 @@ using PanoramaUiKit.Shared.Common;
 using PanoramaUiKit.Shared.Comms;
 using PanoramaUiKit.Shared.Compass;
 using PanoramaUiKit.Shared.Dials;
+using PanoramaUiKit.Shared.Hints;
 using PanoramaUiKit.Shared.Inventory;
 using PanoramaUiKit.Shared.KillFeed;
+using PanoramaUiKit.Shared.Loadout;
 using PanoramaUiKit.Shared.Match;
 using PanoramaUiKit.Shared.Menus;
 using PanoramaUiKit.Shared.Minimap;
 using PanoramaUiKit.Shared.Overlays;
 using PanoramaUiKit.Shared.Panels;
 using PanoramaUiKit.Shared.Progress;
+using PanoramaUiKit.Shared.Randomizer;
 using PanoramaUiKit.Shared.Recap;
 using PanoramaUiKit.Shared.Roulette;
 using PanoramaUiKit.Shared.Screamers;
+using PanoramaUiKit.Shared.Status;
 using PanoramaUiKit.Shared.Targets;
 using PanoramaUiKit.Shared.Toasts;
 using PanoramaUiKit.Shared.Victory;
@@ -121,6 +126,21 @@ public interface IPanoramaUiKit
 
     /// <summary>Map in a corner: the map picture, the zone circles and markers, the player's arrow followed by the kit. Zones and global marks for everyone, the rest per player.</summary>
     IMinimapService Minimap { get; }
+
+    /// <summary>Key prompts in the view ("[E] Pick up"): keycap and text, stacked, with a fill on held keys. Per player.</summary>
+    IActionService Actions { get; }
+
+    /// <summary>Sticky hints down the left or right edge: icon, title, badge, description, bar. Keyed, tick-friendly. Per player.</summary>
+    IHintService Hints { get; }
+
+    /// <summary>Ability statuses at the bottom centre, no plate, up to six, three per row: name, state, value, bar. Keyed, tick-friendly. Per player.</summary>
+    IStatusService Status { get; }
+
+    /// <summary>The powers a player has: a headline and entries with icon, badge, description and facts, centred; wide for a randomizer's result. Per player.</summary>
+    ILoadoutService Loadout { get; }
+
+    /// <summary>One to eight reels that shuffle their items and stop on the targets you give, with a callback. Per player.</summary>
+    IRandomizerService Randomizers { get; }
 
     /// <summary>A full-screen effect over the view: frozen, burning, knocked down, poisoned, or your own (a logo) as a custom effect. Per player.</summary>
     IOverlayService Overlays { get; }

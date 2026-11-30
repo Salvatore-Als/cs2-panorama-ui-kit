@@ -6,7 +6,8 @@ using PanoramaUiKit.Shared.Overlays;
 
 namespace PanoramaUiKit.Channels;
 
-internal sealed record OverlayContent(string Effect, float Seconds, bool KeepOnDeath, UiContent Extras) : BoxContent
+internal sealed record OverlayContent(string Effect, float Seconds, bool KeepOnDeath, OverlayTransition Transition, UiContent Extras)
+    : BoxContent
 {
     public override float Lifetime => Seconds;
 }
@@ -14,10 +15,16 @@ internal sealed record OverlayContent(string Effect, float Seconds, bool KeepOnD
 /// <summary>
 /// The full-screen effect of one overlay layout (contract "overlay"): a single box, <c>ov_fx</c>, whose look is one
 /// class, <c>fx-&lt;name&gt;</c>. Retiring it closes the layout, which scrubs the class.
+///
+/// <see cref="OverlayTransition.Fade"/>: <c>fade</c> on the box runs a fade-in when it appears; on a hide, <c>out</c>
+/// fades it to nothing and the box goes <see cref="FadeSeconds"/> later.
 /// </summary>
 internal sealed class OverlayChannel : AnchoredChannel<OverlayContent>
 {
     public const string Key = "fx";
+
+    /// <summary>Length of the fade-out: the stylesheet's <c>.ov-fx.fade</c> transition.</summary>
+    private const float FadeSeconds = 0.4f;
 
     public OverlayChannel(BasePlugin plugin, OverlayLayout layout) : base(plugin, layout, [Key])
     {
@@ -46,5 +53,13 @@ internal sealed class OverlayChannel : AnchoredChannel<OverlayContent>
         client.Group(player, box.Id, "fx", $"fx-{content.Effect}");
         client.Group(player, box.Id, "style", Names.StyleOrNeutral(content.Extras.Style));
         client.FreeClasses(player, box.Id, content.Extras.Classes);
+        client.Class(player, box.Id, "fade", content.Transition == OverlayTransition.Fade);
+        client.Class(player, box.Id, "out", false);
     }
+
+    protected override float ExitSeconds(OverlayContent content) =>
+        content.Transition == OverlayTransition.Fade ? FadeSeconds : 0f;
+
+    protected override void BeginExit(CCSPlayerController player, BoxViewer<OverlayContent> viewer, Box<OverlayContent> box) =>
+        viewer.Client.Class(player, box.Id, "out", true);
 }

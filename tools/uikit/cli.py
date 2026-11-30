@@ -7,6 +7,7 @@ Command line: ``python -m uikit <command>`` (from tools/), or ``uikit <command>`
     scaffold COMPONENT NAME [k=v]    start a custom layout (XML + stylesheet copy) that passes its contract
     generate                         regenerate the bundled uikit_* layouts
     docs                             regenerate docs/CONTRACTS.md and docs/contracts/*.md
+    durations                        rewrite the ds-N duration classes of the timed bars (hint, status)
 
 Exit code 1 on any contract error, so check / check-all can gate a build.
 """
@@ -20,6 +21,7 @@ from typing import Sequence
 
 from uikit import __version__
 from uikit.checker import LayoutChecker, Report, Severity
+from uikit import durations
 from uikit.contracts import ContractError, ContractSet
 from uikit.docs import render_contract_page, render_contracts_index, render_reference, render_slots
 from uikit.layouts import generate_bundled, scaffold
@@ -115,6 +117,12 @@ def cmd_docs(args: argparse.Namespace, contracts: ContractSet) -> int:
     return EXIT_OK
 
 
+def cmd_durations(args: argparse.Namespace, contracts: ContractSet) -> int:
+    for path in durations.write():
+        print(display(path))
+    return EXIT_OK
+
+
 # --------------------------------------------------------------------------- parser
 
 def build_parser(components: list[str]) -> argparse.ArgumentParser:
@@ -152,6 +160,9 @@ def build_parser(components: list[str]) -> argparse.ArgumentParser:
 
     docs = sub.add_parser("docs", help="regenerate docs/CONTRACTS.md and docs/contracts/*.md")
     docs.set_defaults(handler=cmd_docs)
+
+    durations_cmd = sub.add_parser("durations", help="rewrite the ds-N classes of the timed bars")
+    durations_cmd.set_defaults(handler=cmd_durations)
 
     return parser
 

@@ -3,6 +3,8 @@ using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Core.Attributes.Registration;
 using CounterStrikeSharp.API.Modules.Commands;
+using CounterStrikeSharp.API.Modules.Timers;
+using Timer = CounterStrikeSharp.API.Modules.Timers.Timer;
 using PanoramaUiKit.Shared.Api;
 using PanoramaUiKit.Shared.Common;
 using PanoramaUiKit.Shared.Minimap;
@@ -26,7 +28,10 @@ public sealed partial class DemoPlugin
     /// <summary>Marker slots of the coloured points ("colors") and of the followed players ("follow").</summary>
     private const int MinimapDemoColorSlot = 20;
 
-    private static readonly MinimapTrackList MinimapDemoFollowList = new() { FirstSlot = 30, Slots = 32 };
+    /// <summary>The spinning arrow of "spin": below the colours, above the demo's own marks.</summary>
+    private const int MinimapDemoSpinSlot = 19;
+
+    private static readonly MinimapTrackList MinimapDemoFollowList = new() { FirstSlot = 30, Slots = 32, Clickable = true };
 
     /// <summary>Centre the demo placed its zones around: the caller, or the middle of a map previewed elsewhere.</summary>
     private (float X, float Y)? _minimapDemoCentre;
@@ -58,7 +63,7 @@ public sealed partial class DemoPlugin
     /// on your maps, one colour each (TrackPlayersFor with a list).
     /// </summary>
     [ConsoleCommand("css_uikit_demo_minimap", "Minimap of the current map: your arrow, zones, a mate and points of interest.")]
-    [CommandHelper(usage: "[tl|tr|bl|br] [sm|md|lg] [zoom <n>] [map <name>] [arrow <name>] [self <n>] [big] [colors|follow|shrink|track|off]", whoCanExecute: CommandUsage.CLIENT_ONLY)]
+    [CommandHelper(usage: "[tl|tr|bl|br] [sm|md|lg] [zoom <n>] [map <name>] [arrow <name>] [self <n>] [big] [colors|follow|shrink|spin|track|off]", whoCanExecute: CommandUsage.CLIENT_ONLY)]
     public void OnDemoMinimap(CCSPlayerController? player, CommandInfo command)
     {
         if (!TryKitFor(player, command, out IPanoramaUiKit kit, out CCSPlayerController target))
@@ -132,7 +137,7 @@ public sealed partial class DemoPlugin
                     break;
                 }
 
-                MinimapTrack track = new() { Slot = slot++, Kind = MinimapNames.Mate };
+                MinimapTrack track = new() { Slot = slot++, Kind = MinimapNames.Mate, Clickable = true };
                 foreach (MinimapLayout layout in layouts)
                 {
                     kit.Minimap.TrackPlayerFor(target, layout, other, track);
@@ -184,6 +189,45 @@ public sealed partial class DemoPlugin
             return;
         }
 
+        if (HasArg(command, "spin"))
+        {
+            if (target.PlayerPawn.Value?.AbsOrigin is not { } origin)
+            {
+                command.ReplyToCommand("[uikit] minimap: spawn first");
+                return;
+            }
+
+            // 9 degrees every 0.05 s for 8 s: four turns, each one past north, read as fast as the kit follows a view.
+            (float sx, float sy) = (origin.X + 350f, origin.Y);
+            int tick = 0;
+            Timer? spin = null;
+            spin = AddTimer(0.05f, () =>
+            {
+                bool done = ++tick > 160 || target is not { IsValid: true };
+                foreach (MinimapLayout layout in layouts)
+                {
+                    if (done)
+                    {
+                        if (target is { IsValid: true })
+                        {
+                            kit.Minimap.ClearMark(target, layout, MinimapDemoSpinSlot);
+                        }
+
+                        continue;
+                    }
+
+                    kit.Minimap.SetMark(target, layout, new MinimapMark(MinimapDemoSpinSlot, MinimapNames.Mate, sx, sy, Yaw: tick * 9f, Label: "spin"));
+                }
+
+                if (done)
+                {
+                    spin?.Kill();
+                }
+            }, TimerFlags.REPEAT | TimerFlags.STOP_ON_MAPCHANGE);
+            command.ReplyToCommand("[uikit] minimap: an arrow beside you turns 4 times in 8 s; it should glide, never jump or spin back");
+            return;
+        }
+
         if (HasArg(command, "shrink"))
         {
             if (_minimapDemoCentre is not { } centre)
@@ -221,10 +265,11 @@ public sealed partial class DemoPlugin
         kit.Minimap.SetZone(null, MinimapZoneId.Current, new MinimapZone(x, y, MinimapDemoZoneRadius));
         kit.Minimap.SetZone(null, MinimapZoneId.Next, new MinimapZone(x + 300f, y - 200f, MinimapDemoNextRadius));
         kit.Minimap.SetGlobalMark(null, new MinimapMark(2, MinimapNames.Npc, x + 900f, y + 600f));
-        kit.Minimap.SetGlobalMark(null, new MinimapMark(3, MinimapNames.NpcBoss, x - 1200f, y - 700f, Label: "Boss"));
-        kit.Minimap.SetGlobalMark(null, new MinimapMark(4, MinimapNames.Loot, x - 500f, y + 1100f));
+        // Clickable on the big map (MinimapLayout.Interactive): hover them, click them, see OnClick below.
+        kit.Minimap.SetGlobalMark(null, new MinimapMark(3, MinimapNames.NpcBoss, x - 1200f, y - 700f, Label: "Boss", Clickable: true));
+        kit.Minimap.SetGlobalMark(null, new MinimapMark(4, MinimapNames.Loot, x - 500f, y + 1100f, Label: "Loot", Clickable: true));
         kit.Minimap.SetGlobalMark(null, new MinimapMark(5, MinimapNames.Cluster, x + 1400f, y - 1100f, Label: "x4"));
-        foreach (MinimapLayout layout in layouts) { kit.Minimap.SetMark(target, layout, new MinimapMark(1, MinimapNames.Mate, x + 400f, y + 250f, Yaw: 200f, Label: "Mate")); }
+        foreach (MinimapLayout layout in layouts) { kit.Minimap.SetMark(target, layout, new MinimapMark(1, MinimapNames.Mate, x + 400f, y + 250f, Yaw: 200f, Label: "Mate", Clickable: true)); }
         foreach (MinimapLayout layout in layouts) { kit.Minimap.SetMark(target, layout, new MinimapMark(6, MinimapNames.Ping, x - 350f, y - 450f)); }
 
         string shown = map ?? Server.MapName;
@@ -249,6 +294,11 @@ public sealed partial class DemoPlugin
             Style = UiStyle.Neutral,
             SelfArrow = _minimapDemoArrow,
             SelfScale = _minimapDemoSelf,
+            // The big map draws: a click adds a point, Attack2 or the hint's button erases.
+            Draw = big,
+            OnClick = click => click.Viewer.PrintToChat(click.Player is { } watched
+                ? $" [uikit] map: clicked {watched.PlayerName}, a spectator would now watch them"
+                : $" [uikit] map: clicked {click.Mark.Label ?? click.Mark.Kind} (slot {click.Mark.Slot})"),
         });
 
         MinimapBounds? known = previewBounds ?? kit.Minimap.FindMap(shown)?.Bounds;

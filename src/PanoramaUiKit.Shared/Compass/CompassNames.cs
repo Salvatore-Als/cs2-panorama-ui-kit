@@ -25,6 +25,12 @@ public static class CompassNames
     /// </summary>
     public static float HeadingFromYaw(float yawDegrees) => Wrap360(90f - yawDegrees);
 
+    private static readonly string[] Points16 =
+        ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+
+    /// <summary>A heading (0 = north, clockwise) as the nearest of the 16 points of the compass rose: "N", "NNE"...</summary>
+    public static string Point16(float heading) => Points16[(int)Math.Round(Wrap360(heading) / 22.5f) % 16];
+
     /// <summary>Heading from one world point to another, on the ground plane.</summary>
     public static float HeadingTo(float fromX, float fromY, float toX, float toY)
     {

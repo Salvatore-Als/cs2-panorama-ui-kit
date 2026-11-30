@@ -17,6 +17,9 @@ public sealed record OverlayOptions : UiContent
     /// <summary>Seconds on screen. Zero or less stays until hidden.</summary>
     public float Seconds { get; init; }
 
+    /// <summary>On and off at once (default), or faded in and out. A fade-out delays the hide by its length.</summary>
+    public OverlayTransition Transition { get; init; } = OverlayTransition.Instant;
+
     /// <summary>Whether it stays on screen when the player dies. Most states end with the player, so false by default.</summary>
     public bool KeepOnDeath { get; init; }
 

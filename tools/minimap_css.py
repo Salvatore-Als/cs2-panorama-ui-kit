@@ -34,6 +34,12 @@ GLIDE = 0.1
 """Seconds a marker and the pan take to reach a new cell, linear: about the time between two cells at a run, so the
 next target lands while the last glide is ending and the motion reads as continuous."""
 
+ROT_STEP = 2.5
+"""Degrees per rot-N class: MinimapChannel.RotStep."""
+ROT_MIN, ROT_MAX = -180, 540
+"""Unwrapped headings of rot-0 and the last class: two turns, so the kit can keep an icon near its last turn and the
+glide never spins the long way past north (MinimapChannel.RotMin / RotMax)."""
+
 SHRINK_STEP = 0.1
 """Seconds between two steps of the current zone during a shrink: MinimapChannel.ShrinkStepSeconds."""
 BEGIN = "/* GEOMETRY:BEGIN */"
@@ -48,6 +54,11 @@ class Geometry:
     """Side of a marker's cell (the icon's box), px."""
     scale: float
     """Marker icons, halo and label against the corner map's."""
+    draw: int = 0
+    """Drawing grid, cells a side (the layout's `draw` parameter); 0 = none, no rules written."""
+    ring: int = 4
+    """Border of the next zone's ring at full size, px. It is scaled with the ring: about a quarter of it on a
+    usual zone, so a thin line that a small zone still keeps."""
 
     @property
     def cell(self) -> float:
@@ -90,6 +101,7 @@ def geometry(g: Geometry) -> str:
         "}",
         "",
         f".mm-mark-icon {{ width: {g.box}px; height: {g.box}px; background-size: {g.px(ICONS[''])}px {g.px(ICONS[''])}px; }}",
+        f".mm-mark-btn {{ width: {g.box}px; height: {g.box}px; }}",
     ]
     for kind, size in ICONS.items():
         if kind == "kind-self":
@@ -130,8 +142,8 @@ def geometry(g: Geometry) -> str:
         "    transition-timing-function: linear;",
         "}",
         "",
-        "/* Next: a ring as wide as two maps, scaled by r-N. Thick at full size so a small one keeps a border. */",
-        f".mm-zone-next .mm-ring {{ width: {2 * g.map}px; height: {2 * g.map}px; border: {round(6 * g.map / 256)}px solid #f2f4f7cc; transform: scale3d( 0.0, 0.0, 1.0 ); }}",
+        "/* Next: a ring as wide as two maps, scaled by r-N; its border scales with it (Geometry.ring). */",
+        f".mm-zone-next .mm-ring {{ width: {2 * g.map}px; height: {2 * g.map}px; border: {g.ring}px solid #f2f4f7cc; transform: scale3d( 0.0, 0.0, 1.0 ); }}",
         "",
         f"/* Current: a circle of the zone's radius plus a {g.veil}px border, the veil; sized, not scaled. */",
         f".mm-zone-cur .mm-ring {{ width: {2 * g.veil}px; height: {2 * g.veil}px; border: {g.veil}px solid #c8281a59; transition-duration: 0.0s; }}",
@@ -153,6 +165,12 @@ def geometry(g: Geometry) -> str:
     out.append(f".mm-pan, .mm-pan-y {{ transition-duration: {GLIDE:g}s; }}")
     out += [f".mm-pan.px-{n} {{ transform: translateX( {round(g.map / 2 - centre(n))}px ); }}" for n in range(GRID)]
     out += [f".mm-pan-y.py-{n} {{ transform: translateY( {round(g.map / 2 - centre(n))}px ); }}" for n in range(GRID)]
+    out.append("")
+    out.append(f"/* Heading: rot-N = {ROT_STEP:g}*N{ROT_MIN:+d} degrees clockwise from north, gliding like the markers. */")
+    out.append(f".mm-mark-icon {{ transition-property: transform; transition-duration: {GLIDE:g}s; transition-timing-function: linear; }}")
+    steps = round((ROT_MAX - ROT_MIN) / ROT_STEP)
+    out += [f".mm-mark-icon.rot-{n} {{ transform: rotateZ( {ROT_MIN + n * ROT_STEP:g}deg ); }}" for n in range(steps + 1)]
+    out += drawing(g)
     out.append(END)
     return "\n".join(out)
 
@@ -176,7 +194,42 @@ def with_geometry(css: str, g: Geometry) -> str:
 
 
 SMALL = Geometry(map=256, box=24, scale=1.0)
-BIG = Geometry(map=768, box=32, scale=1.4)
+BIG = Geometry(map=768, box=32, scale=1.4, ring=7, draw=48)
+
+TRACE = 5
+"""Thickness of a trace segment, px."""
+
+
+LENGTH_STEPS = 8
+"""len-N: N eighths of a cell (MinimapChannel.LengthSteps)."""
+ANGLE_STEPS = 2
+"""ang-N: N half degrees, clockwise from east (MinimapChannel.AngleSteps)."""
+
+
+def drawing(g: Geometry) -> list[str]:
+    """The drawing grid and the trace: cells, gx-N / gy-N on a cell's centre, len-N and ang-N a segment's length and angle."""
+    if not g.draw:
+        return []
+    import math
+    cell = g.map / g.draw
+    half = TRACE / 2
+    longest = math.ceil(math.hypot(g.draw - 1, g.draw - 1) * LENGTH_STEPS)
+    out = [
+        "",
+        f"/* Drawing: {g.draw} x {g.draw} cells of {cell:g}px; a segment starts on a cell's centre, len-N (N/{LENGTH_STEPS} cell) and ang-N (N/{ANGLE_STEPS} deg) draw it. */",
+        ".mm-draw, .mm-seg, .mm-seg-y {",
+        f"    width: {g.map}px;",
+        f"    height: {g.map}px;",
+        "    overflow: noclip;",
+        "}",
+        f".mm-cell {{ width: {cell:g}px; height: {cell:g}px; }}",
+        f".mm-seg-bar {{ width: {TRACE}px; height: {TRACE}px; x: {-half:g}px; y: {-half:g}px; border-radius: {half:g}px; transform-origin: {half:g}px {half:g}px; }}",
+    ]
+    out += [f".mm-seg.gx-{n} {{ x: {round((n + 0.5) * cell)}px; }}" for n in range(g.draw)]
+    out += [f".mm-seg-y.gy-{n} {{ y: {round((n + 0.5) * cell)}px; }}" for n in range(g.draw)]
+    out += [f".mm-seg-bar.len-{n} {{ width: {round(n / LENGTH_STEPS * cell + TRACE)}px; }}" for n in range(longest + 1)]
+    out += [f".mm-seg-bar.ang-{n} {{ transform: rotateZ( {n / ANGLE_STEPS:g}deg ); }}" for n in range(360 * ANGLE_STEPS)]
+    return out
 
 BIG_HEADER = f"""/*
     uikit_bigmap - the big map, in the centre of the screen: where you are, the zones, everyone tracked.
@@ -222,6 +275,14 @@ BIG_FRAME = """/* Frame: the whole screen, the veil filling it, the map in its m
     box-shadow: #00000099 0px 8px 30px 0px;
 }
 
+/* Under the map: the drawing hint, in the band below it. */
+.minimap .minimap-hint {
+    horizontal-align: center;
+    vertical-align: bottom;
+    margin-top: 0px;
+    margin-bottom: 104px;
+}
+
 /* Above the map: the map is centred, so the title gets the band over it. */
 .minimap .minimap-title {
     vertical-align: top;
@@ -241,6 +302,7 @@ def big(css: str) -> str:
     start, end = css.index(BEGIN), css.index(END) + len(END)
     look = css[:start].replace(f"{SMALL.map}px", f"{BIG.map}px")
     look = look.replace("    font-size: 11px;\n    color: #f2f4f7;", "    font-size: 15px;\n    color: #f2f4f7;")
+    look = look.replace("    font-size: 13px;\n    color: #ffffff;", "    font-size: 18px;\n    color: #ffffff;")
     look = look.replace("    margin-top: 5px;\n    font-family: Stratum2 Bold;\n    font-size: 13px;",
                         "    margin-top: 8px;\n    font-family: Stratum2 Bold;\n    font-size: 20px;")
     return BIG_HEADER + "\n" + look + geometry(BIG) + css[end:]

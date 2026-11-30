@@ -30,6 +30,11 @@ def test_every_component_has_a_contract(contracts: ContractSet) -> None:
         "comms",
         "recap",
         "minimap",
+        "action",
+        "hint",
+        "status",
+        "loadout",
+        "randomizer",
     }
 
 

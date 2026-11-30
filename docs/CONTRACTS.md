@@ -53,6 +53,40 @@ Placeholders: `{n}` = each of `slots`.
 
 Stylesheet should define: `.hidden`, `.cooldown`, `.holding`, `.run`, `.cd-1`, `.hold-5`, `.style-neutral`.
 
+## action
+
+Key prompts in the player's view, CS2-style: a small light keycap ([E], a mouse button, an arrow), what it does and an optional highlighted word, up to a few stacked per placement. A prompt can be a hold: a thin ring around its keycap fills while the key is held, pushed by value or timed and run by the client.
+
+C#: `ActionLayout / IActionService`
+
+Marker: `<!-- uikit:action placements=r,l,t,b,bc rows=3 -->`
+
+Pool parameters (marker and C# layout descriptor must agree):
+
+- `placements` (default `r,l,t,b,bc`): Placement codes the layout has a stack for: r right of the crosshair, l left of it, t above it, b below it, bc bottom centre above the inventory (ActionLayout.Placements).
+- `rows` (default `3`): Prompts per stack (ActionLayout.Rows).
+
+Placeholders: `{p}` = each of `placements`, `{n}` = each of `rows`.
+
+| Element | Kind | Required | Kit writes | Meaning |
+|---|---|---|---|---|
+| `id="ac_{p}"` | panel | yes | `hidden`, `style-*`, `size-*` | The stack. Author it with class `hidden`. `size-sm`, `size-md`, `size-lg` set the keycap and text size. ActionOptions.Style (the text colour) and Classes go here: the bundled stylesheet has the looks `plate`, `minimal` and `neon` as classes (ActionVariants); none is the native CS2 look. |
+| `id="ac_{p}_{n}"` | panel | yes | `hidden`, `hold`, `style-*` | One prompt, top to bottom. Author it `hidden`; unused prompts stay hidden. `hold` when the prompt is held rather than pressed (its ring shows). Style = ActionPrompt.Style (gold by default), the prompt's accent: the ring, the sub-label and the tag. |
+| `id="ac_{p}_{n}_cap"` | panel | yes | `cap-*` | The keycap. `cap-sq` for one glyph (E, 4, F5), `cap-wide` for a word (Ctrl, Esc) or a wide pictogram (Shift, Enter), `cap-xl` for Space, `cap-mouse` for a mouse pictogram with no keycap (ActionKeys). |
+| `id="ac_{p}_{n}_icon"` | panel | yes | `key-*`, `empty` | Pictogram of a key that has no text (mouse buttons, wheel, arrows, Space, Enter, Shift, Backspace, Tab). `key-<name>` sets its `background-image`: one rule per key in the stylesheet. `empty` when the key is drawn by its glyph instead. |
+| `id="ac_{p}_{n}_glyph"` | panel | yes | `empty` | Label of the key's text (E, F5, Ctrl), `empty` when the key is a pictogram. |
+| `id="ac_{p}_{n}_fill"` | panel | yes | `step-*`, `timed`, `dur-*`, `run` | The hold ring around the keycap, drawn with `clip: radial()`. `step-N` is a pushed value (N of ActionLayout.Steps). `timed` runs on its own: `dur-N` is its length in milliseconds (ActionLayout.Durations), `run` starts it. |
+| `id="ac_{p}_{n}_tag"` | panel | no | `empty` | Small label before the keycap ("HOLD"), `empty` when blank. |
+| `id="ac_{p}_{n}_text"` | panel | no | `empty` | Label of what the key does, `empty` when blank. |
+| `id="ac_{p}_{n}_sub"` | panel | no | `empty` | Label after the text, in the prompt's colour ("CZ75-Auto"), `empty` when blank. |
+| `text="{s:ac_{p}_{n}_glyph}"` | Label text | yes | string | The key's text, from ActionPrompt.Key (ActionKeys.Glyph) |
+| `text="{s:ac_{p}_{n}_text}"` | Label text | yes | string | ActionPrompt.Text |
+| `text="{s:ac_{p}_{n}_tag}"` | Label text | no | string | ActionPrompt.Tag |
+| `text="{s:ac_{p}_{n}_sub}"` | Label text | no | string | ActionPrompt.Sub |
+| `text="{s:ac_{p}_<key>}"` | Label text | no | string | ActionOptions.Texts[key] |
+
+Stylesheet should define: `.hidden`, `.empty`, `.hold`, `.timed`, `.run`, `.step-0`, `.step-10`, `.step-20`, `.dur-500`, `.dur-1000`, `.cap-sq`, `.cap-wide`, `.cap-xl`, `.cap-mouse`, `.key-mouse1`, `.key-space`, `.key-up`, `.size-sm`, `.size-md`, `.size-lg`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`, `.style-gold`.
+
 ## announce
 
 Centred card (reveal, objective, round intro). A new one plays the exit of the previous first.
@@ -162,10 +196,11 @@ Placeholders: `{n}` = each of `pins`.
 | Element | Kind | Required | Kit writes | Meaning |
 |---|---|---|---|---|
 | `id="cp_bar"` | panel | yes | `hidden`, `style-*`, `at-*` | The compass. Author it with class `hidden`. Style = accent of the caret and of the north. `at-*` is CompassOptions.Placement: `at-hud` under the game's team bar (default), `at-top` against the top edge, `at-bottom` above the inventory, `at-tl` under the radar, `at-tr` under the kill feed, `at-right` on the right edge, centred, `at-band` in the band of a match bar (MatchOptions.Band). |
-| `id="cp_strip"` | panel | yes | `hd-*` | The strip of ticks and letters. `hd-N` puts the heading 2.5*N-90 degrees under the caret (N of 0..216: the strip runs from -180 to 540 degrees so the kit can follow a turn past north without sliding back). |
+| `id="cp_strip"` | panel | yes | `hd-*` | The ruler of ticks, numbers and letters. `hd-N` puts the heading 2.5*N-90 degrees under the caret (N of 0..216: the strip runs from -180 to 540 degrees so the kit can follow a turn past north without sliding back). |
 | `id="cp_pin_{n}"` | panel | no | `hidden`, `rel-*`, `edge-l`, `edge-r`, `kind-*`, `style-*` | A pin. Author it `hidden`. `rel-N` places it 2.5*N-90 degrees from the caret (N of 0..72); beyond 90 degrees it gets `edge-l` or `edge-r` instead, at that edge. `kind-<name>` is its shape (CompassNames), `style-*` its colour. |
 | `id="cp_pin_{n}_dist"` | panel | no | `empty` | Label of the pin's distance, `empty` when there is none. |
-| `text="{s:cp_deg}"` | Label text | no | string | Heading in whole degrees, 0 = north |
+| `text="{s:cp_deg}"` | Label text | no | string | Heading in whole degrees on three digits, `000`..`359`, 0 = north |
+| `text="{s:cp_dir}"` | Label text | no | string | Heading as one of 16 points: `N`, `NNE`, `NE`... (CompassNames.Point16) |
 | `text="{s:cp_pin_{n}_dist}"` | Label text | no | string | Distance to the pin (CompassPin.ShowDistance), `240m` or `1.2km` |
 | `text="{s:cp_<key>}"` | Label text | no | string | CompassOptions.Texts[key] |
 
@@ -196,6 +231,37 @@ Placeholders: `{p}` = each of `placements`.
 | `text="{s:dl_{p}_<key>}"` | Label text | no | string | DialOptions.Texts[key] |
 
 Stylesheet should define: `.hidden`, `.timed`, `.up`, `.run`, `.step-0`, `.step-18`, `.step-36`, `.dur-1`, `.dur-5`, `.size-sm`, `.size-md`, `.size-lg`, `.size-xl`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
+
+## hint
+
+Sticky hints down the left or right edge, like a toast that stays: icon, title, badge, description and an optional bar. Keyed: showing the same key again rewrites it in place.
+
+C#: `HintLayout / IHintService`
+
+Marker: `<!-- uikit:hint placements=l,r depth=4 -->`
+
+Pool parameters (marker and C# layout descriptor must agree):
+
+- `placements` (default `l,r`): Edges the layout has a stack for (HintLayout.Placements): l left, r right.
+- `depth` (default `4`): Hints per edge (HintLayout.Depth). A new key on a full edge pushes the oldest out.
+
+Placeholders: `{p}` = each of `placements`, `{n}` = each of `depth`.
+
+| Element | Kind | Required | Kit writes | Meaning |
+|---|---|---|---|---|
+| `id="h_{p}_{n}"` | panel | yes | `hidden`, `style-*` | One hint, top to bottom. Author it with class `hidden`; unused ones stay hidden. |
+| `id="h_{p}_{n}_icon"` | panel | no | `hidden`, `icon-*` | Picture on the left, `icon-<name>` (uikit_icons.css). `hidden` without one. |
+| `id="h_{p}_{n}_title"` | panel | no | `empty` | Label of the title, `empty` when blank. |
+| `id="h_{p}_{n}_badge"` | panel | no | `empty` | Label of the badge on the right (READY, ACTIVE), `empty` when blank. |
+| `id="h_{p}_{n}_desc"` | panel | no | `empty` | Label of the description, `empty` when blank. |
+| `id="h_{p}_{n}_bar"` | panel | no | `hidden` | Track of the bar. `hidden` without a progress. |
+| `id="h_{p}_{n}_fill"` | panel | no | `step-*`, `timed`, `ds-*` | Fill of the bar, a `clip`: `step-N` of HintLayout.Steps. Pushed, the step follows the value. Timed (HintOptions.ProgressSeconds): `timed` snaps the start step in, `ds-N` (N tenths of a second, 1..600) sets the run, then the target's `step-N` lands and the client runs to it. The `ds-*` rules are written by `python -m uikit durations`. |
+| `text="{s:h_{p}_{n}_title}"` | Label text | no | string | HintOptions.Title |
+| `text="{s:h_{p}_{n}_badge}"` | Label text | no | string | HintOptions.Badge |
+| `text="{s:h_{p}_{n}_desc}"` | Label text | no | string | HintOptions.Description |
+| `text="{s:h_{p}_{n}_<key>}"` | Label text | no | string | HintOptions.Texts[key] |
+
+Stylesheet should define: `.hidden`, `.step-0`, `.step-25`, `.step-50`, `.ds-73`, `.timed`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
 
 ## inventory
 
@@ -251,6 +317,44 @@ Placeholders: `{n}` = each of `rows`.
 | `text="{s:kf_{n}_<key>}"` | Label text | no | string | KillFeedEntry.Texts[key] |
 
 Stylesheet should define: `.hidden`, `.flash-a`, `.flash-b`, `.empty`, `.style-neutral`, `.style-danger`.
+
+## loadout
+
+Picked powers, centred on the screen: a headline, then one entry each with an icon tile, kicker, title, badge, description and up to 8 short facts in two columns. Rises in on `show`; `wide` spreads it across the screen (a randomizer's result).
+
+C#: `LoadoutLayout / ILoadoutService`
+
+Marker: `<!-- uikit:loadout entries=3 facts=8 -->`
+
+Pool parameters (marker and C# layout descriptor must agree):
+
+- `entries` (default `3`): Entries (LoadoutLayout.Entries).
+- `facts` (default `8`): Facts per entry, two per line (LoadoutLayout.Facts). Keep it even.
+
+Placeholders: `{e}` = each of `entries`, `{f}` = each of `facts`.
+
+| Element | Kind | Required | Kit writes | Meaning |
+|---|---|---|---|---|
+| `id="ld_screen"` | panel | yes | `show`, `wide`, `style-*` | The whole thing. `show` brings it in; dropped, it leaves. `wide` (LoadoutOptions.Wide) spreads it across the screen: headline centred, a + between entries, badges on the right edge. |
+| `id="ld_kicker"` | panel | no | `empty` | Label above the headline, `empty` when blank. |
+| `id="ld_title"` | panel | no | `empty` | Label of the headline (TWO POWERS LOCKED), `empty` when blank. |
+| `id="ld_{e}"` | panel | yes | `hidden`, `style-*` | One entry. Author it with class `hidden`; unused ones stay hidden. |
+| `id="ld_{e}_icon"` | panel | no | `hidden`, `icon-*` | Picture in the tile, `icon-<name>`. `hidden` without one: the tile stays, empty. |
+| `id="ld_{e}_kicker"` | panel | no | `empty` | Label above the title (POWER 01), `empty` when blank. |
+| `id="ld_{e}_title"` | panel | no | `empty` | Label of the title, `empty` when blank. |
+| `id="ld_{e}_badge"` | panel | no | `empty` | Label of the badge (PASSIVE, ACTIVE), `empty` when blank. |
+| `id="ld_{e}_desc"` | panel | no | `empty` | Label of the description, `empty` when blank. |
+| `id="ld_{e}_fact_{f}"` | panel | no | `hidden` | One fact. Facts 2k and 2k+1 share a line. `hidden` when unused. |
+| `text="{s:ld_kicker}"` | Label text | no | string | LoadoutOptions.Kicker |
+| `text="{s:ld_title}"` | Label text | no | string | LoadoutOptions.Title |
+| `text="{s:ld_{e}_kicker}"` | Label text | no | string | LoadoutEntry.Kicker |
+| `text="{s:ld_{e}_title}"` | Label text | no | string | LoadoutEntry.Title |
+| `text="{s:ld_{e}_badge}"` | Label text | no | string | LoadoutEntry.Badge |
+| `text="{s:ld_{e}_desc}"` | Label text | no | string | LoadoutEntry.Description |
+| `text="{s:ld_{e}_fact_{f}}"` | Label text | no | string | LoadoutEntry.Facts[f] |
+| `text="{s:ld_<key>}"` | Label text | no | string | LoadoutOptions.Texts[key] |
+
+Stylesheet should define: `.show`, `.hidden`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
 
 ## match
 
@@ -328,17 +432,19 @@ Map in a corner: the map picture, the current zone (red) and the next one (white
 
 C#: `MinimapLayout / IMinimapService`
 
-Marker: `<!-- uikit:minimap marks=64 -->`
+Marker: `<!-- uikit:minimap marks=64 draw=0 segments=0 -->`
 
 Pool parameters (marker and C# layout descriptor must agree):
 
 - `marks` (default `64`): Markers in the pool (MinimapLayout.Marks).
+- `draw` (default `0`): Drawing grid: draw x draw cell buttons over the map (MinimapLayout.DrawCells). 0 = no drawing.
+- `segments` (default `0`): Trace segments in the pool (MinimapLayout.DrawSegments).
 
-Placeholders: `{m}` = each of `marks`.
+Placeholders: `{m}` = each of `marks`, `{c}` = each of `draw`, `{r}` = each of `draw`, `{s}` = each of `segments`.
 
 | Element | Kind | Required | Kit writes | Meaning |
 |---|---|---|---|---|
-| `id="mm_frame"` | panel | yes | `hidden`, `at-*`, `size-*`, `style-*` | The minimap. Author it `hidden`. `at-tl|tr|bl|br` is MinimapOptions.Placement, `size-sm|md|lg` MinimapOptions.Size (a ui-scale of the 256px map), `style-*` the frame's accent. |
+| `id="mm_frame"` | panel | yes | `hidden`, `at-*`, `size-*`, `style-*`, `draw` | The minimap. Author it `hidden`. `at-tl|tr|bl|br` is MinimapOptions.Placement, `size-sm|md|lg` MinimapOptions.Size (a ui-scale of the 256px map), `style-*` the frame's accent. `draw` while MinimapOptions.Draw is on: the drawing grid and the hint show. |
 | `id="mm_map"` | panel | yes | `map-*` | The map viewport: `map-<name>` is its picture (MinimapMaps), drawn on the `.minimap-world` panel inside. Clips what goes past its edges. |
 | `id="mm_zoom"` | panel | no | `zoom-*` | Everything on the map. `zoom-N` (N of MinimapLayout.Zooms, a percentage) scales it about the viewport's centre; none = the whole map. Markers are scaled back to their size. |
 | `id="mm_pan"` | panel | no | `px-*` | Inside mm_zoom: `px-N` moves cell N to the centre (X axis), so a zoom follows the player. |
@@ -350,15 +456,27 @@ Placeholders: `{m}` = each of `marks`.
 | `id="mm_zone_next"` | panel | no | `hidden`, `x-*`, `dur-*` | Next zone, same as the current one. |
 | `id="mm_zone_next_y"` | panel | no | `y-*`, `dur-*` | Y axis of the next zone's centre. |
 | `id="mm_zone_next_ring"` | panel | no | `r-*`, `dur-*` | The next zone's circle. |
-| `id="mm_mark_{m}"` | panel | no | `hidden`, `x-*`, `kind-*`, `state-*`, `style-*` | A marker, X axis. Author it `hidden`. `kind-<name>` its icon and stacking order (MinimapNames), `state-downed|dead|alerted`, `style-*` a colour over the kind's. |
+| `id="mm_mark_{m}"` | panel | no | `hidden`, `x-*`, `kind-*`, `state-*`, `style-*`, `click` | A marker, X axis. Author it `hidden`. `kind-<name>` its icon and stacking order (MinimapNames), `state-downed|dead|alerted`, `style-*` a colour over the kind's. `click` (MinimapMark.Clickable): its button is lit on hover and a click reaches MinimapOptions.OnClick, on an interactive layout. |
 | `id="mm_mark_{m}_y"` | panel | no | `y-*` | Y axis of the marker. |
-| `id="mm_mark_{m}_icon"` | panel | no | `rot-*` | The icon: `rot-N` turns it N*10 degrees clockwise from north (N of 0..35). |
+| `id="mm_mark_{m}_btn"` | button | no | click | The marker's box (halo, icon, label inside it), a button: on an interactive layout (MinimapLayout.Interactive) a click on a `click` marker runs MinimapOptions.OnClick. |
+| `id="mm_mark_{m}_icon"` | panel | no | `rot-*` | The icon: `rot-N` turns it 2.5*N-180 degrees clockwise from north (N of 0..288, two turns: the kit keeps it near its last turn). |
 | `id="mm_mark_{m}_label"` | panel | no | `empty` | Label of the marker, `empty` when blank. |
+| `id="mm_draw"` | panel | no | click | The drawing layer over the map, under the markers: the cell grid and the trace. Shown by `draw` on mm_frame. |
+| `id="mm_cell_{c}_{r}"` | button | no | click | A drawing cell, column c, row r: a click adds a point to the trace. |
+| `id="mm_seg_{s}"` | panel | no | `hidden`, `gx-*` | Trace segment s, X axis: `gx-N` puts its start on column N's centre. Author it `hidden`. |
+| `id="mm_seg_{s}_y"` | panel | no | `gy-*` | Y axis of the segment: `gy-N`, row N's centre. |
+| `id="mm_seg_{s}_bar"` | panel | no | `len-*`, `ang-*` | The segment's line: `len-N` its length in eighths of a cell, `ang-N` its angle in half degrees clockwise from east. A dot is len-0. |
+| `id="mm_draw_hint"` | panel | no | click | The hint under the map: the keys that draw and erase. Shown by `draw` on mm_frame. |
+| `id="mm_draw_clear"` | button | no | click | The hint's erase part, a button: a click erases the trace. |
 | `text="{s:mm_title}"` | Label text | no | string | MinimapOptions.Title |
 | `text="{s:mm_mark_{m}_label}"` | Label text | no | string | MinimapMark.Label |
 | `text="{s:mm_<key>}"` | Label text | no | string | MinimapOptions.Texts[key] |
+| `text="{s:mm_draw_key}"` | Label text | no | string | MinimapOptions.DrawKey |
+| `text="{s:mm_draw_label}"` | Label text | no | string | MinimapOptions.DrawLabel |
+| `text="{s:mm_erase_key}"` | Label text | no | string | MinimapOptions.EraseKey |
+| `text="{s:mm_erase_label}"` | Label text | no | string | MinimapOptions.EraseLabel |
 
-Stylesheet should define: `.hidden`, `.empty`, `.at-tl`, `.at-tr`, `.at-bl`, `.at-br`, `.size-md`, `.map-de_dust2`, `.map-slot-1`, `.x-32`, `.y-32`, `.r-32`, `.rot-9`, `.dur-60`, `.kind-self`, `.kind-mate`, `.state-downed`, `.style-danger`, `.zoom-200`, `.px-32`, `.py-32`.
+Stylesheet should define: `.hidden`, `.empty`, `.at-tl`, `.at-tr`, `.at-bl`, `.at-br`, `.size-md`, `.map-de_dust2`, `.map-slot-1`, `.x-32`, `.y-32`, `.r-32`, `.rot-72`, `.dur-60`, `.kind-self`, `.kind-mate`, `.state-downed`, `.style-danger`, `.zoom-200`, `.px-32`, `.py-32`, `.click`, `.draw`.
 
 ## overlay
 
@@ -370,9 +488,9 @@ Marker: `<!-- uikit:overlay -->`
 
 | Element | Kind | Required | Kit writes | Meaning |
 |---|---|---|---|---|
-| `id="ov_fx"` | panel | yes | `hidden`, `fx-*`, `style-*` | The effect. Author it with class `hidden`. `fx-<name>` (OverlayEffects) picks the look: the stylesheets style the pool inside it, panels `.ov-fx-l0`..`.ov-fx-l7` (layers) and `.ov-fx-p.p0`..`.p39` (particles), collapsed unless the effect uses them. |
+| `id="ov_fx"` | panel | yes | `hidden`, `fx-*`, `style-*`, `fade`, `out` | The effect. Author it with class `hidden`. `fx-<name>` (OverlayEffects) picks the look: the stylesheets style the pool inside it, panels `.ov-fx-l0`..`.ov-fx-l7` (layers) and `.ov-fx-p.p0`..`.p39` (particles), collapsed unless the effect uses them. `fade` (OverlayOptions.Transition = Fade) fades it in as it appears; `out` is added on a hide and fades it out, the box goes 0.4 s later. |
 
-Stylesheet should define: `.hidden`.
+Stylesheet should define: `.hidden`, `.fade`.
 
 ## panel
 
@@ -441,6 +559,41 @@ Placeholders: `{p}` = each of `placements`.
 | `text="{s:pg_{p}_<key>}"` | Label text | no | string | ProgressOptions.Texts[key] |
 
 Stylesheet should define: `.hidden`, `.timed`, `.up`, `.run`, `.step-0`, `.step-25`, `.step-50`, `.dur-1`, `.dur-5`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
+
+## randomizer
+
+Up to eight reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for, one after the other. The reels narrow as there are more of them. The result comes back in a callback.
+
+C#: `RandomizerLayout / IRandomizerService`
+
+Marker: `<!-- uikit:randomizer reels=8 cells=16 winner=12 -->`
+
+Pool parameters (marker and C# layout descriptor must agree):
+
+- `reels` (default `8`): Reels rz_0..rz_{reels-1}, left to right (RandomizerLayout.Reels).
+- `cells` (default `16`): Cells per reel strip (RandomizerLayout.Cells).
+- `winner` (default `12`): The cell each strip stops on (RandomizerLayout.WinnerCell). The stylesheet's stop offset is built on it.
+
+Placeholders: `{p}` = each of `reels`, `{n}` = each of `cells`.
+
+| Element | Kind | Required | Kit writes | Meaning |
+|---|---|---|---|---|
+| `id="rz_screen"` | panel | yes | `show`, `done`, `reels-*`, `style-*` | The whole thing. `show` brings it in, `done` once every reel has stopped. `reels-N` is how many reels are used: the stylesheet sizes them from it. |
+| `id="rz_kicker"` | panel | no | `empty` | Label above the title, `empty` when blank. |
+| `id="rz_title"` | panel | no | `empty` | Label of the title: RandomizerOptions.Title while rolling, ResultTitle once done. |
+| `id="rz_{p}"` | panel | yes | `hidden`, `done` | One reel, left to right. `hidden` when unused, `done` once its strip has stopped. |
+| `id="rz_{p}_join"` | panel | no | `hidden` | The + before the reel (none before rz_0). `hidden` with the reel. |
+| `id="rz_{p}_label"` | panel | no | `empty` | Caption over the reel, `empty` when blank. |
+| `id="rz_{p}_strip"` | panel | yes | `spin`, `dur-*` | The strip. `spin` moves it onto cell `winner` in one transition of `dur-N` (N tenths of a second). |
+| `id="rz_{p}_cell_{n}"` | panel | yes | `style-*`, `won` | One cell. `won` on the winner cell once the reel is done. |
+| `id="rz_{p}_cell_{n}_icon"` | panel | no | `hidden`, `icon-*` | Cell picture, `icon-<name>`. `hidden` without one. |
+| `text="{s:rz_kicker}"` | Label text | no | string | RandomizerOptions.Kicker |
+| `text="{s:rz_title}"` | Label text | no | string | RandomizerOptions.Title, then ResultTitle |
+| `text="{s:rz_{p}_label}"` | Label text | no | string | RandomizerReel.Label |
+| `text="{s:rz_{p}_cell_{n}_name}"` | Label text | yes | string | RandomizerItem.Name |
+| `text="{s:rz_<key>}"` | Label text | no | string | RandomizerOptions.Texts[key] |
+
+Stylesheet should define: `.show`, `.done`, `.spin`, `.won`, `.hidden`, `.dur-20`, `.dur-40`, `.reels-2`, `.reels-8`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
 
 ## recap
 
@@ -541,6 +694,38 @@ Marker: `<!-- uikit:screamer -->`
 | `id="sc_image"` | panel | yes | `hidden`, `scare-*` | The picture. Author it with class `hidden`. `scare-<name>` sets its `background-image` and plays its `sound`: one rule per screamer in the stylesheet (ScreamerOptions.Name). |
 
 Stylesheet should define: `.hidden`, `.screamer`.
+
+## status
+
+Ability status at the bottom centre, no plate: name, a coloured state (READY, VISIBLE), a label / value (CHARGES 2, TIME LEFT 1.9s) and an optional bar, pushed or timed. Up to six, three side by side per row, the next row above. Keyed, rewritten in place: safe every tick.
+
+C#: `StatusLayout / IStatusService`
+
+Marker: `<!-- uikit:status slots=6 -->`
+
+Pool parameters (marker and C# layout descriptor must agree):
+
+- `slots` (default `6`): Statuses (StatusLayout.Slots), three per row, the first row at the bottom. A new key on a full layout pushes the oldest out.
+
+Placeholders: `{n}` = each of `slots`.
+
+| Element | Kind | Required | Kit writes | Meaning |
+|---|---|---|---|---|
+| `id="st_{n}"` | panel | yes | `hidden`, `has-bar`, `style-*` | One status, left to right. Author it with class `hidden`. `has-bar` while it has a progress: the short accent rule makes way for the bar. |
+| `id="st_{n}_icon"` | panel | no | `hidden`, `icon-*` | Small picture before the name, `icon-<name>`. `hidden` without one. |
+| `id="st_{n}_title"` | panel | no | `empty` | Label of the name, `empty` when blank. |
+| `id="st_{n}_state"` | panel | no | `empty` | Label of the state, in the style colour. `empty` when blank. |
+| `id="st_{n}_label"` | panel | no | `empty` | Label before the value (CHARGES), `empty` when blank. |
+| `id="st_{n}_value"` | panel | no | `empty` | Label of the value (2, 1.9s), `empty` when blank. |
+| `id="st_{n}_bar"` | panel | no | `hidden` | Track of the bar. `hidden` without a progress. |
+| `id="st_{n}_fill"` | panel | no | `step-*`, `timed`, `ds-*` | Fill of the bar, a `clip`: `step-N` of StatusLayout.Steps. Pushed, the step follows the value. Timed (StatusOptions.ProgressSeconds): `timed` snaps the start step in, `ds-N` (N tenths of a second, 1..600) sets the run, then the target's `step-N` lands and the client runs to it. The `ds-*` rules are written by `python -m uikit durations`. |
+| `text="{s:st_{n}_title}"` | Label text | no | string | StatusOptions.Title |
+| `text="{s:st_{n}_state}"` | Label text | no | string | StatusOptions.State |
+| `text="{s:st_{n}_label}"` | Label text | no | string | StatusOptions.Label |
+| `text="{s:st_{n}_value}"` | Label text | no | string | StatusOptions.Value |
+| `text="{s:st_{n}_<key>}"` | Label text | no | string | StatusOptions.Texts[key] |
+
+Stylesheet should define: `.hidden`, `.step-0`, `.step-25`, `.step-50`, `.ds-73`, `.timed`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.
 
 ## target
 

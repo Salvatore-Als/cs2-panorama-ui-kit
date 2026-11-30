@@ -18,10 +18,10 @@ from uikit.paths import LAYOUTS_DIR, STYLES_DIR
 
 BUNDLED_PREFIX = "uikit_"
 
-EXTRA_BUNDLED: dict[str, str] = {
-    "uikit_bigmap": "minimap",
+EXTRA_BUNDLED: dict[str, tuple[str, dict[str, str]]] = {
+    "uikit_bigmap": ("minimap", {"draw": "48", "segments": "64"}),
 }
-"""More bundled layouts on an existing contract: name -> component. Same builder, their own stylesheet."""
+"""More bundled layouts on an existing contract: name -> (component, parameters). Same builder, their own stylesheet."""
 
 
 @dataclass(frozen=True)
@@ -45,9 +45,9 @@ def generate_bundled(contracts: ContractSet, layouts_dir: Path = LAYOUTS_DIR) ->
         path = layouts_dir / f"{name}.xml"
         path.write_text(document.render(), encoding="utf-8")
         written.append(path)
-    for name, component in EXTRA_BUNDLED.items():
+    for name, (component, overrides) in EXTRA_BUNDLED.items():
         contract = contracts[component]
-        document = BUILDERS[component](name, name, contract, contract.defaults())
+        document = BUILDERS[component](name, name, contract, contract.resolve(overrides))
         path = layouts_dir / f"{name}.xml"
         path.write_text(document.render(), encoding="utf-8")
         written.append(path)

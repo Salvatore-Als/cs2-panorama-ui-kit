@@ -921,14 +921,50 @@ def minimap(
         return f"""\
 <Panel id="mm_mark_{m}" class="mm-mark hidden" hittest="false">
 	<Panel id="mm_mark_{m}_y" class="mm-mark-y" hittest="false">
-		<Panel class="mm-mark-halo" hittest="false" />
-		<Panel id="mm_mark_{m}_icon" class="mm-mark-icon" hittest="false" />
-		<Label id="mm_mark_{m}_label" class="mm-mark-label" hittest="false" text="{{s:mm_mark_{m}_label}}" />
+		<Button id="mm_mark_{m}_btn" class="mm-mark-btn">
+			<Panel class="mm-mark-halo" hittest="false" />
+			<Panel id="mm_mark_{m}_icon" class="mm-mark-icon" hittest="false" />
+			<Label id="mm_mark_{m}_label" class="mm-mark-label" hittest="false" text="{{s:mm_mark_{m}_label}}" />
+		</Button>
 	</Panel>
 </Panel>"""
 
-    # Next under current, markers over both, in slot order (z-index by kind does the rest).
-    layers = "\n".join([zone("next"), zone("cur"), *(mark(m) for m in range(marks))])
+    # Drawing (an interactive big map): a grid of buttons over the map, rows of cells, and the trace's segments.
+    # 0 is a valid size here (no drawing), unlike the pools _count checks.
+    cells = int(params.get("draw", 0) or 0)
+    segments = int(params.get("segments", 0) or 0)
+    draw = ""
+    hint = ""
+    if cells and segments:
+        rows = "\n".join(
+            '<Panel class="mm-draw-row" hittest="false">\n'
+            + "\n".join(f'\t<Button id="mm_cell_{c}_{r}" class="mm-cell" />' for c in range(cells))
+            + "\n</Panel>"
+            for r in range(cells)
+        )
+        segs = "\n".join(f"""\
+<Panel id="mm_seg_{s}" class="mm-seg hidden" hittest="false">
+	<Panel id="mm_seg_{s}_y" class="mm-seg-y" hittest="false">
+		<Panel id="mm_seg_{s}_bar" class="mm-seg-bar" hittest="false" />
+	</Panel>
+</Panel>""" for s in range(segments))
+        draw = f"""\
+<Panel id="mm_draw" class="mm-draw" hittest="false">
+	<Panel class="mm-draw-cells" hittest="false">
+{indent(rows, 2)}	</Panel>
+{indent(segs, 1)}</Panel>"""
+        hint = """
+	<Panel id="mm_draw_hint" class="minimap-hint" hittest="false">
+		<Label class="minimap-hint-key" hittest="false" text="{s:mm_draw_key}" />
+		<Label class="minimap-hint-text" hittest="false" text="{s:mm_draw_label}" />
+		<Button id="mm_draw_clear" class="minimap-hint-clear">
+			<Label class="minimap-hint-key" hittest="false" text="{s:mm_erase_key}" />
+			<Label class="minimap-hint-text" hittest="false" text="{s:mm_erase_label}" />
+		</Button>
+	</Panel>"""
+
+    # Next under current, the drawing over both, markers over everything, in slot order (z-index by kind does the rest).
+    layers = "\n".join([zone("next"), zone("cur"), *([draw] if draw else []), *(mark(m) for m in range(marks))])
     body = f"""\
 <Panel id="mm_frame" class="minimap hidden" hittest="false">
 	<Panel class="minimap-veil" hittest="false" />
@@ -943,7 +979,7 @@ def minimap(
 			</Panel>
 		</Panel>
 	</Panel>
-	<Label id="mm_title" class="minimap-title" hittest="false" text="{{s:mm_title}}" />
+	<Label id="mm_title" class="minimap-title" hittest="false" text="{{s:mm_title}}" />{hint}
 </Panel>"""
     return LayoutDocument(
         name=name,
@@ -955,6 +991,7 @@ def minimap(
             "Positions are x-N / y-N on two nested panels (one transform per axis), radii r-N on the ring,\n"
             "a shrink is dur-N then the target classes, run by the client.\n"
             "Zoom: everything on the map sits in mm_zoom (zoom-*, a scale) > mm_pan / mm_pan_y (px-* / py-*, centre on the player)."
+            + (f"\nDrawing: {cells} x {cells} cell buttons (mm_cell_<c>_<r>), {segments} trace segments (gx-*, gy-*, d-*), a hint." if draw else "")
         ),
     )
 
@@ -1030,22 +1067,30 @@ def compass(
 ) -> LayoutDocument:
     pins = _count(params, "pins")
 
-    # One cell per 15 degrees, -180..540: the kit keeps the heading unwrapped within -90..450, and
-    # the viewport shows 90 degrees either side of it.
+    # A tactical ruler: one cell per 5 degrees, -180..540 (the kit keeps the heading unwrapped within -90..450,
+    # and the viewport shows 90 degrees either side of it). A tick in each, a three-digit number every 15,
+    # a letter every 45.
     def cell(angle: int) -> str:
         heading = angle % 360
         letter = COMPASS_CARDINALS.get(heading)
-        if letter is None:
-            return '<Panel class="compass-cell" hittest="false"><Panel class="compass-tick" hittest="false" /></Panel>'
-
-        kind = "compass-cardinal" if heading % 90 == 0 else "compass-ordinal"
-        if heading == 0:
-            kind += " compass-north"
-        return f"""\
+        if letter is not None:
+            kind = "compass-cardinal" if heading % 90 == 0 else "compass-ordinal"
+            if heading == 0:
+                kind += " compass-north"
+            return f"""\
 <Panel class="compass-cell {kind}" hittest="false">
 	<Label class="compass-letter" hittest="false" text="{letter}" />
 	<Panel class="compass-tick" hittest="false" />
 </Panel>"""
+
+        if heading % 15 == 0:
+            return f"""\
+<Panel class="compass-cell compass-major" hittest="false">
+	<Label class="compass-num" hittest="false" text="{heading:03d}" />
+	<Panel class="compass-tick" hittest="false" />
+</Panel>"""
+
+        return '<Panel class="compass-cell" hittest="false"><Panel class="compass-tick" hittest="false" /></Panel>'
 
     def pin(i: int) -> str:
         return f"""\
@@ -1055,7 +1100,7 @@ def compass(
 	<Label id="cp_pin_{i}_dist" class="compass-pin-dist" hittest="false" text="{{s:cp_pin_{i}_dist}}" />
 </Panel>"""
 
-    cells = indent("\n".join(cell(angle) for angle in range(-180, 541, 15)), 4)
+    cells = indent("\n".join(cell(angle) for angle in range(-180, 541, 5)), 4)
     pin_block = indent("\n".join(pin(i) for i in range(pins)), 3)
     body = f"""\
 <Panel id="cp_bar" class="compass hidden" hittest="false">
@@ -1069,8 +1114,14 @@ def compass(
 		<Panel class="compass-pins" hittest="false">
 {pin_block}		</Panel>
 		<Panel class="compass-caret" hittest="false" />
+		<Panel class="compass-head" hittest="false">
+			<Panel class="compass-head-notch" hittest="false" />
+			<Panel class="compass-head-box" hittest="false">
+				<Label class="compass-deg" hittest="false" text="{{s:cp_deg}}" />
+			</Panel>
+		</Panel>
 	</Panel>
-	<Label class="compass-deg" hittest="false" text="{{s:cp_deg}}" />
+	<Label class="compass-dir" hittest="false" text="{{s:cp_dir}}" />
 </Panel>"""
     return LayoutDocument(
         name=name,
@@ -1078,7 +1129,8 @@ def compass(
         marker=contract.marker(params),
         body=body,
         description=(
-            f"Compass: a strip of 15-degree cells (-180..540) in a clipped viewport, {pins} pin(s) over it.\n"
+            f"Compass: a tactical ruler of 5-degree cells (-180..540) in a clipped viewport, {pins} pin(s) over it,\n"
+            "the heading boxed under the caret, its 16-point direction beside the ruler.\n"
             "hd-N on cp_strip slides the heading under the caret; rel-N / edge-l / edge-r on a pin place it."
         ),
     )
@@ -1099,7 +1151,7 @@ def inventory(
 		<Panel class="inv-accent" hittest="false" />
 		<Panel id="inv_{i}_icon" class="inv-icon" hittest="false" />
 		<Label id="inv_{i}_key" class="inv-key" hittest="false" text="{{s:inv_{i}_key}}" />
-		<Label id="inv_{i}_count" class="inv-count" hittest="false" text="{{s:inv_{i}_count}}" />
+		<Label id="inv_{i}_count" class="inv-count" hittest="false" text="x{{s:inv_{i}_count}}" />
 	</Panel>
 	<Label id="inv_{i}_name" class="inv-name" hittest="false" text="{{s:inv_{i}_name}}" />
 </Panel>"""
@@ -1115,6 +1167,286 @@ def inventory(
             f"Inventory: a row of {slots} tile(s) at the bottom centre. Tile inv_<n>.\n"
             "item-<name> on inv_<n>_icon sets the icon; the name shows under the selected tile."
         ),
+    )
+
+
+def action(
+    name: str,
+    stylesheet: str,
+    contract: Contract,
+    params: dict[str, ParamValue],
+) -> LayoutDocument:
+    placements = _codes(params, "placements")
+    rows = _count(params, "rows")
+
+    def row(row_id: str) -> str:
+        return f"""\
+<Panel id="{row_id}" class="action-row hidden" hittest="false">
+	<Label id="{row_id}_tag" class="action-tag" hittest="false" text="{{s:{row_id}_tag}}" />
+	<Panel id="{row_id}_cap" class="action-cap" hittest="false">
+		<Panel class="action-ring" hittest="false" />
+		<Panel id="{row_id}_fill" class="action-fill" hittest="false" />
+		<Panel class="action-key" hittest="false">
+			<Panel id="{row_id}_icon" class="action-icon" hittest="false" />
+			<Label id="{row_id}_glyph" class="action-glyph" hittest="false" text="{{s:{row_id}_glyph}}" />
+		</Panel>
+	</Panel>
+	<Label id="{row_id}_text" class="action-text" hittest="false" text="{{s:{row_id}_text}}" />
+	<Label id="{row_id}_sub" class="action-sub" hittest="false" text="{{s:{row_id}_sub}}" />
+</Panel>"""
+
+    def stack(place: str) -> str:
+        prompts = indent("\n".join(row(f"ac_{place}_{i}") for i in range(rows)), 2)
+        return (
+            f'<Panel class="action-zone action-zone-{place}" hittest="false">\n'
+            f'\t<Panel id="ac_{place}" class="action action-{place} hidden" hittest="false">\n'
+            + prompts
+            + "\t</Panel>\n"
+            + "</Panel>"
+        )
+
+    return LayoutDocument(
+        name=name,
+        stylesheet=stylesheet,
+        marker=contract.marker(params),
+        body="\n".join(stack(place) for place in placements),
+        description=(
+            f"Action: {len(placements)} stack(s) of {rows} key prompt(s) around the crosshair and above the inventory.\n"
+            "A prompt is a keycap (cap-* size, a glyph label or a key-* pictogram) and its text. The hold fill is a thin\n"
+            "ring around the keycap, a radial clip: step-N for a pushed value, timed + dur-N + run for a ring that runs alone."
+        ),
+    )
+
+
+
+def hint(
+    name: str,
+    stylesheet: str,
+    contract: Contract,
+    params: dict[str, ParamValue],
+) -> LayoutDocument:
+    placements = _codes(params, "placements")
+    depth = _count(params, "depth")
+
+    def one(hint_id: str) -> str:
+        return f"""\
+<Panel id="{hint_id}" class="hint hidden" hittest="false">
+	<Panel id="{hint_id}_icon" class="hint-icon uikit-icon hidden" hittest="false" />
+	<Panel class="hint-body" hittest="false">
+		<Panel class="hint-head" hittest="false">
+			<Label id="{hint_id}_title" class="hint-title" hittest="false" text="{{s:{hint_id}_title}}" />
+			<Label id="{hint_id}_badge" class="hint-badge" hittest="false" text="{{s:{hint_id}_badge}}" />
+		</Panel>
+		<Label id="{hint_id}_desc" class="hint-desc" hittest="false" text="{{s:{hint_id}_desc}}" />
+		<Panel id="{hint_id}_bar" class="hint-bar hidden" hittest="false">
+			<Panel id="{hint_id}_fill" class="hint-fill" hittest="false" />
+		</Panel>
+	</Panel>
+</Panel>"""
+
+    stacks = []
+    for place in placements:
+        hints = indent("\n".join(one(f"h_{place}_{i}") for i in range(depth)), 1)
+        stacks.append(f'<Panel class="hint-stack hint-stack-{place}" hittest="false">\n' + hints + "</Panel>")
+    return LayoutDocument(
+        name=name,
+        stylesheet=stylesheet,
+        marker=contract.marker(params),
+        body="\n".join(stacks),
+        description=(
+            f"Hint: {len(placements)} edge(s) x {depth} sticky hint(s) h_<edge>_<n>, top to bottom.\n"
+            "Icon, title, badge, description and a clip bar (step-N), every part optional."
+        ),
+        extra_stylesheets=("uikit_icons",),
+    )
+
+
+STATUS_PER_ROW = 3
+"""Statuses side by side on one row; more go on a row above."""
+
+
+def status(
+    name: str,
+    stylesheet: str,
+    contract: Contract,
+    params: dict[str, ParamValue],
+) -> LayoutDocument:
+    slots = _count(params, "slots")
+
+    def one(i: int) -> str:
+        status_id = f"st_{i}"
+        return f"""\
+<Panel id="{status_id}" class="status hidden" hittest="false">
+	<Panel class="status-head" hittest="false">
+		<Panel id="{status_id}_icon" class="status-icon uikit-icon hidden" hittest="false" />
+		<Label id="{status_id}_title" class="status-title" hittest="false" text="{{s:{status_id}_title}}" />
+	</Panel>
+	<Panel class="status-line" hittest="false">
+		<Label id="{status_id}_state" class="status-state" hittest="false" text="{{s:{status_id}_state}}" />
+		<Label id="{status_id}_label" class="status-label" hittest="false" text="{{s:{status_id}_label}}" />
+		<Label id="{status_id}_value" class="status-value" hittest="false" text="{{s:{status_id}_value}}" />
+	</Panel>
+	<Panel class="status-rule" hittest="false" />
+	<Panel id="{status_id}_bar" class="status-bar hidden" hittest="false">
+		<Panel id="{status_id}_fill" class="status-fill" hittest="false" />
+	</Panel>
+</Panel>"""
+
+    # Rows of STATUS_PER_ROW, the first at the bottom: a row with nothing shown takes no height.
+    rows = []
+    for first in range(0, slots, STATUS_PER_ROW):
+        row = indent("\n".join(one(i) for i in range(first, min(slots, first + STATUS_PER_ROW))), 1)
+        rows.append('<Panel class="status-row" hittest="false">\n' + row + "</Panel>")
+    return LayoutDocument(
+        name=name,
+        stylesheet=stylesheet,
+        marker=contract.marker(params),
+        body='<Panel class="status-rows" hittest="false">\n' + indent("\n".join(rows), 1) + "</Panel>",
+        description=(
+            f"Status: {slots} ability status(es) st_<n> at the bottom centre, no plate, {STATUS_PER_ROW} per row:\n"
+            "st_0.. on the bottom row, the next ones on a row above it.\n"
+            "Name, coloured state, label / value and a clip bar (step-N, or timed), every part optional."
+        ),
+        extra_stylesheets=("uikit_icons",),
+    )
+
+
+def loadout(
+    name: str,
+    stylesheet: str,
+    contract: Contract,
+    params: dict[str, ParamValue],
+) -> LayoutDocument:
+    entries = _count(params, "entries")
+    facts = _count(params, "facts")
+
+    def entry(e: int) -> str:
+        entry_id = f"ld_{e}"
+        lines = []
+        for first in range(0, facts, 2):
+            cells = [first] + ([first + 1] if first + 1 < facts else [])
+            labels = "\n".join(
+                f'\t<Label id="{entry_id}_fact_{f}" class="loadout-fact hidden" hittest="false" text="{{s:{entry_id}_fact_{f}}}" />'
+                for f in cells
+            )
+            lines.append(f'<Panel class="loadout-facts-line" hittest="false">\n{labels}\n</Panel>')
+        fact_block = indent("\n".join(lines), 4)
+        # The + between two entries (the wide look): inside every entry but the first, so it goes with it.
+        join = "" if e == 0 else (
+            '\t<Panel class="loadout-join" hittest="false">\n'
+            '\t\t<Panel class="loadout-join-line" hittest="false" />\n'
+            '\t\t<Label class="loadout-join-plus" hittest="false" text="+" />\n'
+            "\t</Panel>\n"
+        )
+        return f"""\
+<Panel id="{entry_id}" class="loadout-entry hidden" hittest="false">
+{join}	<Panel class="loadout-entry-row" hittest="false">
+		<Panel class="loadout-tile" hittest="false">
+			<Panel class="loadout-tile-accent" hittest="false" />
+			<Panel id="{entry_id}_icon" class="loadout-icon uikit-icon hidden" hittest="false" />
+		</Panel>
+		<Panel class="loadout-body" hittest="false">
+			<Panel class="loadout-head" hittest="false">
+				<Label id="{entry_id}_kicker" class="loadout-entry-kicker" hittest="false" text="{{s:{entry_id}_kicker}}" />
+				<Label id="{entry_id}_badge" class="loadout-badge" hittest="false" text="{{s:{entry_id}_badge}}" />
+			</Panel>
+			<Label id="{entry_id}_title" class="loadout-entry-title" hittest="false" text="{{s:{entry_id}_title}}" />
+			<Label id="{entry_id}_desc" class="loadout-desc" hittest="false" text="{{s:{entry_id}_desc}}" />
+			<Panel class="loadout-facts" hittest="false">
+{fact_block}			</Panel>
+		</Panel>
+	</Panel>
+</Panel>"""
+
+    rows = indent("\n".join(entry(e) for e in range(entries)), 2)
+    body = f"""\
+<Panel id="ld_screen" class="loadout-screen" hittest="false">
+	<Panel class="loadout" hittest="false">
+		<Label id="ld_kicker" class="loadout-kicker" hittest="false" text="{{s:ld_kicker}}" />
+		<Label id="ld_title" class="loadout-title" hittest="false" text="{{s:ld_title}}" />
+{rows}	</Panel>
+</Panel>"""
+    return LayoutDocument(
+        name=name,
+        stylesheet=stylesheet,
+        marker=contract.marker(params),
+        body=body,
+        description=(
+            f"Loadout: a headline and {entries} entr(ies) ld_<e> on the left, each an icon tile, kicker, title,\n"
+            f"badge, description and {facts} fact(s), two per line. Slides in on `show`."
+        ),
+        extra_stylesheets=("uikit_icons",),
+    )
+
+
+def randomizer(
+    name: str,
+    stylesheet: str,
+    contract: Contract,
+    params: dict[str, ParamValue],
+) -> LayoutDocument:
+    reels = _count(params, "reels")
+    cells = _count(params, "cells")
+    winner = params["winner"]
+    if not isinstance(winner, int) or not 0 <= winner < cells:
+        raise ValueError(f"'winner' must be one of the {cells} cells (0..{cells - 1}), got {winner!r}")
+
+    def cell(reel: int, i: int) -> str:
+        cell_id = f"rz_{reel}_cell_{i}"
+        return f"""\
+<Panel id="{cell_id}" class="rz-cell" hittest="false">
+	<Panel class="rz-cell-accent" hittest="false" />
+	<Panel id="{cell_id}_icon" class="rz-cell-icon uikit-icon hidden" hittest="false" />
+	<Label class="rz-cell-name" hittest="false" text="{{s:{cell_id}_name}}" />
+</Panel>"""
+
+    def one(reel: int) -> str:
+        strip = indent("\n".join(cell(reel, i) for i in range(cells)), 3)
+        return f"""\
+<Panel id="rz_{reel}" class="rz-reel hidden" hittest="false">
+	<Label id="rz_{reel}_label" class="rz-reel-label" hittest="false" text="{{s:rz_{reel}_label}}" />
+	<Panel class="rz-window" hittest="false">
+		<Panel class="rz-frame" hittest="false" />
+		<Panel id="rz_{reel}_strip" class="rz-strip" hittest="false">
+{strip}		</Panel>
+		<Panel class="rz-fade rz-fade-top" hittest="false" />
+		<Panel class="rz-fade rz-fade-bottom" hittest="false" />
+	</Panel>
+</Panel>"""
+
+    parts = []
+    for reel in range(reels):
+        if reel > 0:
+            parts.append(f'''<Panel id="rz_{reel}_join" class="rz-join hidden" hittest="false">
+	<Panel class="rz-join-line" hittest="false" />
+	<Panel class="rz-join-badge" hittest="false">
+		<Panel class="rz-join-bar rz-join-bar-h" hittest="false" />
+		<Panel class="rz-join-bar rz-join-bar-v" hittest="false" />
+	</Panel>
+</Panel>''')
+        parts.append(one(reel))
+    row = indent("\n".join(parts), 2)
+    body = f"""\
+<Panel id="rz_screen" class="rz-screen" hittest="false">
+	<Panel class="rz-dim" hittest="false" />
+	<Panel class="rz-body" hittest="false">
+		<Label id="rz_kicker" class="rz-kicker" hittest="false" text="{{s:rz_kicker}}" />
+		<Label id="rz_title" class="rz-title" hittest="false" text="{{s:rz_title}}" />
+		<Panel class="rz-row" hittest="false">
+{row}		</Panel>
+	</Panel>
+</Panel>"""
+    return LayoutDocument(
+        name=name,
+        stylesheet=stylesheet,
+        marker=contract.marker(params),
+        body=body,
+        description=(
+            f"Randomizer: up to {reels} vertical reel(s) rz_<n> of {cells} cells, joined by a +; each strip stops on cell {winner}.\n"
+            '"spin" moves a strip, "dur-N" (tenths) sets how long it takes; each reel is given a longer one than the last.\n'
+            '"reels-N" on rz_screen sizes the reels for how many are used.'
+        ),
+        extra_stylesheets=("uikit_icons",),
     )
 
 
@@ -1142,4 +1474,9 @@ BUILDERS: dict[str, Builder] = {
     "zone": zone,
     "recap": recap,
     "minimap": minimap,
+    "action": action,
+    "hint": hint,
+    "status": status,
+    "loadout": loadout,
+    "randomizer": randomizer,
 }

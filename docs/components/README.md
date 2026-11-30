@@ -15,6 +15,7 @@
 | [Menu](menu.md) | Paginated menu with sub-menus | Per player |
 | [Card](card.md) | Info card in a screen corner: title, description, lines | Per player or everyone |
 | [Target](target.md) | Text next to the crosshair | Per player or everyone |
+| [Action](action.md) | Key prompts: keycap and text, stacked, with a hold ring | Per player or everyone |
 | [Progress bar](progress.md) | Bar pushed by value, or timed and run by the client | Per player or everyone |
 | [Dial](dial.md) | Radial ring for cooldowns and charges, pushed or timed | Per player or everyone |
 | [Screamer](screamer.md) | Full-screen picture with its sound | Per player |
@@ -24,6 +25,10 @@
 | [Zone](zone.md) | Safe zone status under the compass, countdown, bar and alerts | Per player or everyone |
 | [Comms](comms.md) | Radio transmission, villain face as a glitching hologram | Per player or everyone |
 | [Recap](recap.md) | End of match screen: placement, name and stat tiles with icons | Per player |
+| [Hint](hint.md) | Sticky hints on the left or right edge: icon, title, badge, description, bar | Per player |
+| [Ability status](status.md) | Ability state at the bottom centre, no plate, up to six | Per player |
+| [Loadout](loadout.md) | Picked powers, centred (or wide after a roll): icon tile, badge, description, up to 8 facts | Per player |
+| [Randomizer](randomizer.md) | Up to eight reels that shuffle their lists and stop on your targets | Per player |
 | [Minimap](minimap.md) | Map in a corner: zones (red / white), the player's arrow, markers, optional zoom on the player | Zones and marks for everyone, map per player |
 
 Open `previews/uikit_<component>.preview.html` in a browser for a rough look at each bundled layout.
@@ -47,6 +52,8 @@ static readonly ToastLayout Toasts = new() { Name = "uikit_toast" };
 - `Style`: a colour name, applied as the class `style-<name>`. The bundled layouts define `UiStyle.Neutral`, `Info`, `Success`, `Warn`, `Danger`, `Purple` and `Gold`. A custom layout can define its own.
 - `Texts`: extra text slots for a custom layout. `Texts["footer"]` is written to the component's `<prefix>_footer` slot.
 - `Classes`: extra classes on the component's main panel, for a custom layout's variants (`"compact"`, `"pulse"`).
+
+**Icons.** The hint, status, loadout and randomizer take an icon by name: [the list](icons.md).
 
 **Clearing everything.** `kit.ClearAll(player)` removes everything the kit shows to a player, `kit.ClearEveryone()` to everyone.
 

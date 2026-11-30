@@ -1,0 +1,126 @@
+{
+  "component": "status",
+  "csharp": "StatusLayout / IStatusService",
+  "summary": "Ability status at the bottom centre, no plate: name, a coloured state (READY, VISIBLE), a label / value (CHARGES 2, TIME LEFT 1.9s) and an optional bar, pushed or timed. Up to six, three side by side per row, the next row above. Keyed, rewritten in place: safe every tick.",
+  "params": {
+    "slots": {
+      "default": 6,
+      "doc": "Statuses (StatusLayout.Slots), three per row, the first row at the bottom. A new key on a full layout pushes the oldest out."
+    }
+  },
+  "repeat": {
+    "n": "slots"
+  },
+  "panels": [
+    {
+      "id": "st_{n}",
+      "required": true,
+      "classes": [
+        "hidden",
+        "has-bar",
+        "style-*"
+      ],
+      "doc": "One status, left to right. Author it with class `hidden`. `has-bar` while it has a progress: the short accent rule makes way for the bar."
+    },
+    {
+      "id": "st_{n}_icon",
+      "required": false,
+      "classes": [
+        "hidden",
+        "icon-*"
+      ],
+      "doc": "Small picture before the name, `icon-<name>`. `hidden` without one."
+    },
+    {
+      "id": "st_{n}_title",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label of the name, `empty` when blank."
+    },
+    {
+      "id": "st_{n}_state",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label of the state, in the style colour. `empty` when blank."
+    },
+    {
+      "id": "st_{n}_label",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label before the value (CHARGES), `empty` when blank."
+    },
+    {
+      "id": "st_{n}_value",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Label of the value (2, 1.9s), `empty` when blank."
+    },
+    {
+      "id": "st_{n}_bar",
+      "required": false,
+      "classes": [
+        "hidden"
+      ],
+      "doc": "Track of the bar. `hidden` without a progress."
+    },
+    {
+      "id": "st_{n}_fill",
+      "required": false,
+      "classes": [
+        "step-*",
+        "timed",
+        "ds-*"
+      ],
+      "doc": "Fill of the bar, a `clip`: `step-N` of StatusLayout.Steps. Pushed, the step follows the value. Timed (StatusOptions.ProgressSeconds): `timed` snaps the start step in, `ds-N` (N tenths of a second, 1..600) sets the run, then the target's `step-N` lands and the client runs to it. The `ds-*` rules are written by `python -m uikit durations`."
+    }
+  ],
+  "texts": [
+    {
+      "var": "st_{n}_title",
+      "required": false,
+      "doc": "StatusOptions.Title"
+    },
+    {
+      "var": "st_{n}_state",
+      "required": false,
+      "doc": "StatusOptions.State"
+    },
+    {
+      "var": "st_{n}_label",
+      "required": false,
+      "doc": "StatusOptions.Label"
+    },
+    {
+      "var": "st_{n}_value",
+      "required": false,
+      "doc": "StatusOptions.Value"
+    },
+    {
+      "var": "st_{n}_<key>",
+      "required": false,
+      "doc": "StatusOptions.Texts[key]",
+      "extra": true
+    }
+  ],
+  "css": [
+    "hidden",
+    "step-0",
+    "step-25",
+    "step-50",
+    "ds-73",
+    "timed",
+    "style-neutral",
+    "style-info",
+    "style-success",
+    "style-warn",
+    "style-danger"
+  ]
+}

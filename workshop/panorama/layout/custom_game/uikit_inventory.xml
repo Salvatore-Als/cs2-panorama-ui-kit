@@ -21,7 +21,7 @@
 						<Panel class="inv-accent" hittest="false" />
 						<Panel id="inv_0_icon" class="inv-icon" hittest="false" />
 						<Label id="inv_0_key" class="inv-key" hittest="false" text="{s:inv_0_key}" />
-						<Label id="inv_0_count" class="inv-count" hittest="false" text="{s:inv_0_count}" />
+						<Label id="inv_0_count" class="inv-count" hittest="false" text="x{s:inv_0_count}" />
 					</Panel>
 					<Label id="inv_0_name" class="inv-name" hittest="false" text="{s:inv_0_name}" />
 				</Panel>
@@ -30,7 +30,7 @@
 						<Panel class="inv-accent" hittest="false" />
 						<Panel id="inv_1_icon" class="inv-icon" hittest="false" />
 						<Label id="inv_1_key" class="inv-key" hittest="false" text="{s:inv_1_key}" />
-						<Label id="inv_1_count" class="inv-count" hittest="false" text="{s:inv_1_count}" />
+						<Label id="inv_1_count" class="inv-count" hittest="false" text="x{s:inv_1_count}" />
 					</Panel>
 					<Label id="inv_1_name" class="inv-name" hittest="false" text="{s:inv_1_name}" />
 				</Panel>
@@ -39,7 +39,7 @@
 						<Panel class="inv-accent" hittest="false" />
 						<Panel id="inv_2_icon" class="inv-icon" hittest="false" />
 						<Label id="inv_2_key" class="inv-key" hittest="false" text="{s:inv_2_key}" />
-						<Label id="inv_2_count" class="inv-count" hittest="false" text="{s:inv_2_count}" />
+						<Label id="inv_2_count" class="inv-count" hittest="false" text="x{s:inv_2_count}" />
 					</Panel>
 					<Label id="inv_2_name" class="inv-name" hittest="false" text="{s:inv_2_name}" />
 				</Panel>
@@ -48,7 +48,7 @@
 						<Panel class="inv-accent" hittest="false" />
 						<Panel id="inv_3_icon" class="inv-icon" hittest="false" />
 						<Label id="inv_3_key" class="inv-key" hittest="false" text="{s:inv_3_key}" />
-						<Label id="inv_3_count" class="inv-count" hittest="false" text="{s:inv_3_count}" />
+						<Label id="inv_3_count" class="inv-count" hittest="false" text="x{s:inv_3_count}" />
 					</Panel>
 					<Label id="inv_3_name" class="inv-name" hittest="false" text="{s:inv_3_name}" />
 				</Panel>
@@ -57,7 +57,7 @@
 						<Panel class="inv-accent" hittest="false" />
 						<Panel id="inv_4_icon" class="inv-icon" hittest="false" />
 						<Label id="inv_4_key" class="inv-key" hittest="false" text="{s:inv_4_key}" />
-						<Label id="inv_4_count" class="inv-count" hittest="false" text="{s:inv_4_count}" />
+						<Label id="inv_4_count" class="inv-count" hittest="false" text="x{s:inv_4_count}" />
 					</Panel>
 					<Label id="inv_4_name" class="inv-name" hittest="false" text="{s:inv_4_name}" />
 				</Panel>
@@ -66,7 +66,7 @@
 						<Panel class="inv-accent" hittest="false" />
 						<Panel id="inv_5_icon" class="inv-icon" hittest="false" />
 						<Label id="inv_5_key" class="inv-key" hittest="false" text="{s:inv_5_key}" />
-						<Label id="inv_5_count" class="inv-count" hittest="false" text="{s:inv_5_count}" />
+						<Label id="inv_5_count" class="inv-count" hittest="false" text="x{s:inv_5_count}" />
 					</Panel>
 					<Label id="inv_5_name" class="inv-name" hittest="false" text="{s:inv_5_name}" />
 				</Panel>
