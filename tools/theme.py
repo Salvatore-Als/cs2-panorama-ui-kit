@@ -9,8 +9,8 @@ contract, same ids, same classes: a plugin picks a theme by naming the layout (U
 
     night   the default, uikit_<component>: the hand-written files. Never written here.
     dark    CS2's own HUD: neutral greys and black instead of the night blue. Every near-neutral colour (the panels,
-            edges, ink, muted text) loses its tint; the panels go near black and a little more see-through, so they
-            melt into the game's HUD. The accents (gold, red, green, the styles) are kept.
+            edges, ink, muted text) loses its tint; the panels go near black and keep their opacity (lighter, a
+            bright map shows through the text). The accents (gold, red, green, the styles) are kept.
 
 Run it after any change to a uikit_* layout or stylesheet; never edit a themed file by hand.
 """
@@ -32,15 +32,13 @@ HEX = re.compile(r"#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?\b")
 
 
 def dark(rgb: tuple[int, int, int], alpha: int | None) -> tuple[tuple[int, int, int], int | None]:
-    """A tinted neutral to the grey of its lightness; a dark panel near black and a little more see-through. Accents untouched."""
+    """A tinted neutral to the grey of its lightness; a dark panel near black, as opaque as it was. Accents untouched."""
     r, g, b = (c / 255 for c in rgb)
     h, lightness, saturation = colorsys.rgb_to_hls(r, g, b)
     if saturation >= 0.35 and 0.06 < lightness < 0.94:
         return rgb, alpha
     if lightness < 0.25:
         lightness *= 0.55
-        if alpha is not None and alpha > 0x80:
-            alpha = round(alpha * 0.82)
     grey = round(lightness * 255)
     return (grey, grey, grey), alpha
 

@@ -9,14 +9,20 @@
     Size. reels-N on rz_screen is how many reels are used: the fewer, the wider. From five reels on a cell stacks its
     picture over its name, and the + gets smaller.
 
-    Motion. "spin" sends rz_<n>_strip onto cell 12 in ONE transition, fast at first and slowing down all the way to
-    the stop. The server gives each reel a longer dur-N than the one before (N tenths of a second), so they stop one
-    after the other. The numbers below go together; change one, change the rest:
+    Motion. "whirl" loops rz_<n>_strip over its first cells, fast and steady, for as long as it is on: the item box.
+    "spin" then sends the strip onto cell 12 in ONE transition of dur-N (N tenths of a second), fast at first and
+    slowing down all the way to the stop. The server swaps whirl for spin later on each reel than on the one before,
+    so they stop one after the other. The numbers below go together; change one, change the rest:
         pitch 72px (one cell)  x  16 cells = strip 1152px
         window 168px: the frame in the middle, 48px of the cell before and after
         rest  = translateY( 48px )                 cell 0 in the frame
         stop  = 48 - 12 x 72 = -816px        cell 12 in the frame
     dur-* must match RandomizerLayout.Durations.
+
+    Draw modes. mode-chest, mode-cards or mode-cascade on rz_screen swaps the reels for the cards rz_card_<n>, one per
+    reel, each showing its reel's target. "in" brings a card in the way the mode does (out of the chest, turned over,
+    dropped), "won" locks it. The lock is the same everywhere, reels included, and stays on the piece: a brightness
+    tick, one sheen across it, its colour edge drawn from the middle. The rule under the title is drawn at "done".
     Pictures: icon-<name> from uikit_icons.css. style-* on rz_screen is the frame accent, on a cell its colour.
 */
 
@@ -73,6 +79,27 @@
     text-transform: uppercase;
     color: #f2f4f7;
     text-shadow: 0px 1px 4px 1.4 #000000d9;
+}
+
+/* Drawn from the middle once everything has stopped. */
+.rz-rule {
+    width: 190px;
+    height: 2px;
+    margin-top: 10px;
+    horizontal-align: center;
+    background-color: #9aa2ac;
+    transform: scale3d( 0, 1, 1 );
+    transition-property: transform;
+    transition-duration: 0.45s;
+    transition-timing-function: ease-out;
+}
+
+.rz-screen.done .rz-rule { transform: scale3d( 1, 1, 1 ); }
+
+.rz-screen.done .rz-title {
+    animation-name: rz-tick;
+    animation-duration: 0.32s;
+    animation-timing-function: ease-out;
 }
 
 .rz-row {
@@ -161,6 +188,23 @@
 .rz-strip.dur-120 { transition-duration: 12.0s; }
 
 .rz-strip.spin { transform: translateY( -816px ); }
+
+/* "blur" on rz_screen: a whirling strip is blurred along its travel, and sharpens over the landing. */
+.rz-screen.blur .rz-strip { transition-property: transform, blur; }
+.rz-screen.blur .rz-strip.whirl { blur: gaussian( 0, 3, 1 ); }
+
+/* One loop is the 12 cells from rest to stop: 24 cells a second. The jump back is lost in the speed. */
+.rz-strip.whirl {
+    animation-name: rz-whirl;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes 'rz-whirl' {
+    0%   { transform: translateY( 48px ); }
+    100% { transform: translateY( -816px ); }
+}
 
 .rz-fade {
     width: 100%;
@@ -309,22 +353,46 @@
     height: 22px;
 }
 
-/* Stopped: the winner lights up in its colour, the rest of the strip dims ---- */
+/*
+    Stopped: the reel locks on its item. The rest of the strip drops back, the winner snaps in (one pop, one flash)
+    and keeps its own colour: its bar, its picture and a wash that runs out to the right; the frame's hairlines take
+    the accent. Once every reel has stopped the other cells leave and only the items drawn are left.
+    No glow on the frame: in game a box-shadow fills its box, and the frame turned into a slab of the accent.
+*/
 
-.rz-reel.done .rz-cell {
-    opacity: 0.45;
+.rz-cell,
+.rz-fade {
     transition-property: opacity;
-    transition-duration: 0.25s;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out;
 }
 
-.rz-reel.done .rz-cell.won { opacity: 1; }
+.rz-reel.done .rz-cell { opacity: 0.22; }
+
+.rz-reel.done .rz-cell.won {
+    opacity: 1;
+    background-color: gradient( linear, 0% 0%, 100% 0%, from( #9aa2ac38 ), color-stop( 0.6, #9aa2ac0d ), to( #9aa2ac00 ) );
+    animation-name: rz-lock;
+    animation-duration: 0.45s;
+    animation-timing-function: ease-out;
+}
+
 .rz-reel.done .rz-cell.won .rz-cell-accent { opacity: 1; }
 
-.rz-reel.done .rz-frame {
-    box-shadow: #9aa2ac59 0px 0px 20px 0px;
-    transition-property: box-shadow;
-    transition-duration: 0.3s;
+@keyframes 'rz-lock' {
+    0%   { transform: scale3d( 1.05, 1.05, 1.0 ); brightness: 2.6; }
+    40%  { transform: scale3d( 0.99, 0.99, 1.0 ); brightness: 1.5; }
+    100% { transform: scale3d( 1.0, 1.0, 1.0 ); brightness: 1.0; }
 }
+
+.rz-reel.done .rz-frame {
+    border-top: 1px solid #9aa2ac;
+    border-bottom: 1px solid #9aa2ac;
+}
+
+.rz-screen.done .rz-cell { opacity: 0; }
+.rz-screen.done .rz-cell.won { opacity: 1; }
+.rz-screen.done .rz-fade { opacity: 0; }
 
 .rz-screen.done .rz-join-badge { border: 1px solid #9aa2ac; }
 
@@ -332,49 +400,482 @@
 
 .rz-screen.style-neutral .rz-kicker { color: #9aa2ac; }
 .rz-screen.style-neutral .rz-frame { border-left: 3px solid #9aa2ac; }
-.rz-screen.style-neutral .rz-reel.done .rz-frame { box-shadow: #9aa2ac59 0px 0px 20px 0px; }
+.rz-screen.style-neutral .rz-reel.done .rz-frame { border-top: 1px solid #9aa2ac; border-bottom: 1px solid #9aa2ac; }
 .rz-screen.done.style-neutral .rz-join-badge { border: 1px solid #9aa2ac; box-shadow: #9aa2ac66 0px 0px 12px 0px; }
 .rz-cell.style-neutral .rz-cell-accent { background-color: #9aa2ac; }
 .rz-reel.done .rz-cell.won.style-neutral .rz-cell-icon { wash-color: #9aa2ac; }
+.rz-reel.done .rz-cell.won.style-neutral { background-color: gradient( linear, 0% 0%, 100% 0%, from( #9aa2ac38 ), color-stop( 0.6, #9aa2ac0d ), to( #9aa2ac00 ) ); }
 
 .rz-screen.style-info .rz-kicker { color: #56a0dd; }
 .rz-screen.style-info .rz-frame { border-left: 3px solid #56a0dd; }
-.rz-screen.style-info .rz-reel.done .rz-frame { box-shadow: #56a0dd59 0px 0px 20px 0px; }
+.rz-screen.style-info .rz-reel.done .rz-frame { border-top: 1px solid #56a0dd; border-bottom: 1px solid #56a0dd; }
 .rz-screen.done.style-info .rz-join-badge { border: 1px solid #56a0dd; box-shadow: #56a0dd66 0px 0px 12px 0px; }
 .rz-cell.style-info .rz-cell-accent { background-color: #56a0dd; }
 .rz-reel.done .rz-cell.won.style-info .rz-cell-icon { wash-color: #56a0dd; }
+.rz-reel.done .rz-cell.won.style-info { background-color: gradient( linear, 0% 0%, 100% 0%, from( #56a0dd38 ), color-stop( 0.6, #56a0dd0d ), to( #56a0dd00 ) ); }
 
 .rz-screen.style-success .rz-kicker { color: #9ccf4f; }
 .rz-screen.style-success .rz-frame { border-left: 3px solid #9ccf4f; }
-.rz-screen.style-success .rz-reel.done .rz-frame { box-shadow: #9ccf4f59 0px 0px 20px 0px; }
+.rz-screen.style-success .rz-reel.done .rz-frame { border-top: 1px solid #9ccf4f; border-bottom: 1px solid #9ccf4f; }
 .rz-screen.done.style-success .rz-join-badge { border: 1px solid #9ccf4f; box-shadow: #9ccf4f66 0px 0px 12px 0px; }
 .rz-cell.style-success .rz-cell-accent { background-color: #9ccf4f; }
 .rz-reel.done .rz-cell.won.style-success .rz-cell-icon { wash-color: #9ccf4f; }
+.rz-reel.done .rz-cell.won.style-success { background-color: gradient( linear, 0% 0%, 100% 0%, from( #9ccf4f38 ), color-stop( 0.6, #9ccf4f0d ), to( #9ccf4f00 ) ); }
 
 .rz-screen.style-warn .rz-kicker { color: #f0a531; }
 .rz-screen.style-warn .rz-frame { border-left: 3px solid #f0a531; }
-.rz-screen.style-warn .rz-reel.done .rz-frame { box-shadow: #f0a53159 0px 0px 20px 0px; }
+.rz-screen.style-warn .rz-reel.done .rz-frame { border-top: 1px solid #f0a531; border-bottom: 1px solid #f0a531; }
 .rz-screen.done.style-warn .rz-join-badge { border: 1px solid #f0a531; box-shadow: #f0a53166 0px 0px 12px 0px; }
 .rz-cell.style-warn .rz-cell-accent { background-color: #f0a531; }
 .rz-reel.done .rz-cell.won.style-warn .rz-cell-icon { wash-color: #f0a531; }
+.rz-reel.done .rz-cell.won.style-warn { background-color: gradient( linear, 0% 0%, 100% 0%, from( #f0a53138 ), color-stop( 0.6, #f0a5310d ), to( #f0a53100 ) ); }
 
 .rz-screen.style-danger .rz-kicker { color: #e0432f; }
 .rz-screen.style-danger .rz-frame { border-left: 3px solid #e0432f; }
-.rz-screen.style-danger .rz-reel.done .rz-frame { box-shadow: #e0432f59 0px 0px 20px 0px; }
+.rz-screen.style-danger .rz-reel.done .rz-frame { border-top: 1px solid #e0432f; border-bottom: 1px solid #e0432f; }
 .rz-screen.done.style-danger .rz-join-badge { border: 1px solid #e0432f; box-shadow: #e0432f66 0px 0px 12px 0px; }
 .rz-cell.style-danger .rz-cell-accent { background-color: #e0432f; }
 .rz-reel.done .rz-cell.won.style-danger .rz-cell-icon { wash-color: #e0432f; }
+.rz-reel.done .rz-cell.won.style-danger { background-color: gradient( linear, 0% 0%, 100% 0%, from( #e0432f38 ), color-stop( 0.6, #e0432f0d ), to( #e0432f00 ) ); }
 
 .rz-screen.style-purple .rz-kicker { color: #8847ff; }
 .rz-screen.style-purple .rz-frame { border-left: 3px solid #8847ff; }
-.rz-screen.style-purple .rz-reel.done .rz-frame { box-shadow: #8847ff59 0px 0px 20px 0px; }
+.rz-screen.style-purple .rz-reel.done .rz-frame { border-top: 1px solid #8847ff; border-bottom: 1px solid #8847ff; }
 .rz-screen.done.style-purple .rz-join-badge { border: 1px solid #8847ff; box-shadow: #8847ff66 0px 0px 12px 0px; }
 .rz-cell.style-purple .rz-cell-accent { background-color: #8847ff; }
 .rz-reel.done .rz-cell.won.style-purple .rz-cell-icon { wash-color: #8847ff; }
+.rz-reel.done .rz-cell.won.style-purple { background-color: gradient( linear, 0% 0%, 100% 0%, from( #8847ff38 ), color-stop( 0.6, #8847ff0d ), to( #8847ff00 ) ); }
 
 .rz-screen.style-gold .rz-kicker { color: #e0a24a; }
 .rz-screen.style-gold .rz-frame { border-left: 3px solid #e0a24a; }
-.rz-screen.style-gold .rz-reel.done .rz-frame { box-shadow: #e0a24a59 0px 0px 20px 0px; }
+.rz-screen.style-gold .rz-reel.done .rz-frame { border-top: 1px solid #e0a24a; border-bottom: 1px solid #e0a24a; }
 .rz-screen.done.style-gold .rz-join-badge { border: 1px solid #e0a24a; box-shadow: #e0a24a66 0px 0px 12px 0px; }
 .rz-cell.style-gold .rz-cell-accent { background-color: #e0a24a; }
 .rz-reel.done .rz-cell.won.style-gold .rz-cell-icon { wash-color: #e0a24a; }
+.rz-reel.done .rz-cell.won.style-gold { background-color: gradient( linear, 0% 0%, 100% 0%, from( #e0a24a38 ), color-stop( 0.6, #e0a24a0d ), to( #e0a24a00 ) ); }
+
+/* The lock ------------------------------------------------------------------- */
+
+@keyframes 'rz-tick' {
+    0%   { transform: scale3d( 1.045, 1.045, 1.0 ); brightness: 1.9; }
+    100% { transform: scale3d( 1.0, 1.0, 1.0 ); brightness: 1.0; }
+}
+
+/* One band of light across the piece, once. Its parent clips it. */
+.rz-sheen {
+    width: 70px;
+    height: 100%;
+    background-color: gradient( linear, 0% 0%, 100% 0%, from( #ffffff00 ), color-stop( 0.5, #ffffff3d ), to( #ffffff00 ) );
+    opacity: 0;
+}
+
+@keyframes 'rz-sheen' {
+    0%   { transform: translateX( -80px ); opacity: 1; }
+    100% { transform: translateX( 480px ); opacity: 0; }
+}
+
+.rz-frame { overflow: clip; }
+
+.rz-reel.done .rz-sheen,
+.rz-card.won .rz-sheen {
+    animation-name: rz-sheen;
+    animation-duration: 0.6s;
+    animation-timing-function: ease-out;
+}
+
+/* Draw modes: the cards instead of the reels ---------------------------------- */
+
+.rz-draw {
+    visibility: collapse;
+    horizontal-align: center;
+    margin-top: 22px;
+    overflow: noclip;
+}
+
+.rz-screen.mode-chest .rz-draw,
+.rz-screen.mode-cards .rz-draw,
+.rz-screen.mode-cascade .rz-draw {
+    visibility: visible;
+}
+
+.rz-screen.mode-chest .rz-row,
+.rz-screen.mode-cards .rz-row,
+.rz-screen.mode-cascade .rz-row {
+    visibility: collapse;
+}
+
+/* The chest sits under the cards: the height makes room for it. */
+.rz-screen.mode-chest .rz-draw { height: 360px; }
+
+.rz-cards {
+    flow-children: right;
+    horizontal-align: center;
+    vertical-align: top;
+    overflow: noclip;
+    perspective: 900;
+}
+
+/* pitch 164px: a card 150px and 7px each side. The chest offsets below are built on it. */
+.rz-card {
+    width: 150px;
+    height: 212px;
+    margin: 0px 7px;
+    overflow: noclip;
+    opacity: 0;
+    transform: translate3d( 0px, 0px, 0px ) scale3d( 1, 1, 1 );
+    transition-property: transform, opacity;
+    transition-duration: 0.42s;
+    transition-timing-function: ease-out;
+}
+
+.rz-card-face {
+    width: 100%;
+    height: 204px;
+    overflow: clip;
+    border: 1px solid #9aa2ac8c;
+    background-color: #12171ef5;
+    box-shadow: #00000080 0px 6px 18px 0px;
+}
+
+/* The card's colour, fading down over the panel: the panel under it stays as opaque as the rest. */
+.rz-card-tint {
+    width: 100%;
+    height: 62%;
+    vertical-align: top;
+    background-color: gradient( linear, 0% 0%, 0% 100%, from( #9aa2ac3d ), to( #9aa2ac00 ) );
+}
+
+.rz-card-content {
+    width: 100%;
+    flow-children: down;
+    vertical-align: center;
+}
+
+.rz-card-label {
+    horizontal-align: center;
+    font-family: Stratum2 Bold;
+    font-size: 12px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: #9aa2ac;
+}
+
+.rz-card-icon {
+    width: 68px;
+    height: 68px;
+    margin-top: 14px;
+    horizontal-align: center;
+    wash-color: #9aa2ac;
+}
+
+.rz-card-name {
+    width: 100%;
+    margin: 14px 8px 0px 8px;
+    font-family: Stratum2 Bold;
+    font-size: 22px;
+    text-align: center;
+    color: #f2f4f7;
+    text-shadow: 0px 1px 3px 1.2 #000000b8;
+    white-space: normal;
+    text-overflow: shrink min( 13px ) ellipsis;
+}
+
+.rz-card-edge {
+    width: 100%;
+    height: 3px;
+    vertical-align: bottom;
+    background-color: #9aa2ac;
+    transform: scale3d( 0, 1, 1 );
+    transition-property: transform;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-out;
+}
+
+.rz-card.won .rz-card-edge { transform: scale3d( 1, 1, 1 ); }
+
+.rz-card.won .rz-card-face {
+    animation-name: rz-tick;
+    animation-duration: 0.32s;
+    animation-timing-function: ease-out;
+}
+
+/* The back, for mode-cards only. */
+.rz-card-back {
+    visibility: collapse;
+    width: 100%;
+    height: 204px;
+    border: 1px solid #ffffff33;
+    background-color: gradient( linear, 0% 0%, 100% 100%, from( #1a212a ), color-stop( 0.5, #232c37 ), to( #1a212a ) );
+    box-shadow: #00000080 0px 6px 18px 0px;
+}
+
+.rz-card-mark {
+    width: 34px;
+    height: 34px;
+    horizontal-align: center;
+    vertical-align: center;
+    border: 2px solid #9aa2ac;
+    transform: rotateZ( 45deg );
+}
+
+/* The line an impact leaves under the card, for mode-cascade only. */
+.rz-card-hit {
+    width: 100%;
+    height: 2px;
+    vertical-align: bottom;
+    background-color: #9aa2ac;
+    opacity: 0;
+}
+
+@keyframes 'rz-hit' {
+    0%   { transform: scale3d( 0.1, 1, 1 ); opacity: 0.9; }
+    100% { transform: scale3d( 1.06, 1, 1 ); opacity: 0; }
+}
+
+/* mode-chest: a card starts small inside the chest, CHEST:BEGIN .. CHEST:END gives each its way there:
+   x = ( ( reels - 1 ) / 2 - card ) x 164px, y = 190px down. */
+.rz-chest {
+    visibility: collapse;
+    width: 230px;
+    height: 360px;
+    horizontal-align: center;
+    vertical-align: bottom;
+    overflow: noclip;
+    transition-property: opacity;
+    transition-duration: 0.5s;
+}
+
+.rz-screen.mode-chest .rz-chest { visibility: visible; }
+.rz-screen.done .rz-chest { opacity: 0; }
+
+.rz-chest-beam {
+    width: 190px;
+    height: 250px;
+    horizontal-align: center;
+    vertical-align: bottom;
+    margin-bottom: 78px;
+    background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0a24a00 ), to( #e0a24a80 ) );
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+
+.rz-chest.open .rz-chest-beam { opacity: 0.85; }
+
+/* A weapon case: long and flat, a yellow band across the box, two latches over the seam, the lid hinged on its left. */
+.rz-chest-body {
+    width: 208px;
+    height: 110px;
+    horizontal-align: center;
+    vertical-align: bottom;
+    overflow: noclip;
+}
+
+.rz-chest-lid {
+    width: 208px;
+    height: 34px;
+    vertical-align: top;
+    border: 2px solid #ffffff4d;
+    background-color: gradient( linear, 0% 0%, 0% 100%, from( #34404f ), to( #232c37 ) );
+    transform-origin: 0% 100%;
+    transition-property: transform;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+}
+
+.rz-chest-box {
+    width: 208px;
+    height: 76px;
+    vertical-align: bottom;
+    border: 2px solid #ffffff4d;
+    background-color: gradient( linear, 0% 0%, 0% 100%, from( #232c37 ), to( #161c24 ) );
+}
+
+.rz-chest-stripe {
+    width: 100%;
+    height: 12px;
+    margin-top: 26px;
+    vertical-align: top;
+    background-color: #e0a24a;
+    opacity: 0.9;
+}
+
+.rz-chest-seam {
+    width: 192px;
+    height: 3px;
+    margin-top: 32px;
+    horizontal-align: center;
+    vertical-align: top;
+    background-color: #e0a24a;
+    box-shadow: #e0a24a 0px 0px 18px 4px;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 1.1s;
+    transition-timing-function: ease-in;
+}
+
+.rz-chest-latch {
+    width: 16px;
+    height: 20px;
+    margin-top: 24px;
+    vertical-align: top;
+    border: 2px solid #ffffff73;
+    background-color: #161c24;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.rz-chest-latch-left { horizontal-align: left; margin-left: 40px; }
+.rz-chest-latch-right { horizontal-align: right; margin-right: 40px; }
+
+@keyframes 'rz-shake' {
+    0%   { transform: translateX( 0px ) rotateZ( 0deg ); }
+    20%  { transform: translateX( -3px ) rotateZ( -3deg ); }
+    40%  { transform: translateX( 3px ) rotateZ( 3deg ); }
+    60%  { transform: translateX( -2px ) rotateZ( -4deg ); }
+    80%  { transform: translateX( 2px ) rotateZ( 4deg ); }
+    100% { transform: translateX( 0px ) rotateZ( 0deg ); }
+}
+
+.rz-chest.shake .rz-chest-body {
+    animation-name: rz-shake;
+    animation-duration: 0.24s;
+    animation-timing-function: linear;
+    animation-iteration-count: 5;
+}
+
+.rz-chest.shake .rz-chest-seam { opacity: 1; }
+.rz-chest.open .rz-chest-seam { opacity: 1; }
+.rz-chest.open .rz-chest-lid { transform: translateY( -8px ) rotateZ( -15deg ); }
+.rz-chest.open .rz-chest-latch { opacity: 0; }
+
+/* CHEST:BEGIN */
+.rz-screen.mode-chest.reels-1 .rz-card-p0 { transform: translate3d( 0px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-2 .rz-card-p0 { transform: translate3d( 82px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-2 .rz-card-p1 { transform: translate3d( -82px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-3 .rz-card-p0 { transform: translate3d( 164px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-3 .rz-card-p1 { transform: translate3d( 0px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-3 .rz-card-p2 { transform: translate3d( -164px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-4 .rz-card-p0 { transform: translate3d( 246px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-4 .rz-card-p1 { transform: translate3d( 82px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-4 .rz-card-p2 { transform: translate3d( -82px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-4 .rz-card-p3 { transform: translate3d( -246px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-5 .rz-card-p0 { transform: translate3d( 328px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-5 .rz-card-p1 { transform: translate3d( 164px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-5 .rz-card-p2 { transform: translate3d( 0px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-5 .rz-card-p3 { transform: translate3d( -164px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-5 .rz-card-p4 { transform: translate3d( -328px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-6 .rz-card-p0 { transform: translate3d( 410px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-6 .rz-card-p1 { transform: translate3d( 246px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-6 .rz-card-p2 { transform: translate3d( 82px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-6 .rz-card-p3 { transform: translate3d( -82px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-6 .rz-card-p4 { transform: translate3d( -246px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-6 .rz-card-p5 { transform: translate3d( -410px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-7 .rz-card-p0 { transform: translate3d( 492px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-7 .rz-card-p1 { transform: translate3d( 328px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-7 .rz-card-p2 { transform: translate3d( 164px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-7 .rz-card-p3 { transform: translate3d( 0px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-7 .rz-card-p4 { transform: translate3d( -164px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-7 .rz-card-p5 { transform: translate3d( -328px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-7 .rz-card-p6 { transform: translate3d( -492px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-8 .rz-card-p0 { transform: translate3d( 574px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-8 .rz-card-p1 { transform: translate3d( 410px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-8 .rz-card-p2 { transform: translate3d( 246px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-8 .rz-card-p3 { transform: translate3d( 82px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-8 .rz-card-p4 { transform: translate3d( -82px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-8 .rz-card-p5 { transform: translate3d( -246px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-8 .rz-card-p6 { transform: translate3d( -410px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+.rz-screen.mode-chest.reels-8 .rz-card-p7 { transform: translate3d( -574px, 190px, 0px ) scale3d( 0.2, 0.2, 1 ); }
+/* CHEST:END */
+
+/* mode-cards: the cards are there from the start, back up. "in" turns one over: the back to its edge, then the face. */
+.rz-screen.mode-cards .rz-card { opacity: 1; }
+
+.rz-screen.mode-cards .rz-card-back {
+    visibility: visible;
+    transform: rotateY( 0deg );
+    transition-property: transform;
+    transition-duration: 0.16s;
+    transition-timing-function: ease-in;
+}
+
+.rz-screen.mode-cards .rz-card-face {
+    transform: rotateY( -90deg );
+    transition-property: transform;
+    transition-duration: 0.2s;
+    transition-delay: 0.16s;
+    transition-timing-function: ease-out;
+}
+
+.rz-screen.mode-cards .rz-cards .rz-card.in .rz-card-back { transform: rotateY( 90deg ); }
+.rz-screen.mode-cards .rz-cards .rz-card.in .rz-card-face { transform: rotateY( 0deg ); }
+
+/* mode-cascade: a card falls from above, faster all the way down, and leaves a line where it lands. */
+.rz-screen.mode-cascade .rz-card {
+    transform: translate3d( 0px, -520px, 0px ) scale3d( 1, 1, 1 );
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in;
+}
+
+.rz-screen.mode-cascade .rz-card.won .rz-card-hit {
+    animation-name: rz-hit;
+    animation-duration: 0.4s;
+    animation-timing-function: ease-out;
+}
+
+/* "in", last and the most specific: whatever the mode put the card at, it ends in its place. */
+.rz-screen .rz-draw .rz-cards .rz-card.in {
+    opacity: 1;
+    transform: translate3d( 0px, 0px, 0px ) scale3d( 1, 1, 1 );
+}
+
+/* Styles on the rule and on a card -------------------------------------------- */
+
+.rz-screen.style-neutral .rz-rule { background-color: #9aa2ac; }
+.rz-card.style-neutral .rz-card-face { border: 1px solid #9aa2ac8c; }
+.rz-card.style-neutral .rz-card-tint { background-color: gradient( linear, 0% 0%, 0% 100%, from( #9aa2ac3d ), to( #9aa2ac00 ) ); }
+.rz-card.style-neutral .rz-card-icon { wash-color: #9aa2ac; }
+.rz-card.style-neutral .rz-card-edge { background-color: #9aa2ac; }
+.rz-card.style-neutral .rz-card-hit { background-color: #9aa2ac; }
+
+.rz-screen.style-info .rz-rule { background-color: #56a0dd; }
+.rz-card.style-info .rz-card-face { border: 1px solid #56a0dd8c; }
+.rz-card.style-info .rz-card-tint { background-color: gradient( linear, 0% 0%, 0% 100%, from( #56a0dd3d ), to( #56a0dd00 ) ); }
+.rz-card.style-info .rz-card-icon { wash-color: #56a0dd; }
+.rz-card.style-info .rz-card-edge { background-color: #56a0dd; }
+.rz-card.style-info .rz-card-hit { background-color: #56a0dd; }
+
+.rz-screen.style-success .rz-rule { background-color: #9ccf4f; }
+.rz-card.style-success .rz-card-face { border: 1px solid #9ccf4f8c; }
+.rz-card.style-success .rz-card-tint { background-color: gradient( linear, 0% 0%, 0% 100%, from( #9ccf4f3d ), to( #9ccf4f00 ) ); }
+.rz-card.style-success .rz-card-icon { wash-color: #9ccf4f; }
+.rz-card.style-success .rz-card-edge { background-color: #9ccf4f; }
+.rz-card.style-success .rz-card-hit { background-color: #9ccf4f; }
+
+.rz-screen.style-warn .rz-rule { background-color: #f0a531; }
+.rz-card.style-warn .rz-card-face { border: 1px solid #f0a5318c; }
+.rz-card.style-warn .rz-card-tint { background-color: gradient( linear, 0% 0%, 0% 100%, from( #f0a5313d ), to( #f0a53100 ) ); }
+.rz-card.style-warn .rz-card-icon { wash-color: #f0a531; }
+.rz-card.style-warn .rz-card-edge { background-color: #f0a531; }
+.rz-card.style-warn .rz-card-hit { background-color: #f0a531; }
+
+.rz-screen.style-danger .rz-rule { background-color: #e0432f; }
+.rz-card.style-danger .rz-card-face { border: 1px solid #e0432f8c; }
+.rz-card.style-danger .rz-card-tint { background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0432f3d ), to( #e0432f00 ) ); }
+.rz-card.style-danger .rz-card-icon { wash-color: #e0432f; }
+.rz-card.style-danger .rz-card-edge { background-color: #e0432f; }
+.rz-card.style-danger .rz-card-hit { background-color: #e0432f; }
+
+.rz-screen.style-purple .rz-rule { background-color: #8847ff; }
+.rz-card.style-purple .rz-card-face { border: 1px solid #8847ff8c; }
+.rz-card.style-purple .rz-card-tint { background-color: gradient( linear, 0% 0%, 0% 100%, from( #8847ff3d ), to( #8847ff00 ) ); }
+.rz-card.style-purple .rz-card-icon { wash-color: #8847ff; }
+.rz-card.style-purple .rz-card-edge { background-color: #8847ff; }
+.rz-card.style-purple .rz-card-hit { background-color: #8847ff; }
+
+.rz-screen.style-gold .rz-rule { background-color: #e0a24a; }
+.rz-card.style-gold .rz-card-face { border: 1px solid #e0a24a8c; }
+.rz-card.style-gold .rz-card-tint { background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0a24a3d ), to( #e0a24a00 ) ); }
+.rz-card.style-gold .rz-card-icon { wash-color: #e0a24a; }
+.rz-card.style-gold .rz-card-edge { background-color: #e0a24a; }
+.rz-card.style-gold .rz-card-hit { background-color: #e0a24a; }

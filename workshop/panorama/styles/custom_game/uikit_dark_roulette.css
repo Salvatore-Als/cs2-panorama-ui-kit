@@ -30,7 +30,7 @@
 .roulette-dim {
     width: 100%;
     height: 100%;
-    background-color: gradient( radial, 50% 50%, 0% 0%, 80% 80%, from( #040404a7 ), to( #000000c6 ) );
+    background-color: gradient( radial, 50% 50%, 0% 0%, 80% 80%, from( #040404cc ), to( #000000f2 ) );
     opacity: 0;
     transition-property: opacity;
     transition-duration: 0.45s;
@@ -52,7 +52,7 @@
     border-bottom: 1px solid #ffffff14;
     border-left: 1px solid #ffffff14;
     background-color: gradient( linear, 0% 0%, 0% 100%, from( #101010 ), to( #0a0a0a ) );
-    box-shadow: #000000b2 0px 24px 64px 0px;
+    box-shadow: #000000d9 0px 24px 64px 0px;
 
     opacity: 0;
     transform: translateY( 22px );

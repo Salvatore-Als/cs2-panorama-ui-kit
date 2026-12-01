@@ -38,7 +38,7 @@ public sealed partial class DemoPlugin
         MenuEntry.Open("Full HUD preview", _ => ShowcaseFullHudMenu(),
                        "Everything at once; pick where the zone status goes."),
         MenuEntry.Open("Minimap", _ => ShowcaseMinimap(), "Maps, zones, zoom, your arrow, coloured points, tracked players."),
-        MenuEntry.Open("Overlay", _ => ShowcaseOverlay(), "Full-screen effects: frozen, burning, zombie, knocked, other states, custom."),
+        MenuEntry.Open("Overlay", _ => ShowcaseOverlay(), "Full-screen effects: freeze, burn, poison, zombie, hurt, zone... and custom."),
         Demo("Inventory", "css_uikit_demo_inventory", "Item bar at the bottom; each click changes the selection."),
         MenuEntry.Open("Theme", _ => ShowcaseMenu("Theme", "Every demo draws in it", UiStyle.Info,
         [
@@ -207,11 +207,7 @@ public sealed partial class DemoPlugin
 
     private static MenuOptions ShowcaseOverlay() => ShowcaseMenu("Overlay", "One effect at a time, another replaces it", UiStyle.Warn,
     [
-        MenuEntry.Open("Frozen", _ => ShowcaseEffectList("Frozen", e => e.StartsWith("frozen", StringComparison.Ordinal))),
-        MenuEntry.Open("Burning", _ => ShowcaseEffectList("Burning", e => e.StartsWith("burn", StringComparison.Ordinal))),
-        MenuEntry.Open("Zombie and knocked", _ => ShowcaseEffectList("Zombie and knocked",
-            e => e.StartsWith("zombie", StringComparison.Ordinal) || e.StartsWith("knock", StringComparison.Ordinal))),
-        MenuEntry.Open("Other states", _ => ShowcaseEffectList("Other states", e => !char.IsDigit(e[^1]))),
+        MenuEntry.Open("Effects", _ => ShowcaseEffectList("Effects", _ => true)),
         MenuEntry.Open("Custom and checks", _ => ShowcaseMenu("Custom and checks", "Your pictures, and the two plain screens", UiStyle.Warn,
         [
             Demo("debug1 (magenta)", "css_uikit_demo_overlay debug1", "Written in uikit_overlay.css."),
@@ -222,9 +218,9 @@ public sealed partial class DemoPlugin
         ])),
         MenuEntry.Open("Transition", _ => ShowcaseMenu("Transition", "OverlayOptions.Transition", UiStyle.Warn,
         [
-            Demo("Instant, 3 s", "css_uikit_demo_overlay frozen3 3", "On and off at once."),
-            Demo("Fade, 3 s", "css_uikit_demo_overlay frozen3 3 fade", "Fades in, fades out over 0.4 s."),
-            Demo("Fade, until off", "css_uikit_demo_overlay burn5 0 fade", "Then Off below: the fade-out runs on a hide too."),
+            Demo("Instant, 3 s", "css_uikit_demo_overlay freeze 3", "On and off at once."),
+            Demo("Fade, 3 s", "css_uikit_demo_overlay freeze 3 fade", "Fades in, fades out over 0.4 s."),
+            Demo("Fade, until off", "css_uikit_demo_overlay burn 0 fade", "Then Off below: the fade-out runs on a hide too."),
             Demo("Fade, replaced while leaving", "css_uikit_demo_overlay poison 1 fade", "Click again within a second: the new one cancels the exit."),
         ])),
         Demo("Next", "css_uikit_demo_overlay next", "Walks through all the bundled effects."),

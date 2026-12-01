@@ -184,7 +184,9 @@ def gradient(m: re.Match[str]) -> str:
     mid = [f"{c} {float(at) * 100:g}%" for at, c in re.findall(r"color-stop\(\s*([\d.]+)\s*,\s*(#[0-9a-fA-F]+)\s*\)", body)]
     cols = ([stops[0]] + mid + stops[1:]) if len(stops) >= 2 else stops
     if m.group(0).lstrip().startswith("gradient( radial") or re.match(r"gradient\(\s*radial", m.group(0)):
-        return f"radial-gradient(ellipse at center, {', '.join(cols) or '#444'})"
+        pts = re.findall(r"(-?[\d.]+)%\s+(-?[\d.]+)%", body)
+        shape = f"{pts[2][0]}% {pts[2][1]}% at {pts[0][0]}% {pts[0][1]}%" if len(pts) >= 3 else "ellipse at center"
+        return f"radial-gradient({shape}, {', '.join(cols) or '#444'})"
     points = re.findall(r"(-?[\d.]+)%\s+(-?[\d.]+)%", body)
     angle = "to bottom"
     if len(points) >= 2:
@@ -264,7 +266,7 @@ def declaration(prop: str, value: str) -> str:
     if prop == "y":
         return f"position:relative;top:{v}"
     if prop == "transition-property":
-        return "transition-property:" + v.replace("position", "left, top").replace("clip", "-webkit-mask-image")
+        return "transition-property:" + v.replace("position", "left, top").replace("clip", "-webkit-mask-image").replace("blur", "filter")
     if prop == "overflow":
         return {"noclip": "overflow:visible", "clip": "overflow:hidden", "squish": "overflow:hidden",
                 "scroll": "overflow:auto"}.get(v.split()[0], "")
@@ -275,6 +277,11 @@ def declaration(prop: str, value: str) -> str:
         return f"font-family:{family};font-weight:{weight}"
     if prop == "brightness":
         return f"filter:brightness({v})"
+    if prop == "blur":
+        radius = max((float(n) for n in re.findall(r"[\d.]+", v)[:2]), default=0.0)
+        return f"filter:blur({radius:g}px)"
+    if prop == "perspective":
+        return f"perspective:{v}px"
     if prop == "saturation":
         return f"filter:saturate({v})"
     if prop == "ui-scale":
@@ -294,6 +301,10 @@ def declaration(prop: str, value: str) -> str:
                 start, sweep = start + sweep, -sweep
             cone = f"conic-gradient(from {start:g}deg at {cx} {cy}, #000 0deg {sweep:g}deg, transparent {sweep:g}deg)"
             return f"-webkit-mask-image:{cone};mask-image:{cone}"
+        m = re.match(r"rect\(\s*(-?[\d.]+)%\s*,\s*(-?[\d.]+)%\s*,\s*(-?[\d.]+)%\s*,\s*(-?[\d.]+)%\s*\)", v)
+        if m:
+            top, right, bottom, left = (float(g) for g in m.groups())
+            return f"clip-path:inset({top:g}% {100 - right:g}% {100 - bottom:g}% {left:g}%)"
         return ""
     if prop in ("sound", "world-blur", "img-shadow", "opacity-mask", "text-overflow", "tooltip-position"):
         return ""
@@ -499,14 +510,36 @@ stage.addEventListener('click', e => {{
 /* The map's trace, as MinimapChannel draws it: a click on a cell adds a point, right click or the hint erases. */
 const trace = [];
 const cells = document.querySelectorAll('#stage .mm-draw-row').length;
-function segment(i){{
-  const [c, r] = trace[i], [fc, fr] = i ? trace[i - 1] : trace[i];
+/* the curve through the clicks, in quarter cells (MinimapChannel.Smooth) */
+function smooth(){{
+  const out = [], max = cells * 4, at = i => {{ const [c, r] = trace[Math.max(0, Math.min(trace.length - 1, i))]; return [(c + .5) * 4, (r + .5) * 4]; }};
+  const add = (x, y) => {{ const p = [Math.max(0, Math.min(max, Math.round(x))), Math.max(0, Math.min(max, Math.round(y)))];
+    const l = out[out.length - 1]; if (!l || l[0] !== p[0] || l[1] !== p[1]) out.push(p); }};
+  add(...at(0));
+  for (let i = 0; i + 1 < trace.length; i++){{
+    const [x0, y0] = at(i - 1), [x1, y1] = at(i), [x2, y2] = at(i + 1), [x3, y3] = at(i + 2);
+    const steps = Math.max(1, Math.min(6, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 4 / 1.5)));
+    for (let k = 1; k <= steps; k++){{
+      const t = k / steps, t2 = t * t, t3 = t2 * t;
+      const f = (a, b, c, d) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3);
+      add(f(x0, x1, x2, x3), f(y0, y1, y2, y3));
+    }}
+  }}
+  return out;
+}}
+function segment(drawn, i){{
+  const [x, y] = drawn[i], [fx, fy] = i ? drawn[i - 1] : drawn[i];
   const seg = el(`mm_seg_${{i}}`); if (!seg) return;
-  const len = Math.round(Math.hypot(c - fc, r - fr) * 8);
-  const ang = len ? (Math.round(Math.atan2(r - fr, c - fc) * 180 / Math.PI * 2) + 720) % 720 : 0;
-  setGroup(seg, 'gx-', fc); setGroup(el(`mm_seg_${{i}}_y`), 'gy-', fr);
+  const len = Math.round(Math.hypot(x - fx, y - fy) * 8 / 4);
+  const ang = len ? (Math.round(Math.atan2(y - fy, x - fx) * 180 / Math.PI * 2) + 720) % 720 : 0;
+  setGroup(seg, 'gx-', fx); setGroup(el(`mm_seg_${{i}}_y`), 'gy-', fy);
   const bar = el(`mm_seg_${{i}}_bar`); setGroup(bar, 'len-', len); setGroup(bar, 'ang-', ang);
   seg.classList.remove('hidden');
+}}
+function paintTrace(){{
+  const drawn = smooth();
+  stage.querySelectorAll('.mm-seg').forEach(s => s.classList.add('hidden'));
+  drawn.forEach((_, i) => segment(drawn, i));
 }}
 function eraseTrace(){{ trace.length = 0; stage.querySelectorAll('.mm-seg').forEach(s => s.classList.add('hidden')); }}
 if (cells){{
@@ -516,8 +549,9 @@ if (cells){{
     const m = b.id.match(/^mm_cell_(\\d+)_(\\d+)$/); if (!m) return;
     const p = [+m[1], +m[2]], last = trace[trace.length - 1];
     if (last && last[0] === p[0] && last[1] === p[1]) return;
-    if (!el(`mm_seg_${{trace.length}}`)) return;
-    trace.push(p); segment(trace.length - 1);
+    trace.push(p);
+    if (!el(`mm_seg_${{smooth().length - 1}}`)) {{ trace.pop(); return; }}
+    paintTrace();
   }});
   stage.addEventListener('contextmenu', e => {{ e.preventDefault(); eraseTrace(); }});
 }}
@@ -622,6 +656,93 @@ for (const p of DATA.panels){{
   if (pick) pick.onchange = () => {{ node = el(pick.value); syncs.forEach(f => f()); }};
   syncs.forEach(f => f());
   panels.appendChild(d);
+}}
+
+/* The randomizer's roll, as RandomizerChannel plays it: the cells in, "whirl" a little longer on each reel, then "spin"
+   over the landing's dur-N, "done" and "won" as each stops, "done" on the screen after the last. LAND is
+   RandomizerLayout.LandSeconds: 0 is one scroll as long as the roll, no whirl. The winner cell and the durations come
+   from the layout. A card mode (RandomizerOptions.Mode) plays draw() instead: "mode-*" on the screen, the chest's
+   "shake" then "open", each card "in" then "won", spread over the seconds. */
+if (el('rz_screen')){{
+  const screen = el('rz_screen'), WIN = 12, STYLES = ['neutral','info','success','warn','danger','purple','gold'];
+  const reel = p => ({{ root: el(`rz_${{p}}`), strip: el(`rz_${{p}}_strip`), join: el(`rz_${{p}}_join`),
+    cells: [...document.querySelectorAll(`#rz_${{p}}_strip > .rz-cell`)] }});
+  const all = []; for (let p = 0; el(`rz_${{p}}`); p++) all.push(reel(p));
+  const items = all.map(r => r.cells.map(c => [c.querySelector('[data-var]').textContent, current(c.querySelector('.rz-cell-icon'), 'icon-')]));
+  const title = stage.querySelector('[data-var="rz_title"]')?.textContent ?? '';
+  const labels = all.map((_, p) => stage.querySelector(`[data-var="rz_${{p}}_label"]`)?.textContent ?? '');
+  const chest = el('rz_chest'), cards = all.map((_, p) => el(`rz_card_${{p}}`));
+  let pending = [], mode = '', blur = false;
+  const later = (s, f) => pending.push(setTimeout(f, s * 1000));
+  function rest(){{
+    pending.forEach(clearTimeout); pending = [];
+    screen.classList.remove('done'); setText('rz_title', title);
+    for (const r of all){{
+      setGroup(r.strip, 'dur-', null); r.strip.classList.remove('whirl', 'spin'); r.root.classList.remove('done');
+      r.cells.forEach(c => c.classList.remove('won'));
+    }}
+    cards.forEach(c => c?.classList.remove('in', 'won')); chest?.classList.remove('shake', 'open');
+  }}
+  function draw(count, seconds){{
+    cards.forEach((c, p) => {{
+      if (!c) return;
+      c.classList.toggle('hidden', p >= count); if (p >= count) return;
+      const [name, icon] = items[p][Math.floor(Math.random() * items[p].length)], pic = el(`rz_card_${{p}}_icon`);
+      setText(`rz_card_${{p}}_name`, name); setText(`rz_card_${{p}}_label`, labels[p]);
+      setGroup(pic, 'icon-', icon); pic.classList.remove('hidden');
+      setGroup(c, 'style-', STYLES[Math.floor(Math.random() * STYLES.length)]);
+    }});
+    let first = 0.5;
+    if (mode === 'chest'){{
+      later(first, () => chest.classList.add('shake'));
+      later(first + 1.25, () => {{ chest.classList.remove('shake'); chest.classList.add('open'); }});
+      first += 1.5;
+    }}
+    const settle = {{ chest: 0.45, cards: 0.38, cascade: 0.28 }}[mode];
+    const step = Math.min(0.8, Math.max(0.25, (seconds - (first - 0.5)) / count));
+    for (let p = 0; p < count; p++){{
+      later(first + p * step, () => cards[p].classList.add('in'));
+      later(first + p * step + settle, () => cards[p].classList.add('won'));
+    }}
+    later(first + (count - 1) * step + settle + 0.25, () => {{ screen.classList.add('done'); setText('rz_title', 'Pouvoirs verrouillés'); }});
+  }}
+  function roll(count, seconds){{
+    rest();
+    setGroup(screen, 'reels-', count); setGroup(screen, 'mode-', mode || null); screen.classList.toggle('blur', blur && !mode);
+    if (mode) return draw(count, seconds);
+    all.forEach((r, p) => {{
+      r.root.classList.toggle('hidden', p >= count); if (r.join) r.join.classList.toggle('hidden', p >= count);
+      const pool = [...new Map(items[p].map(i => [i[0], i])).values()].sort(() => Math.random() - .5);
+      r.cells.forEach((c, n) => {{ const [name, icon] = pool[n % pool.length];
+        c.querySelector('[data-var]').textContent = name; setGroup(c.querySelector('.rz-cell-icon'), 'icon-', icon); }});
+      setGroup(r.cells[WIN], 'style-', STYLES[Math.floor(Math.random() * STYLES.length)]);
+    }});
+    let last = 0;
+    all.slice(0, count).forEach((r, p) => {{
+      const tenths = Math.min(120, Math.round(seconds * 10) + 5 * p), stop = 0.5 + tenths / 10 + 0.1; last = stop;
+      const whirl = land > 0 && tenths / 10 - land >= 0.25 ? tenths / 10 - land : 0;
+      later(0.45, () => setGroup(r.strip, 'dur-', tenths - Math.round(whirl * 10)));
+      later(0.5, () => r.strip.classList.add(whirl > 0 ? 'whirl' : 'spin'));
+      if (whirl > 0) later(0.5 + whirl, () => {{ r.strip.classList.remove('whirl'); r.strip.classList.add('spin'); }});
+      later(stop, () => {{ r.root.classList.add('done'); r.cells[WIN].classList.add('won'); }});
+    }});
+    later(last, () => {{ screen.classList.add('done'); setText('rz_title', 'Pouvoirs verrouillés'); }});
+  }}
+  const h = document.createElement('h3'); h.textContent = 'Tirage'; el('texts').previousElementSibling.before(h);
+  const box = document.createElement('div'); box.className = 'tools'; h.after(box);
+  let count = 2, seconds = 4, land = 2;
+  const button = (text, f) => {{ const b = document.createElement('button'); b.textContent = text; b.onclick = () => f(b); box.appendChild(b); return b; }};
+  button('▶ Lancer', () => roll(count, seconds));
+  const pickers = [1, 2, 3, 4, 5, 6, 7, 8].map(n => button(String(n), () => {{ count = n; pickers.forEach((b, i) => b.classList.toggle('on', i + 1 === n)); roll(count, seconds); }}));
+  pickers[1].classList.add('on');
+  const speeds = [['Rapide', 2], ['Normal', 4], ['Lent', 7]].map(([t, v]) => button(t, () => {{ seconds = v; speeds.forEach((b, i) => b.classList.toggle('on', i === [2, 4, 7].indexOf(v))); roll(count, seconds); }}));
+  speeds[1].classList.add('on');
+  const kinds = [['Boîte à items', 2], ['Défilement', 0]].map(([t, v]) => button(t, () => {{ land = v; kinds.forEach((b, i) => b.classList.toggle('on', i === [2, 0].indexOf(v))); roll(count, seconds); }}));
+  kinds[0].classList.add('on');
+  const modes = [['Rouleaux', ''], ['Coffre', 'chest'], ['Cartes', 'cards'], ['Cascade', 'cascade']].map(([t, v]) => button(t, () => {{ mode = v; modes.forEach((b, i) => b.classList.toggle('on', ['', 'chest', 'cards', 'cascade'][i] === v)); roll(count, seconds); }}));
+  modes[0].classList.add('on');
+  button('Flou', b => {{ blur = !blur; b.classList.toggle('on', blur); roll(count, seconds); }});
+  button('Repos', rest);
 }}
 
 </script></body></html>
@@ -733,7 +854,7 @@ PRESETS: dict[str, list[list]] = {
                 ["mm_mark_3", ["x-150", "kind-npc-boss"], ["hidden"]], ["mm_mark_3_y", ["y-200"], []],
                 ["mm_zone_next", ["x-420"], ["hidden"]], ["mm_zone_next_y", ["y-360"], []], ["mm_zone_next_ring", ["r-200"], []],
                 ["mm_zone_cur", ["x-400"], ["hidden"]], ["mm_zone_cur_y", ["y-380"], []], ["mm_zone_cur_ring", ["r-330"], []]],
-    "overlay": [["ov_fx", ["fx-frozen3"], []]],
+    "overlay": [["ov_fx", ["fx-freeze"], []]],
     # Power pictures (last in uikit_icons.css, so they win over the cycled ones), a bar only on the cooldown.
     "hint": [*[[f"h_{p}_{n}_icon", [f"icon-{name}"], []] for p in ("l", "r") for n, name in enumerate(["teleport", "fist", "rewind"])],
              *[[f"h_{p}_{n}", [style], []] for p in ("l", "r") for n, style in enumerate(["style-success", "style-warn", "style-info"])],

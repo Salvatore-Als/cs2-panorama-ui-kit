@@ -320,7 +320,7 @@
     width: 100%;
     height: 200%;
     opacity: 0;
-    background-color: gradient( linear, 0% 0%, 0% 100%, from( #ffffff22 ), color-stop( 0.08, #00000070 ), color-stop( 0.13, #ffffff55 ), color-stop( 0.2, #00000044 ), color-stop( 0.31, #ffffff33 ), color-stop( 0.37, #0000008b ), color-stop( 0.45, #ffffff44 ), color-stop( 0.52, #00000066 ), color-stop( 0.6, #ffffff22 ), color-stop( 0.66, #0000007d ), color-stop( 0.74, #ffffff55 ), color-stop( 0.83, #00000055 ), color-stop( 0.9, #ffffff33 ), to( #00000077 ));
+    background-color: gradient( linear, 0% 0%, 0% 100%, from( #ffffff22 ), color-stop( 0.08, #00000088 ), color-stop( 0.13, #ffffff55 ), color-stop( 0.2, #00000044 ), color-stop( 0.31, #ffffff33 ), color-stop( 0.37, #000000aa ), color-stop( 0.45, #ffffff44 ), color-stop( 0.52, #00000066 ), color-stop( 0.6, #ffffff22 ), color-stop( 0.66, #00000099 ), color-stop( 0.74, #ffffff55 ), color-stop( 0.83, #00000055 ), color-stop( 0.9, #ffffff33 ), to( #00000077 ));
 }
 
 .comms.static .comms-noise {

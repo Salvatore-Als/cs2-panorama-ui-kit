@@ -51,6 +51,26 @@
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/energy_drink.vsvg" );
 }
 
+.uikit-icon.icon-medical_cross {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/medical_cross.vsvg" );
+}
+
+.uikit-icon.icon-heartbeat {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/heartbeat.vsvg" );
+}
+
+.uikit-icon.icon-thermometer {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/thermometer.vsvg" );
+}
+
+.uikit-icon.icon-blood_bag {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/blood_bag.vsvg" );
+}
+
+.uikit-icon.icon-vial {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/vial.vsvg" );
+}
+
 .uikit-icon.icon-pistol {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/pistol.vsvg" );
 }
@@ -123,6 +143,74 @@
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/bat.vsvg" );
 }
 
+.uikit-icon.icon-sword {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/sword.vsvg" );
+}
+
+.uikit-icon.icon-katana {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/katana.vsvg" );
+}
+
+.uikit-icon.icon-dagger {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/dagger.vsvg" );
+}
+
+.uikit-icon.icon-spear {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/spear.vsvg" );
+}
+
+.uikit-icon.icon-hammer {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/hammer.vsvg" );
+}
+
+.uikit-icon.icon-shovel {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/shovel.vsvg" );
+}
+
+.uikit-icon.icon-pickaxe {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pickaxe.vsvg" );
+}
+
+.uikit-icon.icon-crowbar {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/crowbar.vsvg" );
+}
+
+.uikit-icon.icon-shuriken {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/shuriken.vsvg" );
+}
+
+.uikit-icon.icon-grenade_launcher {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/grenade_launcher.vsvg" );
+}
+
+.uikit-icon.icon-mace {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/mace.vsvg" );
+}
+
+.uikit-icon.icon-trident {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/trident.vsvg" );
+}
+
+.uikit-icon.icon-scythe {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/scythe.vsvg" );
+}
+
+.uikit-icon.icon-boomerang {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/boomerang.vsvg" );
+}
+
+.uikit-icon.icon-slingshot {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/slingshot.vsvg" );
+}
+
+.uikit-icon.icon-nunchaku {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/nunchaku.vsvg" );
+}
+
+.uikit-icon.icon-minigun {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/minigun.vsvg" );
+}
+
 .uikit-icon.icon-ammo {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/ammo.vsvg" );
 }
@@ -181,6 +269,14 @@
 
 .uikit-icon.icon-claymore {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/claymore.vsvg" );
+}
+
+.uikit-icon.icon-dynamite {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/dynamite.vsvg" );
+}
+
+.uikit-icon.icon-bear_trap {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bear_trap.vsvg" );
 }
 
 .uikit-icon.icon-armor {
@@ -283,6 +379,86 @@
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/campfire.vsvg" );
 }
 
+.uikit-icon.icon-boots {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/boots.vsvg" );
+}
+
+.uikit-icon.icon-headset {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/headset.vsvg" );
+}
+
+.uikit-icon.icon-watch {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/watch.vsvg" );
+}
+
+.uikit-icon.icon-phone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/phone.vsvg" );
+}
+
+.uikit-icon.icon-laptop {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/laptop.vsvg" );
+}
+
+.uikit-icon.icon-camera {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/camera.vsvg" );
+}
+
+.uikit-icon.icon-drone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/drone.vsvg" );
+}
+
+.uikit-icon.icon-handcuffs {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/handcuffs.vsvg" );
+}
+
+.uikit-icon.icon-padlock {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/padlock.vsvg" );
+}
+
+.uikit-icon.icon-ladder {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ladder.vsvg" );
+}
+
+.uikit-icon.icon-briefcase {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/briefcase.vsvg" );
+}
+
+.uikit-icon.icon-torch {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/torch.vsvg" );
+}
+
+.uikit-icon.icon-megaphone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/megaphone.vsvg" );
+}
+
+.uikit-icon.icon-whistle {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/whistle.vsvg" );
+}
+
+.uikit-icon.icon-anchor {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/anchor.vsvg" );
+}
+
+.uikit-icon.icon-chain {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/chain.vsvg" );
+}
+
+.uikit-icon.icon-screwdriver {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/screwdriver.vsvg" );
+}
+
+.uikit-icon.icon-saw {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/saw.vsvg" );
+}
+
+.uikit-icon.icon-pliers {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pliers.vsvg" );
+}
+
+.uikit-icon.icon-barrel {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/barrel.vsvg" );
+}
+
 .uikit-icon.icon-food {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/food.vsvg" );
 }
@@ -317,6 +493,58 @@
 
 .uikit-icon.icon-matches {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/matches.vsvg" );
+}
+
+.uikit-icon.icon-fish {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/fish.vsvg" );
+}
+
+.uikit-icon.icon-bread {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bread.vsvg" );
+}
+
+.uikit-icon.icon-mushroom {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/mushroom.vsvg" );
+}
+
+.uikit-icon.icon-egg {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/egg.vsvg" );
+}
+
+.uikit-icon.icon-carrot {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/carrot.vsvg" );
+}
+
+.uikit-icon.icon-bone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bone.vsvg" );
+}
+
+.uikit-icon.icon-wood {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/wood.vsvg" );
+}
+
+.uikit-icon.icon-cheese {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/cheese.vsvg" );
+}
+
+.uikit-icon.icon-pot {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pot.vsvg" );
+}
+
+.uikit-icon.icon-fishing_rod {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/fishing_rod.vsvg" );
+}
+
+.uikit-icon.icon-banana {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/banana.vsvg" );
+}
+
+.uikit-icon.icon-pizza {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pizza.vsvg" );
+}
+
+.uikit-icon.icon-burger {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/burger.vsvg" );
 }
 
 .uikit-icon.icon-coin {
@@ -359,6 +587,94 @@
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/heart.vsvg" );
 }
 
+.uikit-icon.icon-star {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/star.vsvg" );
+}
+
+.uikit-icon.icon-crown {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/crown.vsvg" );
+}
+
+.uikit-icon.icon-flag {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/flag.vsvg" );
+}
+
+.uikit-icon.icon-bomb {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bomb.vsvg" );
+}
+
+.uikit-icon.icon-bell {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bell.vsvg" );
+}
+
+.uikit-icon.icon-gift {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/gift.vsvg" );
+}
+
+.uikit-icon.icon-dice {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/dice.vsvg" );
+}
+
+.uikit-icon.icon-book {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/book.vsvg" );
+}
+
+.uikit-icon.icon-cog {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/cog.vsvg" );
+}
+
+.uikit-icon.icon-potion {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/potion.vsvg" );
+}
+
+.uikit-icon.icon-medal {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/medal.vsvg" );
+}
+
+.uikit-icon.icon-dog_tag {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/dog_tag.vsvg" );
+}
+
+.uikit-icon.icon-clock {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/clock.vsvg" );
+}
+
+.uikit-icon.icon-envelope {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/envelope.vsvg" );
+}
+
+.uikit-icon.icon-ticket {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ticket.vsvg" );
+}
+
+.uikit-icon.icon-lightbulb {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/lightbulb.vsvg" );
+}
+
+.uikit-icon.icon-music_note {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/music_note.vsvg" );
+}
+
+.uikit-icon.icon-target {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/target.vsvg" );
+}
+
+.uikit-icon.icon-rocket {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/rocket.vsvg" );
+}
+
+.uikit-icon.icon-paw {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/paw.vsvg" );
+}
+
+.uikit-icon.icon-footprints {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/footprints.vsvg" );
+}
+
+.uikit-icon.icon-chest {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/chest.vsvg" );
+}
+
 .uikit-icon.icon-fist {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/fist.vsvg" );
 }
@@ -381,6 +697,90 @@
 
 .uikit-icon.icon-hourglass {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/hourglass.vsvg" );
+}
+
+.uikit-icon.icon-wings {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/wings.vsvg" );
+}
+
+.uikit-icon.icon-jump {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/jump.vsvg" );
+}
+
+.uikit-icon.icon-clone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/clone.vsvg" );
+}
+
+.uikit-icon.icon-eye_closed {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/eye_closed.vsvg" );
+}
+
+.uikit-icon.icon-snail {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/snail.vsvg" );
+}
+
+.uikit-icon.icon-stun {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/stun.vsvg" );
+}
+
+.uikit-icon.icon-fire {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/fire.vsvg" );
+}
+
+.uikit-icon.icon-snowflake {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/snowflake.vsvg" );
+}
+
+.uikit-icon.icon-drop {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/drop.vsvg" );
+}
+
+.uikit-icon.icon-sun {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/sun.vsvg" );
+}
+
+.uikit-icon.icon-moon {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/moon.vsvg" );
+}
+
+.uikit-icon.icon-leaf {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/leaf.vsvg" );
+}
+
+.uikit-icon.icon-wind {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/wind.vsvg" );
+}
+
+.uikit-icon.icon-magnet {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/magnet.vsvg" );
+}
+
+.uikit-icon.icon-explosion {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/explosion.vsvg" );
+}
+
+.uikit-icon.icon-vortex {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/vortex.vsvg" );
+}
+
+.uikit-icon.icon-cloud {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/cloud.vsvg" );
+}
+
+.uikit-icon.icon-rain {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/rain.vsvg" );
+}
+
+.uikit-icon.icon-wave {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/wave.vsvg" );
+}
+
+.uikit-icon.icon-tree {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/tree.vsvg" );
+}
+
+.uikit-icon.icon-mountain {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/mountain.vsvg" );
 }
 
 .uikit-icon.icon-web {

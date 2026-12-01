@@ -9,7 +9,7 @@
     432px viewport that clips it: 90 degrees either side of the caret. A tick in every cell, a three-digit number
     every 15 degrees, a letter every 45. The kit writes the heading as ONE class, hd-N = heading 2.5*N-90 (N of
     0..216), which slides the strip with a transform; it keeps the heading unwrapped near the last one, so turning
-    past north moves the strip on instead of back. Under the caret, the heading boxed (cp_deg, "247"); beside the
+    past north moves the strip on instead of back. Under the caret, a marker and the heading (cp_deg, "247"); beside the
     ruler, its 16-point direction (cp_dir, "WSW").
 
     Pins (#cp_pin_<n>) sit in their own layer over the viewport, not on the strip: rel-N puts one 2.5*N-90 degrees
@@ -56,7 +56,7 @@
 /* Centred on the right edge: a transform, not a margin, so it does not depend on the screen height. */
 .compass.at-right { horizontal-align: right; vertical-align: center; margin-top: 0px; margin-right: 16px; transform: translateY( -60px ); }
 
-/* Frame: the viewport, the pin layer over it, the caret and the heading box, stacked (no flow). */
+/* Frame: the viewport, the pin layer over it, the caret and the heading, stacked (no flow). */
 .compass-frame {
     width: 432px;
     height: 58px;
@@ -163,19 +163,22 @@
     background-color: gradient( linear, 0% 0%, 100% 0%, from( #12171e00 ), to( #12171eff ) );
 }
 
-/* Caret: a line down the ruler, from the accent at the top to nothing at the box. */
+/* Caret: a line down the ruler, from nothing at the top to the accent at the marker. */
 .compass-caret {
     width: 2px;
     height: 38px;
     horizontal-align: center;
-    background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0a24aff ), to( #e0a24a00 ) );
+    background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0a24a00 ), to( #e0a24aff ) );
 }
 
-/* Heading: boxed under the caret, its point (a square on its corner) up into the ruler ----------- */
+/*
+    Heading: no box. A small marker in the accent (a square on its corner) on the bottom edge of the ruler, the
+    number under it in the ink, with a hard shadow so it reads on any map.
+*/
 
 .compass-head {
     width: 48px;
-    height: 22px;
+    height: 23px;
     horizontal-align: center;
     y: 35px;
     overflow: noclip;
@@ -185,39 +188,38 @@
     width: 7px;
     height: 7px;
     horizontal-align: center;
-    y: -1px;
+    y: 0px;
     transform: rotateZ( 45deg );
-    background-color: #f2f4f7;
+    background-color: #e0a24a;
+    box-shadow: #000000b3 0px 1px 3px 0px;
 }
 
 .compass-head-box {
     width: 48px;
-    height: 18px;
-    y: 4px;
-    border-radius: 2px;
-    background-color: #f2f4f7;
-    box-shadow: #00000080 0px 2px 6px 0px;
+    height: 16px;
+    y: 8px;
 }
 
 .compass-deg {
     horizontal-align: center;
     vertical-align: center;
     font-family: Stratum2 Bold;
-    font-size: 14px;
-    letter-spacing: 1px;
-    color: #12171e;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0px 1px 3px 2.5 #000000;
 }
 
 /* Direction, beside the ruler, where the degrees used to be: writing it never touches the strip. */
 .compass-dir {
     width: 44px;
-    margin: 10px 0px 0px 8px;
+    margin: 9px 0px 0px 8px;
     vertical-align: top;
     font-family: Stratum2 Bold;
-    font-size: 14px;
+    font-size: 16px;
     letter-spacing: 1px;
-    color: #f2f4f7;
-    text-shadow: 0px 1px 2px 1.0 #000000cc;
+    color: #ffffff;
+    text-shadow: 0px 1px 3px 2.5 #000000;
 }
 
 /* Pins ---------------------------------------------------------------------- */
@@ -620,31 +622,38 @@
 
 /* Styles (UiStyle) on cp_bar: the accent, north and the caret. neutral is gold, the ruler's own. ---- */
 
-.compass.style-neutral .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0a24aff ), to( #e0a24a00 ) ); }
+.compass.style-neutral .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0a24a00 ), to( #e0a24aff ) ); }
+.compass.style-neutral .compass-head-notch { background-color: #e0a24a; }
 .compass.style-neutral .compass-north .compass-letter { color: #e0a24a; }
 .compass.style-neutral .compass-north .compass-tick { background-color: #e0a24a; }
 
-.compass.style-info .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #56a0ddff ), to( #56a0dd00 ) ); }
+.compass.style-info .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #56a0dd00 ), to( #56a0ddff ) ); }
+.compass.style-info .compass-head-notch { background-color: #56a0dd; }
 .compass.style-info .compass-north .compass-letter { color: #56a0dd; }
 .compass.style-info .compass-north .compass-tick { background-color: #56a0dd; }
 
-.compass.style-success .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #9ccf4fff ), to( #9ccf4f00 ) ); }
+.compass.style-success .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #9ccf4f00 ), to( #9ccf4fff ) ); }
+.compass.style-success .compass-head-notch { background-color: #9ccf4f; }
 .compass.style-success .compass-north .compass-letter { color: #9ccf4f; }
 .compass.style-success .compass-north .compass-tick { background-color: #9ccf4f; }
 
-.compass.style-warn .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #f0a531ff ), to( #f0a53100 ) ); }
+.compass.style-warn .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #f0a53100 ), to( #f0a531ff ) ); }
+.compass.style-warn .compass-head-notch { background-color: #f0a531; }
 .compass.style-warn .compass-north .compass-letter { color: #f0a531; }
 .compass.style-warn .compass-north .compass-tick { background-color: #f0a531; }
 
-.compass.style-danger .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0432fff ), to( #e0432f00 ) ); }
+.compass.style-danger .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0432f00 ), to( #e0432fff ) ); }
+.compass.style-danger .compass-head-notch { background-color: #e0432f; }
 .compass.style-danger .compass-north .compass-letter { color: #e0432f; }
 .compass.style-danger .compass-north .compass-tick { background-color: #e0432f; }
 
-.compass.style-purple .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #8847ffff ), to( #8847ff00 ) ); }
+.compass.style-purple .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #8847ff00 ), to( #8847ffff ) ); }
+.compass.style-purple .compass-head-notch { background-color: #8847ff; }
 .compass.style-purple .compass-north .compass-letter { color: #8847ff; }
 .compass.style-purple .compass-north .compass-tick { background-color: #8847ff; }
 
-.compass.style-gold .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0a24aff ), to( #e0a24a00 ) ); }
+.compass.style-gold .compass-caret { background-color: gradient( linear, 0% 0%, 0% 100%, from( #e0a24a00 ), to( #e0a24aff ) ); }
+.compass.style-gold .compass-head-notch { background-color: #e0a24a; }
 .compass.style-gold .compass-north .compass-letter { color: #e0a24a; }
 .compass.style-gold .compass-north .compass-tick { background-color: #e0a24a; }
 

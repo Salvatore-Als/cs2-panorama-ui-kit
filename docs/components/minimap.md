@@ -307,5 +307,8 @@ kit.Minimap.TrackPlayers(BigMap, alive, new MinimapTrackList { Clickable = true 
 
 `click.Mark` is the marker as drawn; `click.Player` is the player it follows (`MinimapTrack.Clickable`,
 `MinimapTrackList.Clickable`), when it follows one. Each marker's box is a button, `mm_mark_<n>_btn`; `click` on
-`mm_mark_<n>` turns it on. Freehand drawing is not possible: the layout only reports clicks on buttons, never the
-mouse position.
+`mm_mark_<n>` turns it on.
+
+With `MinimapOptions.Draw`, each click on the map adds a point to the player's trace, and the trace is a smooth curve
+through every point (a Catmull-Rom spline): a few clicks make a round arc, a straight line stays straight. Drawing by
+dragging is not possible: the layout only reports clicks on buttons, never a held button or the mouse position.

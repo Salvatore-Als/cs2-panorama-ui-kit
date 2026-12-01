@@ -463,8 +463,8 @@ Placeholders: `{m}` = each of `marks`, `{c}` = each of `draw`, `{r}` = each of `
 | `id="mm_mark_{m}_label"` | panel | no | `empty` | Label of the marker, `empty` when blank. |
 | `id="mm_draw"` | panel | no | click | The drawing layer over the map, under the markers: the cell grid and the trace. Shown by `draw` on mm_frame. |
 | `id="mm_cell_{c}_{r}"` | button | no | click | A drawing cell, column c, row r: a click adds a point to the trace. |
-| `id="mm_seg_{s}"` | panel | no | `hidden`, `gx-*` | Trace segment s, X axis: `gx-N` puts its start on column N's centre. Author it `hidden`. |
-| `id="mm_seg_{s}_y"` | panel | no | `gy-*` | Y axis of the segment: `gy-N`, row N's centre. |
+| `id="mm_seg_{s}"` | panel | no | `hidden`, `gx-*` | Trace segment s, X axis: `gx-N` puts its start N quarter cells from the left (column c's centre is `gx-(4c+2)`). Author it `hidden`. |
+| `id="mm_seg_{s}_y"` | panel | no | `gy-*` | Y axis of the segment: `gy-N`, N quarter cells from the top. |
 | `id="mm_seg_{s}_bar"` | panel | no | `len-*`, `ang-*` | The segment's line: `len-N` its length in eighths of a cell, `ang-N` its angle in half degrees clockwise from east. A dot is len-0. |
 | `id="mm_draw_hint"` | panel | no | click | The hint under the map: the keys that draw and erase. Shown by `draw` on mm_frame. |
 | `id="mm_draw_clear"` | button | no | click | The hint's erase part, a button: a click erases the trace. |
@@ -562,7 +562,7 @@ Stylesheet should define: `.hidden`, `.timed`, `.up`, `.run`, `.step-0`, `.step-
 
 ## randomizer
 
-Up to eight reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for, one after the other. The reels narrow as there are more of them. The result comes back in a callback.
+Up to eight reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for, one after the other. The reels narrow as there are more of them. Three draw modes show the picks as cards instead: out of a chest, turned over, or dropped in. The result comes back in a callback.
 
 C#: `RandomizerLayout / IRandomizerService`
 
@@ -578,19 +578,25 @@ Placeholders: `{p}` = each of `reels`, `{n}` = each of `cells`.
 
 | Element | Kind | Required | Kit writes | Meaning |
 |---|---|---|---|---|
-| `id="rz_screen"` | panel | yes | `show`, `done`, `reels-*`, `style-*` | The whole thing. `show` brings it in, `done` once every reel has stopped. `reels-N` is how many reels are used: the stylesheet sizes them from it. |
+| `id="rz_screen"` | panel | yes | `show`, `done`, `blur`, `reels-*`, `style-*`, `mode-*` | The whole thing. `show` brings it in, `done` once every reel has stopped. `reels-N` is how many reels are used: the stylesheet sizes them from it. `blur` blurs a strip while it whirls. `mode-chest`, `mode-cards`, `mode-cascade` swap the reels for the cards (RandomizerOptions.Mode). |
 | `id="rz_kicker"` | panel | no | `empty` | Label above the title, `empty` when blank. |
 | `id="rz_title"` | panel | no | `empty` | Label of the title: RandomizerOptions.Title while rolling, ResultTitle once done. |
 | `id="rz_{p}"` | panel | yes | `hidden`, `done` | One reel, left to right. `hidden` when unused, `done` once its strip has stopped. |
 | `id="rz_{p}_join"` | panel | no | `hidden` | The + before the reel (none before rz_0). `hidden` with the reel. |
 | `id="rz_{p}_label"` | panel | no | `empty` | Caption over the reel, `empty` when blank. |
-| `id="rz_{p}_strip"` | panel | yes | `spin`, `dur-*` | The strip. `spin` moves it onto cell `winner` in one transition of `dur-N` (N tenths of a second). |
+| `id="rz_{p}_strip"` | panel | yes | `whirl`, `spin`, `dur-*` | The strip. `whirl` loops it fast while it is on; `spin` then moves it onto cell `winner` in one transition of `dur-N` (N tenths of a second). |
 | `id="rz_{p}_cell_{n}"` | panel | yes | `style-*`, `won` | One cell. `won` on the winner cell once the reel is done. |
 | `id="rz_{p}_cell_{n}_icon"` | panel | no | `hidden`, `icon-*` | Cell picture, `icon-<name>`. `hidden` without one. |
+| `id="rz_card_{p}"` | panel | no | `hidden`, `in`, `won`, `style-*` | One card of a draw mode, left to right. `hidden` when unused, `in` brings it in the way the mode does, `won` locks it. |
+| `id="rz_card_{p}_icon"` | panel | no | `hidden`, `icon-*` | Card picture, `icon-<name>`. `hidden` without one. |
+| `id="rz_card_{p}_label"` | panel | no | `empty` | Line over the picture, `empty` when blank. |
+| `id="rz_chest"` | panel | no | `shake`, `open` | The chest of `mode-chest`: `shake` while it builds up, then `open`. |
 | `text="{s:rz_kicker}"` | Label text | no | string | RandomizerOptions.Kicker |
 | `text="{s:rz_title}"` | Label text | no | string | RandomizerOptions.Title, then ResultTitle |
 | `text="{s:rz_{p}_label}"` | Label text | no | string | RandomizerReel.Label |
 | `text="{s:rz_{p}_cell_{n}_name}"` | Label text | yes | string | RandomizerItem.Name |
+| `text="{s:rz_card_{p}_label}"` | Label text | no | string | RandomizerReel.Label |
+| `text="{s:rz_card_{p}_name}"` | Label text | no | string | RandomizerItem.Name of the reel's target |
 | `text="{s:rz_<key>}"` | Label text | no | string | RandomizerOptions.Texts[key] |
 
 Stylesheet should define: `.show`, `.done`, `.spin`, `.won`, `.hidden`, `.dur-20`, `.dur-40`, `.reels-2`, `.reels-8`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`.

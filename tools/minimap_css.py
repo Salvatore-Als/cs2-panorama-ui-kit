@@ -200,6 +200,8 @@ TRACE = 5
 """Thickness of a trace segment, px."""
 
 
+POSITION_STEPS = 4
+"""gx-N / gy-N: N quarter cells (MinimapChannel.PositionSteps): the smoothed trace's points fall between cell centres."""
 LENGTH_STEPS = 8
 """len-N: N eighths of a cell (MinimapChannel.LengthSteps)."""
 ANGLE_STEPS = 2
@@ -207,7 +209,7 @@ ANGLE_STEPS = 2
 
 
 def drawing(g: Geometry) -> list[str]:
-    """The drawing grid and the trace: cells, gx-N / gy-N on a cell's centre, len-N and ang-N a segment's length and angle."""
+    """The drawing grid and the trace: cells, gx-N / gy-N a segment's start in quarter cells, len-N and ang-N its length and angle."""
     if not g.draw:
         return []
     import math
@@ -216,7 +218,7 @@ def drawing(g: Geometry) -> list[str]:
     longest = math.ceil(math.hypot(g.draw - 1, g.draw - 1) * LENGTH_STEPS)
     out = [
         "",
-        f"/* Drawing: {g.draw} x {g.draw} cells of {cell:g}px; a segment starts on a cell's centre, len-N (N/{LENGTH_STEPS} cell) and ang-N (N/{ANGLE_STEPS} deg) draw it. */",
+        f"/* Drawing: {g.draw} x {g.draw} cells of {cell:g}px; a segment starts at gx-N / gy-N (N/{POSITION_STEPS} cell), len-N (N/{LENGTH_STEPS} cell) and ang-N (N/{ANGLE_STEPS} deg) draw it. */",
         ".mm-draw, .mm-seg, .mm-seg-y {",
         f"    width: {g.map}px;",
         f"    height: {g.map}px;",
@@ -225,8 +227,9 @@ def drawing(g: Geometry) -> list[str]:
         f".mm-cell {{ width: {cell:g}px; height: {cell:g}px; }}",
         f".mm-seg-bar {{ width: {TRACE}px; height: {TRACE}px; x: {-half:g}px; y: {-half:g}px; border-radius: {half:g}px; transform-origin: {half:g}px {half:g}px; }}",
     ]
-    out += [f".mm-seg.gx-{n} {{ x: {round((n + 0.5) * cell)}px; }}" for n in range(g.draw)]
-    out += [f".mm-seg-y.gy-{n} {{ y: {round((n + 0.5) * cell)}px; }}" for n in range(g.draw)]
+    steps = g.draw * POSITION_STEPS
+    out += [f".mm-seg.gx-{n} {{ x: {round(n / POSITION_STEPS * cell)}px; }}" for n in range(steps + 1)]
+    out += [f".mm-seg-y.gy-{n} {{ y: {round(n / POSITION_STEPS * cell)}px; }}" for n in range(steps + 1)]
     out += [f".mm-seg-bar.len-{n} {{ width: {round(n / LENGTH_STEPS * cell + TRACE)}px; }}" for n in range(longest + 1)]
     out += [f".mm-seg-bar.ang-{n} {{ transform: rotateZ( {n / ANGLE_STEPS:g}deg ); }}" for n in range(360 * ANGLE_STEPS)]
     return out

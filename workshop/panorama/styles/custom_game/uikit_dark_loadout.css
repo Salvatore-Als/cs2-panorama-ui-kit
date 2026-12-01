@@ -47,7 +47,7 @@
     letter-spacing: 3px;
     text-transform: uppercase;
     color: #a3a3a3;
-    text-shadow: 0px 1px 3px 1.2 #000000a7;
+    text-shadow: 0px 1px 3px 1.2 #000000cc;
 }
 
 .loadout-title {
@@ -58,7 +58,7 @@
     letter-spacing: 3px;
     text-transform: uppercase;
     color: #f4f4f4;
-    text-shadow: 0px 1px 4px 1.4 #000000b2;
+    text-shadow: 0px 1px 4px 1.4 #000000d9;
 }
 
 /* Entry -------------------------------------------------------------------- */
@@ -74,7 +74,7 @@
     flow-children: right;
     border-radius: 3px;
     border: 1px solid #ffffff14;
-    background-color: #0d0d0dc1;
+    background-color: #0d0d0deb;
     box-shadow: #00000080 0px 6px 18px 0px;
 }
 
@@ -89,7 +89,7 @@
     margin: 10px 0px 10px 10px;
     flow-children: down;
     border-radius: 2px;
-    background-color: #080808bd;
+    background-color: #080808e6;
     box-shadow: inset #000000 0px 0px 14px 0px;
 }
 
@@ -146,7 +146,7 @@
     font-family: Stratum2 Bold;
     font-size: 28px;
     color: #f4f4f4;
-    text-shadow: 0px 1px 3px 1.2 #00000093;
+    text-shadow: 0px 1px 3px 1.2 #000000b3;
     white-space: nowrap;
     text-overflow: shrink min( 16px ) ellipsis;
 }
@@ -212,7 +212,7 @@
 .loadout-screen.wide .loadout-entry-kicker,
 .loadout-screen.wide .loadout-desc,
 .loadout-screen.wide .loadout-fact {
-    text-shadow: 0px 1px 3px 1.4 #000000bd;
+    text-shadow: 0px 1px 3px 1.4 #000000e6;
 }
 
 .loadout-screen.wide .loadout-entry-title { font-size: 32px; }
@@ -221,7 +221,7 @@
     width: 190px;
     padding: 6px 14px 5px 14px;
     font-size: 14px;
-    background-color: #0d0d0db2;
+    background-color: #0d0d0dd9;
 }
 
 .loadout-screen.wide .loadout-join {
@@ -245,8 +245,8 @@
     padding-top: 4px;
     border-radius: 50%;
     border: 1px solid #ffffff2e;
-    background-color: #0d0d0dc6;
-    box-shadow: #00000088 0px 4px 12px 0px;
+    background-color: #0d0d0df2;
+    box-shadow: #000000a6 0px 4px 12px 0px;
     font-family: Stratum2 Bold;
     font-size: 22px;
     text-align: center;

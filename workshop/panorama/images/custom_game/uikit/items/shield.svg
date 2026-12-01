@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-	<path fill="#ffffff" fill-rule="evenodd" d="M6 5 L58 5 L58 30 Q58 50 32 61 Q6 50 6 30 Z M32 14 L35.82 23.74 L46.27 24.36 L38.18 31.01 L40.82 41.14 L32 35.5 L23.18 41.14 L25.82 31.01 L17.73 24.36 L28.18 23.74 Z" />
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="64px" height="64px" viewBox="0 0 64 64">
+<path fill="#FFFFFF" d="M30 61 C14 53.67 6 43.33 6 30 L6 4 L30 4 Z"/>
+<path fill="#FFFFFF" d="M34 4 L58 4 L58 30 C58 43.33 50 53.67 34 61 Z"/>
 </svg>

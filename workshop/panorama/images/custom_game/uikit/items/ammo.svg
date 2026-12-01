@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-	<path fill="#ffffff" fill-rule="evenodd" d="M12 28 L12 22 Q12 12 17 9 Q22 12 22 22 L22 28 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M12 31 L22 31 L22 51 L12 51 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M11 53 L23 53 L23 57 L11 57 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M27 28 L27 22 Q27 12 32 9 Q37 12 37 22 L37 28 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M27 31 L37 31 L37 51 L27 51 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M26 53 L38 53 L38 57 L26 57 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M42 28 L42 22 Q42 12 47 9 Q52 12 52 22 L52 28 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M42 31 L52 31 L52 51 L42 51 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M41 53 L53 53 L53 57 L41 57 Z" />
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="64px" height="64px" viewBox="0 0 64 64">
+<path fill="#FFFFFF" d="M10 27 L10 22 C10 15.33 11.67 10.33 15 7 C18.33 10.33 20 15.33 20 22 L20 27 Z"/>
+<path fill="#FFFFFF" d="M10 29.5 L20 29.5 L20 51.5 L10 51.5 Z"/>
+<path fill="#FFFFFF" d="M10 53.5 L20 53.5 C20.55 53.5 21 53.95 21 54.5 L21 57 C21 57.55 20.55 58 20 58 L10 58 C9.45 58 9 57.55 9 57 L9 54.5 C9 53.95 9.45 53.5 10 53.5 Z"/>
+<path fill="#FFFFFF" d="M27 27 L27 22 C27 15.33 28.67 10.33 32 7 C35.33 10.33 37 15.33 37 22 L37 27 Z"/>
+<path fill="#FFFFFF" d="M27 29.5 L37 29.5 L37 51.5 L27 51.5 Z"/>
+<path fill="#FFFFFF" d="M27 53.5 L37 53.5 C37.55 53.5 38 53.95 38 54.5 L38 57 C38 57.55 37.55 58 37 58 L27 58 C26.45 58 26 57.55 26 57 L26 54.5 C26 53.95 26.45 53.5 27 53.5 Z"/>
+<path fill="#FFFFFF" d="M44 27 L44 22 C44 15.33 45.67 10.33 49 7 C52.33 10.33 54 15.33 54 22 L54 27 Z"/>
+<path fill="#FFFFFF" d="M44 29.5 L54 29.5 L54 51.5 L44 51.5 Z"/>
+<path fill="#FFFFFF" d="M44 53.5 L54 53.5 C54.55 53.5 55 53.95 55 54.5 L55 57 C55 57.55 54.55 58 54 58 L44 58 C43.45 58 43 57.55 43 57 L43 54.5 C43 53.95 43.45 53.5 44 53.5 Z"/>
 </svg>

@@ -3,7 +3,7 @@ Writes the minimap marker icons and the MARKS block of uikit_minimap.css.
 
     python tools/minimap_marks.py
 
-Same shape helpers and output as tools/inventory_icons.py (64x64, white evenodd paths, tinted with wash-color), but
+Same shape helpers and output as tools/inventory_icons.py (64x64, plain white paths, tinted with wash-color), but
 for a map: a marker is drawn 14-20 px on the corner map and about 28 px on the big one, so every icon is one bold
 silhouette with at most a few big holes (6 units or more, a part 7 or more). The MARKS block gives each kind
 (MinimapNames) its picture, colour and stacking order, and re-points loot / npc / npc-boss to the crate / npc / boss

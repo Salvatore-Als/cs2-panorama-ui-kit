@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="64px" height="64px" viewBox="0 0 64 64">
+<path fill="#FFFFFF" d="M32 5 L57 30 L46 30 L32 16 L18 30 L7 30 Z"/>
+<path fill="#FFFFFF" d="M32 24 L57 49 L46 49 L32 35 L18 49 L7 49 Z"/>
+<path fill="#FFFFFF" d="M14.6 54.5 L49.4 54.5 C50.84 54.5 52 55.66 52 57.1 C52 58.54 50.84 59.7 49.4 59.7 L14.6 59.7 C13.16 59.7 12 58.54 12 57.1 C12 55.66 13.16 54.5 14.6 54.5 Z"/>
+</svg>

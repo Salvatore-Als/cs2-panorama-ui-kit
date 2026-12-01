@@ -2,7 +2,7 @@
 /*
     uikit_recap - end of match screen for one player. Contract "recap" (docs/CONTRACTS.md).
 
-    Dark veil and a glow in the outcome colour; placement and headline at the top; at the bottom, discreet,
+    Solid dark veil, no glow; placement and headline, then below them, discreet,
     the player's name and one line of stats. Elements enter one after the other through
     transition-delay, so the whole sequence is one "show", one network write. style-* on rc_screen is the
     outcome colour, style-* on a tile its own accent, "best" on a tile a gold highlight.
@@ -37,12 +37,11 @@
 }
 
 .recap-veil {
-    background-color: gradient( linear, 0% 0%, 0% 100%, from( #000000bd ), color-stop( 0.45, #05050593 ), to( #000000c6 ) );
+    background-color: #020202f5;
 }
 
 .recap-glow {
-    background-color: gradient( radial, 50% 22%, 0% 0%, 55% 40%, from( #a3a3a340 ), to( #a3a3a300 ) );
-    transition-delay: 0.15s;
+    visibility: collapse;
 }
 
 .recap-screen.show .recap-veil,
@@ -57,7 +56,7 @@
     width: 100%;
     flow-children: down;
     vertical-align: top;
-    margin-top: 150px;
+    margin-top: 235px;
 }
 
 .recap-kicker,
@@ -103,7 +102,7 @@
     font-family: Stratum2 Bold;
     font-size: 132px;
     color: #f4f4f4;
-    text-shadow: 0px 0px 24px 2.0 #0000007d;
+    text-shadow: 0px 0px 24px 2.0 #00000099;
 }
 
 .recap-place-total {
@@ -145,7 +144,7 @@
 
 /*
     Foot: discreet on purpose. No panel, no tiles: the player's name, then one line of stats - icon, value,
-    label - split by hairlines, centred low on the screen. The head carries the moment; the numbers are there
+    label - split by hairlines, right under the headline. The head carries the moment; the numbers are there
     to be read, not to compete with it.
 */
 
@@ -153,8 +152,8 @@
     ignore-parent-flow: true;
     width: 100%;
     flow-children: down;
-    vertical-align: bottom;
-    margin-bottom: 64px;
+    vertical-align: top;
+    margin-top: 605px;
 }
 
 .recap-strip {
@@ -204,7 +203,7 @@
     color: #f4f4f4;
     white-space: nowrap;
     text-overflow: shrink min( 13px ) ellipsis;
-    text-shadow: 0px 1px 3px 1.0 #000000a7;
+    text-shadow: 0px 1px 3px 1.0 #000000cc;
 }
 
 .recap-player-sub {
@@ -336,7 +335,7 @@
     color: #f4f4f4;
     white-space: nowrap;
     text-overflow: shrink min( 12px ) ellipsis;
-    text-shadow: 0px 1px 3px 1.0 #000000a7;
+    text-shadow: 0px 1px 3px 1.0 #000000cc;
 }
 
 .recap-row-sub {
@@ -479,48 +478,41 @@
 .recap-screen.style-neutral .recap-kicker { color: #a3a3a3; }
 .recap-screen.style-neutral .recap-rule { background-color: #a3a3a3; }
 .recap-screen.style-neutral .recap-restart-eta { color: #a3a3a3; }
-.recap-screen.style-neutral .recap-glow { background-color: gradient( radial, 50% 22%, 0% 0%, 55% 40%, from( #a3a3a340 ), to( #a3a3a300 ) ); }
 
 .recap-screen.style-info .recap-strip-accent { background-color: #56a0dd; }
 .recap-screen.style-info .recap-kicker { color: #56a0dd; }
 .recap-screen.style-info .recap-rule { background-color: #56a0dd; }
 .recap-screen.style-info .recap-restart-eta { color: #56a0dd; }
-.recap-screen.style-info .recap-glow { background-color: gradient( radial, 50% 22%, 0% 0%, 55% 40%, from( #56a0dd40 ), to( #56a0dd00 ) ); }
 .recap-screen.style-info .recap-place { color: #56a0dd; }
 
 .recap-screen.style-success .recap-strip-accent { background-color: #9ccf4f; }
 .recap-screen.style-success .recap-kicker { color: #9ccf4f; }
 .recap-screen.style-success .recap-rule { background-color: #9ccf4f; }
 .recap-screen.style-success .recap-restart-eta { color: #9ccf4f; }
-.recap-screen.style-success .recap-glow { background-color: gradient( radial, 50% 22%, 0% 0%, 55% 40%, from( #9ccf4f40 ), to( #9ccf4f00 ) ); }
 .recap-screen.style-success .recap-place { color: #9ccf4f; }
 
 .recap-screen.style-warn .recap-strip-accent { background-color: #f0a531; }
 .recap-screen.style-warn .recap-kicker { color: #f0a531; }
 .recap-screen.style-warn .recap-rule { background-color: #f0a531; }
 .recap-screen.style-warn .recap-restart-eta { color: #f0a531; }
-.recap-screen.style-warn .recap-glow { background-color: gradient( radial, 50% 22%, 0% 0%, 55% 40%, from( #f0a53140 ), to( #f0a53100 ) ); }
 .recap-screen.style-warn .recap-place { color: #f0a531; }
 
 .recap-screen.style-danger .recap-strip-accent { background-color: #e0432f; }
 .recap-screen.style-danger .recap-kicker { color: #e0432f; }
 .recap-screen.style-danger .recap-rule { background-color: #e0432f; }
 .recap-screen.style-danger .recap-restart-eta { color: #e0432f; }
-.recap-screen.style-danger .recap-glow { background-color: gradient( radial, 50% 22%, 0% 0%, 55% 40%, from( #e0432f40 ), to( #e0432f00 ) ); }
 .recap-screen.style-danger .recap-place { color: #e0432f; }
 
 .recap-screen.style-purple .recap-strip-accent { background-color: #8847ff; }
 .recap-screen.style-purple .recap-kicker { color: #8847ff; }
 .recap-screen.style-purple .recap-rule { background-color: #8847ff; }
 .recap-screen.style-purple .recap-restart-eta { color: #8847ff; }
-.recap-screen.style-purple .recap-glow { background-color: gradient( radial, 50% 22%, 0% 0%, 55% 40%, from( #8847ff40 ), to( #8847ff00 ) ); }
 .recap-screen.style-purple .recap-place { color: #8847ff; }
 
 .recap-screen.style-gold .recap-strip-accent { background-color: #e0a24a; }
 .recap-screen.style-gold .recap-kicker { color: #e0a24a; }
 .recap-screen.style-gold .recap-rule { background-color: #e0a24a; }
 .recap-screen.style-gold .recap-restart-eta { color: #e0a24a; }
-.recap-screen.style-gold .recap-glow { background-color: gradient( radial, 50% 22%, 0% 0%, 55% 40%, from( #e0a24a40 ), to( #e0a24a00 ) ); }
 .recap-screen.style-gold .recap-place { color: #e0a24a; }
 
 /* Tiles (UiStyle on rc_stat_<n>) ------------------------------------------ */

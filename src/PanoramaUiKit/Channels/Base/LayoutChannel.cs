@@ -78,7 +78,7 @@ internal abstract class LayoutChannel : IDisposable
             return;
         }
 
-        // Close scrubs every class this panel set for the viewer, so the next Open starts clean.
+        // PanoramaManager keeps the viewer's classes on a close and takes them off at the next Open.
         bool tracked = Forget(player.Slot);
         if (tracked || Panel.IsOpenFor(player))
         {

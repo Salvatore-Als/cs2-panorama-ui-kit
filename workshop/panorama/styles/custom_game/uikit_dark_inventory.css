@@ -42,7 +42,7 @@
     height: 100%;
     border-radius: 4px;
     border: 1px solid #ffffff14;
-    background-color: #0d0d0db2;
+    background-color: #0d0d0dd9;
     box-shadow: #00000070 0px 4px 12px 0px;
     overflow: clip;
     transform: translateY( 0px );
@@ -53,7 +53,7 @@
 
 /* Selected: lighter, a bright border, the accent full. It stays in the row: no lift. */
 .inv-slot.selected .inv-tile {
-    background-color: #131313c6;
+    background-color: #131313f2;
     border: 2px solid #a3a3a3;
 }
 
@@ -102,7 +102,7 @@
     padding: 0px 4px;
     border-radius: 3px;
     background-color: #f4f4f4;
-    box-shadow: #0000007d 0px 1px 3px 0px;
+    box-shadow: #00000099 0px 1px 3px 0px;
     font-family: Stratum2 Bold;
     font-size: 11px;
     color: #0d0d0d;
@@ -206,6 +206,26 @@
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/energy_drink.vsvg" );
 }
 
+.inv-icon.item-medical_cross {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/medical_cross.vsvg" );
+}
+
+.inv-icon.item-heartbeat {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/heartbeat.vsvg" );
+}
+
+.inv-icon.item-thermometer {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/thermometer.vsvg" );
+}
+
+.inv-icon.item-blood_bag {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/blood_bag.vsvg" );
+}
+
+.inv-icon.item-vial {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/vial.vsvg" );
+}
+
 .inv-icon.item-pistol {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/pistol.vsvg" );
 }
@@ -278,6 +298,74 @@
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/bat.vsvg" );
 }
 
+.inv-icon.item-sword {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/sword.vsvg" );
+}
+
+.inv-icon.item-katana {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/katana.vsvg" );
+}
+
+.inv-icon.item-dagger {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/dagger.vsvg" );
+}
+
+.inv-icon.item-spear {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/spear.vsvg" );
+}
+
+.inv-icon.item-hammer {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/hammer.vsvg" );
+}
+
+.inv-icon.item-shovel {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/shovel.vsvg" );
+}
+
+.inv-icon.item-pickaxe {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pickaxe.vsvg" );
+}
+
+.inv-icon.item-crowbar {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/crowbar.vsvg" );
+}
+
+.inv-icon.item-shuriken {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/shuriken.vsvg" );
+}
+
+.inv-icon.item-grenade_launcher {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/grenade_launcher.vsvg" );
+}
+
+.inv-icon.item-mace {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/mace.vsvg" );
+}
+
+.inv-icon.item-trident {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/trident.vsvg" );
+}
+
+.inv-icon.item-scythe {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/scythe.vsvg" );
+}
+
+.inv-icon.item-boomerang {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/boomerang.vsvg" );
+}
+
+.inv-icon.item-slingshot {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/slingshot.vsvg" );
+}
+
+.inv-icon.item-nunchaku {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/nunchaku.vsvg" );
+}
+
+.inv-icon.item-minigun {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/minigun.vsvg" );
+}
+
 .inv-icon.item-ammo {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/ammo.vsvg" );
 }
@@ -336,6 +424,14 @@
 
 .inv-icon.item-claymore {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/claymore.vsvg" );
+}
+
+.inv-icon.item-dynamite {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/dynamite.vsvg" );
+}
+
+.inv-icon.item-bear_trap {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bear_trap.vsvg" );
 }
 
 .inv-icon.item-armor {
@@ -438,6 +534,86 @@
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/campfire.vsvg" );
 }
 
+.inv-icon.item-boots {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/boots.vsvg" );
+}
+
+.inv-icon.item-headset {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/headset.vsvg" );
+}
+
+.inv-icon.item-watch {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/watch.vsvg" );
+}
+
+.inv-icon.item-phone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/phone.vsvg" );
+}
+
+.inv-icon.item-laptop {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/laptop.vsvg" );
+}
+
+.inv-icon.item-camera {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/camera.vsvg" );
+}
+
+.inv-icon.item-drone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/drone.vsvg" );
+}
+
+.inv-icon.item-handcuffs {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/handcuffs.vsvg" );
+}
+
+.inv-icon.item-padlock {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/padlock.vsvg" );
+}
+
+.inv-icon.item-ladder {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ladder.vsvg" );
+}
+
+.inv-icon.item-briefcase {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/briefcase.vsvg" );
+}
+
+.inv-icon.item-torch {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/torch.vsvg" );
+}
+
+.inv-icon.item-megaphone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/megaphone.vsvg" );
+}
+
+.inv-icon.item-whistle {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/whistle.vsvg" );
+}
+
+.inv-icon.item-anchor {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/anchor.vsvg" );
+}
+
+.inv-icon.item-chain {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/chain.vsvg" );
+}
+
+.inv-icon.item-screwdriver {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/screwdriver.vsvg" );
+}
+
+.inv-icon.item-saw {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/saw.vsvg" );
+}
+
+.inv-icon.item-pliers {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pliers.vsvg" );
+}
+
+.inv-icon.item-barrel {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/barrel.vsvg" );
+}
+
 .inv-icon.item-food {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/food.vsvg" );
 }
@@ -472,6 +648,58 @@
 
 .inv-icon.item-matches {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/matches.vsvg" );
+}
+
+.inv-icon.item-fish {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/fish.vsvg" );
+}
+
+.inv-icon.item-bread {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bread.vsvg" );
+}
+
+.inv-icon.item-mushroom {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/mushroom.vsvg" );
+}
+
+.inv-icon.item-egg {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/egg.vsvg" );
+}
+
+.inv-icon.item-carrot {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/carrot.vsvg" );
+}
+
+.inv-icon.item-bone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bone.vsvg" );
+}
+
+.inv-icon.item-wood {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/wood.vsvg" );
+}
+
+.inv-icon.item-cheese {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/cheese.vsvg" );
+}
+
+.inv-icon.item-pot {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pot.vsvg" );
+}
+
+.inv-icon.item-fishing_rod {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/fishing_rod.vsvg" );
+}
+
+.inv-icon.item-banana {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/banana.vsvg" );
+}
+
+.inv-icon.item-pizza {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/pizza.vsvg" );
+}
+
+.inv-icon.item-burger {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/burger.vsvg" );
 }
 
 .inv-icon.item-coin {
@@ -514,6 +742,94 @@
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/heart.vsvg" );
 }
 
+.inv-icon.item-star {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/star.vsvg" );
+}
+
+.inv-icon.item-crown {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/crown.vsvg" );
+}
+
+.inv-icon.item-flag {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/flag.vsvg" );
+}
+
+.inv-icon.item-bomb {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bomb.vsvg" );
+}
+
+.inv-icon.item-bell {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/bell.vsvg" );
+}
+
+.inv-icon.item-gift {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/gift.vsvg" );
+}
+
+.inv-icon.item-dice {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/dice.vsvg" );
+}
+
+.inv-icon.item-book {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/book.vsvg" );
+}
+
+.inv-icon.item-cog {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/cog.vsvg" );
+}
+
+.inv-icon.item-potion {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/potion.vsvg" );
+}
+
+.inv-icon.item-medal {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/medal.vsvg" );
+}
+
+.inv-icon.item-dog_tag {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/dog_tag.vsvg" );
+}
+
+.inv-icon.item-clock {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/clock.vsvg" );
+}
+
+.inv-icon.item-envelope {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/envelope.vsvg" );
+}
+
+.inv-icon.item-ticket {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/ticket.vsvg" );
+}
+
+.inv-icon.item-lightbulb {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/lightbulb.vsvg" );
+}
+
+.inv-icon.item-music_note {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/music_note.vsvg" );
+}
+
+.inv-icon.item-target {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/target.vsvg" );
+}
+
+.inv-icon.item-rocket {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/rocket.vsvg" );
+}
+
+.inv-icon.item-paw {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/paw.vsvg" );
+}
+
+.inv-icon.item-footprints {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/footprints.vsvg" );
+}
+
+.inv-icon.item-chest {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/chest.vsvg" );
+}
+
 .inv-icon.item-fist {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/fist.vsvg" );
 }
@@ -536,6 +852,90 @@
 
 .inv-icon.item-hourglass {
     background-image: url( "s2r://panorama/images/custom_game/uikit/items/hourglass.vsvg" );
+}
+
+.inv-icon.item-wings {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/wings.vsvg" );
+}
+
+.inv-icon.item-jump {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/jump.vsvg" );
+}
+
+.inv-icon.item-clone {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/clone.vsvg" );
+}
+
+.inv-icon.item-eye_closed {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/eye_closed.vsvg" );
+}
+
+.inv-icon.item-snail {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/snail.vsvg" );
+}
+
+.inv-icon.item-stun {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/stun.vsvg" );
+}
+
+.inv-icon.item-fire {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/fire.vsvg" );
+}
+
+.inv-icon.item-snowflake {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/snowflake.vsvg" );
+}
+
+.inv-icon.item-drop {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/drop.vsvg" );
+}
+
+.inv-icon.item-sun {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/sun.vsvg" );
+}
+
+.inv-icon.item-moon {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/moon.vsvg" );
+}
+
+.inv-icon.item-leaf {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/leaf.vsvg" );
+}
+
+.inv-icon.item-wind {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/wind.vsvg" );
+}
+
+.inv-icon.item-magnet {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/magnet.vsvg" );
+}
+
+.inv-icon.item-explosion {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/explosion.vsvg" );
+}
+
+.inv-icon.item-vortex {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/vortex.vsvg" );
+}
+
+.inv-icon.item-cloud {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/cloud.vsvg" );
+}
+
+.inv-icon.item-rain {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/rain.vsvg" );
+}
+
+.inv-icon.item-wave {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/wave.vsvg" );
+}
+
+.inv-icon.item-tree {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/tree.vsvg" );
+}
+
+.inv-icon.item-mountain {
+    background-image: url( "s2r://panorama/images/custom_game/uikit/items/mountain.vsvg" );
 }
 
 .inv-icon.item-web {

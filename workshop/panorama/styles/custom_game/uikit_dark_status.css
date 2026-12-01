@@ -36,7 +36,7 @@
 
 .status.plate {
     border-radius: 4px;
-    background-color: gradient( radial, 50% 50%, 0% 0%, 55% 60%, from( #08080893 ), to( #08080800 ) );
+    background-color: gradient( radial, 50% 50%, 0% 0%, 55% 60%, from( #080808b3 ), to( #08080800 ) );
 }
 
 .status-head {
@@ -58,7 +58,7 @@
     font-family: Stratum2 Bold;
     font-size: 27px;
     color: #f4f4f4;
-    text-shadow: 0px 1px 4px 1.6 #000000bd;
+    text-shadow: 0px 1px 4px 1.6 #000000e6;
     white-space: nowrap;
     text-overflow: shrink min( 14px ) ellipsis;
 }
@@ -77,7 +77,7 @@
     letter-spacing: 2.6px;
     text-transform: uppercase;
     color: #a3a3a3;
-    text-shadow: 0px 1px 3px 1.4 #000000bd;
+    text-shadow: 0px 1px 3px 1.4 #000000e6;
     white-space: nowrap;
 }
 
@@ -89,7 +89,7 @@
     letter-spacing: 2.6px;
     text-transform: uppercase;
     color: #cecece;
-    text-shadow: 0px 1px 3px 1.4 #000000bd;
+    text-shadow: 0px 1px 3px 1.4 #000000e6;
     white-space: nowrap;
 }
 
@@ -99,7 +99,7 @@
     font-family: Stratum2 Bold;
     font-size: 17px;
     color: #f4f4f4;
-    text-shadow: 0px 1px 3px 1.4 #000000bd;
+    text-shadow: 0px 1px 3px 1.4 #000000e6;
     white-space: nowrap;
 }
 
@@ -110,7 +110,7 @@
     horizontal-align: center;
     border-radius: 2px;
     background-color: #a3a3a3;
-    box-shadow: #0000007d 0px 1px 3px 0px;
+    box-shadow: #00000099 0px 1px 3px 0px;
 }
 
 .status.has-bar .status-rule { visibility: collapse; }
@@ -121,8 +121,8 @@
     margin-top: 7px;
     horizontal-align: center;
     border-radius: 2px;
-    background-color: #08080888;
-    box-shadow: #0000007d 0px 1px 3px 0px;
+    background-color: #080808a6;
+    box-shadow: #00000099 0px 1px 3px 0px;
     overflow: clip;
 }
 

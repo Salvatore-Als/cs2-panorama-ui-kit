@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-	<path fill="#ffffff" fill-rule="evenodd" d="M27 4 L33 4 A3 3 0 0 1 36 7 L36 7 A3 3 0 0 1 33 10 L27 10 A3 3 0 0 1 24 7 L24 7 A3 3 0 0 1 27 4 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M18 11 L40 11 L45 34 L23 34 Z M26.5 18 L35.5 18 A1.5 1.5 0 0 1 37 19.5 L37 19.5 A1.5 1.5 0 0 1 35.5 21 L26.5 21 A1.5 1.5 0 0 1 25 19.5 L25 19.5 A1.5 1.5 0 0 1 26.5 18 Z M28 25 L37 25 A1.5 1.5 0 0 1 38.5 26.5 L38.5 26.5 A1.5 1.5 0 0 1 37 28 L28 28 A1.5 1.5 0 0 1 26.5 26.5 L26.5 26.5 A1.5 1.5 0 0 1 28 25 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M14 48 A10 10 0 1 0 34 48 A10 10 0 1 0 14 48 Z M19 48 A4 4 0 1 0 27 48 A4 4 0 1 0 19 48 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M30 48 A10 10 0 1 0 50 48 A10 10 0 1 0 30 48 Z M37 48 A4 4 0 1 0 45 48 A4 4 0 1 0 37 48 Z" />
-	<path fill="#ffffff" fill-rule="evenodd" d="M28 44 L36 52 L36 44 L28 52 Z" />
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="64px" height="64px" viewBox="0 0 64 64">
+<path fill="#FFFFFF" d="M27 4 L33 4 C34.66 4 36 5.34 36 7 C36 8.66 34.66 10 33 10 L27 10 C25.34 10 24 8.66 24 7 C24 5.34 25.34 4 27 4 Z"/>
+<path fill="#FFFFFF" d="M18 12 L40 12 L45 34 L23 34 Z"/>
+<path fill="#FFFFFF" d="M14 48 C14 42.48 18.48 38 24 38 C29.52 38 34 42.48 34 48 C34 53.52 29.52 58 24 58 C18.48 58 14 53.52 14 48 Z M19 48 C19 50.21 20.79 52 23 52 C25.21 52 27 50.21 27 48 C27 45.79 25.21 44 23 44 C20.79 44 19 45.79 19 48 Z"/>
+<path fill="#FFFFFF" d="M30 48 C30 42.48 34.48 38 40 38 C45.52 38 50 42.48 50 48 C50 53.52 45.52 58 40 58 C34.48 58 30 53.52 30 48 Z M37 48 C37 50.21 38.79 52 41 52 C43.21 52 45 50.21 45 48 C45 45.79 43.21 44 41 44 C38.79 44 37 45.79 37 48 Z"/>
+<path fill="#FFFFFF" d=""/>
 </svg>

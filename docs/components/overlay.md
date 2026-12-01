@@ -1,6 +1,6 @@
 # Overlay
 
-A full-screen effect over the player's view: frozen, burning, knocked down, poisoned, a zombie's vision... or one of your own, such as your mode's logo, through a custom effect. One effect per player at a time; showing another replaces it.
+A full-screen effect over the player's view: frozen, burning, poisoned, hurt, outside the zone, a zombie's vision... or one of your own, such as your mode's logo, through a custom effect. One effect per player at a time; showing another replaces it.
 
 Bundled layout: `uikit_overlay`. Demo command: `css_uikit_demo_overlay <effect|next|prev|off> [seconds]`.
 
@@ -13,7 +13,7 @@ static readonly OverlayLayout Overlays = new() { Name = "uikit_overlay" };
 ## Show an effect
 
 ```csharp
-kit.Overlay(player, Overlays, OverlayEffects.Frozen7, seconds: 4);
+kit.Overlay(player, Overlays, OverlayEffects.Freeze, seconds: 4);
 ```
 
 The full form:
@@ -22,7 +22,7 @@ The full form:
 IUiHandle handle = kit.Overlays.Show(player, new OverlayOptions
 {
     Layout = Overlays,
-    Effect = OverlayEffects.Knock1,
+    Effect = OverlayEffects.Knocked,
     Seconds = 0,
     KeepOnDeath = false,
 });
@@ -37,15 +37,25 @@ IUiHandle handle = kit.Overlays.Show(player, new OverlayOptions
 
 ## The effects
 
-`OverlayEffects`, each constant's summary says what it looks like; the overlay lab page shows them moving.
+`OverlayEffects`, one per state. An effect is a layer on top of the view, never a filter on it: nothing darkens or tints the world. Each one is a glow in the state's colour coming in from the edges (the middle stays clear) and one thing of its own: frost, embers, a heart monitor's trace. Each constant's summary says what it looks like; the playground (`previews/ingame/uikit_overlay.html`) shows them moving.
 
-| Family | Names |
+| Name | Look |
 |---|---|
-| Frozen | `frozen1` .. `frozen20` |
-| Burning | `burn1` .. `burn20` |
-| Zombie | `zombie1` (decayed), `zombie2` (rage), `zombie3` (yellow fever) |
-| Knocked down | `knock1` (black bars, dark world, slow heartbeat) |
-| Other states | `poison`, `electrocuted`, `flashbang`, `bleeding`, `dizzy`, `radiation`, `adrenaline`, `stealth`, `shield`, `heal`, `slowed`, `haste`, `stunned`, `smoke`, `nausea`, `thermal`, `nightvision`, `concussion`, `spotted`, `divine` |
+| `freeze` | White-blue frost coming in from the edges and corners, twinkling ice |
+| `burn` | Orange heat rising from the bottom, flickering edges, embers |
+| `poison` | Acid green glow on the edges pulsing slowly, rising bubbles |
+| `zombie` | Greenish glow on the edges, red claw marks on the right, slow red heartbeat |
+| `hurt` | Red glow on the edges and a rim, beating like a heart |
+| `zone` | Radioactive storm: red dust blown across the whole screen, red static |
+| `shock` | Electric arcs reaching in from the edges, crackling blue rim, short flashes |
+| `flashbang` | White screen fading out over 3 s. One cycle lasts 30 s: shown longer, it flashes again |
+| `stun` | A short white flash, then a throbbing white veil over a blurred world |
+| `knocked` | A heart monitor low in the middle, its trace sweeping on each beat; red glow beating on the edges |
+| `heal` | Soft breathing green halo, rising particles |
+| `shield` | Crisp blue rim, blue glow on the edges |
+| `adrenaline` | Fast-beating gold rim, warm edges |
+| `smoke` | Light grey veil, denser patches swelling slowly |
+| `nightvision` | World brightened in green, fine scanlines, green glow on the edges |
 | Custom | `custom1` .. `custom8` (`OverlayEffects.Custom(n)`) |
 | Checks | `debug1`, `debug2` |
 

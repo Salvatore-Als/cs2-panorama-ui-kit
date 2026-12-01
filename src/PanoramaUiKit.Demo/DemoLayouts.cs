@@ -164,7 +164,7 @@ internal static class DemoLayouts
 
     /// <summary>Same contract, its own stylesheet: the big map in the centre.</summary>
     public static MinimapLayout BigMap => Theme == UiThemes.Dark ? DarkBigMap : NightBigMap;
-    private static readonly MinimapLayout NightBigMap = new() { Name = "uikit_bigmap", Interactive = true, DrawCells = 48, DrawSegments = 64 };
+    private static readonly MinimapLayout NightBigMap = new() { Name = "uikit_bigmap", Interactive = true, DrawCells = 48, DrawSegments = 256 };
     private static readonly MinimapLayout DarkBigMap = Themed(NightBigMap);
 
     /// <summary>The theme the demo draws in (css_uikit_demo_theme): <see cref="UiThemes.Night"/> by default.</summary>
