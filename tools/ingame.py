@@ -266,7 +266,7 @@ def declaration(prop: str, value: str) -> str:
     if prop == "y":
         return f"position:relative;top:{v}"
     if prop == "transition-property":
-        return "transition-property:" + v.replace("position", "left, top").replace("clip", "-webkit-mask-image")
+        return "transition-property:" + v.replace("position", "left, top").replace("clip", "-webkit-mask-image").replace("blur", "filter")
     if prop == "overflow":
         return {"noclip": "overflow:visible", "clip": "overflow:hidden", "squish": "overflow:hidden",
                 "scroll": "overflow:auto"}.get(v.split()[0], "")
@@ -277,6 +277,11 @@ def declaration(prop: str, value: str) -> str:
         return f"font-family:{family};font-weight:{weight}"
     if prop == "brightness":
         return f"filter:brightness({v})"
+    if prop == "blur":
+        radius = max((float(n) for n in re.findall(r"[\d.]+", v)[:2]), default=0.0)
+        return f"filter:blur({radius:g}px)"
+    if prop == "perspective":
+        return f"perspective:{v}px"
     if prop == "saturation":
         return f"filter:saturate({v})"
     if prop == "ui-scale":
@@ -651,6 +656,93 @@ for (const p of DATA.panels){{
   if (pick) pick.onchange = () => {{ node = el(pick.value); syncs.forEach(f => f()); }};
   syncs.forEach(f => f());
   panels.appendChild(d);
+}}
+
+/* The randomizer's roll, as RandomizerChannel plays it: the cells in, "whirl" a little longer on each reel, then "spin"
+   over the landing's dur-N, "done" and "won" as each stops, "done" on the screen after the last. LAND is
+   RandomizerLayout.LandSeconds: 0 is one scroll as long as the roll, no whirl. The winner cell and the durations come
+   from the layout. A card mode (RandomizerOptions.Mode) plays draw() instead: "mode-*" on the screen, the chest's
+   "shake" then "open", each card "in" then "won", spread over the seconds. */
+if (el('rz_screen')){{
+  const screen = el('rz_screen'), WIN = 12, STYLES = ['neutral','info','success','warn','danger','purple','gold'];
+  const reel = p => ({{ root: el(`rz_${{p}}`), strip: el(`rz_${{p}}_strip`), join: el(`rz_${{p}}_join`),
+    cells: [...document.querySelectorAll(`#rz_${{p}}_strip > .rz-cell`)] }});
+  const all = []; for (let p = 0; el(`rz_${{p}}`); p++) all.push(reel(p));
+  const items = all.map(r => r.cells.map(c => [c.querySelector('[data-var]').textContent, current(c.querySelector('.rz-cell-icon'), 'icon-')]));
+  const title = stage.querySelector('[data-var="rz_title"]')?.textContent ?? '';
+  const labels = all.map((_, p) => stage.querySelector(`[data-var="rz_${{p}}_label"]`)?.textContent ?? '');
+  const chest = el('rz_chest'), cards = all.map((_, p) => el(`rz_card_${{p}}`));
+  let pending = [], mode = '', blur = false;
+  const later = (s, f) => pending.push(setTimeout(f, s * 1000));
+  function rest(){{
+    pending.forEach(clearTimeout); pending = [];
+    screen.classList.remove('done'); setText('rz_title', title);
+    for (const r of all){{
+      setGroup(r.strip, 'dur-', null); r.strip.classList.remove('whirl', 'spin'); r.root.classList.remove('done');
+      r.cells.forEach(c => c.classList.remove('won'));
+    }}
+    cards.forEach(c => c?.classList.remove('in', 'won')); chest?.classList.remove('shake', 'open');
+  }}
+  function draw(count, seconds){{
+    cards.forEach((c, p) => {{
+      if (!c) return;
+      c.classList.toggle('hidden', p >= count); if (p >= count) return;
+      const [name, icon] = items[p][Math.floor(Math.random() * items[p].length)], pic = el(`rz_card_${{p}}_icon`);
+      setText(`rz_card_${{p}}_name`, name); setText(`rz_card_${{p}}_label`, labels[p]);
+      setGroup(pic, 'icon-', icon); pic.classList.remove('hidden');
+      setGroup(c, 'style-', STYLES[Math.floor(Math.random() * STYLES.length)]);
+    }});
+    let first = 0.5;
+    if (mode === 'chest'){{
+      later(first, () => chest.classList.add('shake'));
+      later(first + 1.25, () => {{ chest.classList.remove('shake'); chest.classList.add('open'); }});
+      first += 1.5;
+    }}
+    const settle = {{ chest: 0.45, cards: 0.38, cascade: 0.28 }}[mode];
+    const step = Math.min(0.8, Math.max(0.25, (seconds - (first - 0.5)) / count));
+    for (let p = 0; p < count; p++){{
+      later(first + p * step, () => cards[p].classList.add('in'));
+      later(first + p * step + settle, () => cards[p].classList.add('won'));
+    }}
+    later(first + (count - 1) * step + settle + 0.25, () => {{ screen.classList.add('done'); setText('rz_title', 'Pouvoirs verrouillés'); }});
+  }}
+  function roll(count, seconds){{
+    rest();
+    setGroup(screen, 'reels-', count); setGroup(screen, 'mode-', mode || null); screen.classList.toggle('blur', blur && !mode);
+    if (mode) return draw(count, seconds);
+    all.forEach((r, p) => {{
+      r.root.classList.toggle('hidden', p >= count); if (r.join) r.join.classList.toggle('hidden', p >= count);
+      const pool = [...new Map(items[p].map(i => [i[0], i])).values()].sort(() => Math.random() - .5);
+      r.cells.forEach((c, n) => {{ const [name, icon] = pool[n % pool.length];
+        c.querySelector('[data-var]').textContent = name; setGroup(c.querySelector('.rz-cell-icon'), 'icon-', icon); }});
+      setGroup(r.cells[WIN], 'style-', STYLES[Math.floor(Math.random() * STYLES.length)]);
+    }});
+    let last = 0;
+    all.slice(0, count).forEach((r, p) => {{
+      const tenths = Math.min(120, Math.round(seconds * 10) + 5 * p), stop = 0.5 + tenths / 10 + 0.1; last = stop;
+      const whirl = land > 0 && tenths / 10 - land >= 0.25 ? tenths / 10 - land : 0;
+      later(0.45, () => setGroup(r.strip, 'dur-', tenths - Math.round(whirl * 10)));
+      later(0.5, () => r.strip.classList.add(whirl > 0 ? 'whirl' : 'spin'));
+      if (whirl > 0) later(0.5 + whirl, () => {{ r.strip.classList.remove('whirl'); r.strip.classList.add('spin'); }});
+      later(stop, () => {{ r.root.classList.add('done'); r.cells[WIN].classList.add('won'); }});
+    }});
+    later(last, () => {{ screen.classList.add('done'); setText('rz_title', 'Pouvoirs verrouillés'); }});
+  }}
+  const h = document.createElement('h3'); h.textContent = 'Tirage'; el('texts').previousElementSibling.before(h);
+  const box = document.createElement('div'); box.className = 'tools'; h.after(box);
+  let count = 2, seconds = 4, land = 2;
+  const button = (text, f) => {{ const b = document.createElement('button'); b.textContent = text; b.onclick = () => f(b); box.appendChild(b); return b; }};
+  button('▶ Lancer', () => roll(count, seconds));
+  const pickers = [1, 2, 3, 4, 5, 6, 7, 8].map(n => button(String(n), () => {{ count = n; pickers.forEach((b, i) => b.classList.toggle('on', i + 1 === n)); roll(count, seconds); }}));
+  pickers[1].classList.add('on');
+  const speeds = [['Rapide', 2], ['Normal', 4], ['Lent', 7]].map(([t, v]) => button(t, () => {{ seconds = v; speeds.forEach((b, i) => b.classList.toggle('on', i === [2, 4, 7].indexOf(v))); roll(count, seconds); }}));
+  speeds[1].classList.add('on');
+  const kinds = [['Boîte à items', 2], ['Défilement', 0]].map(([t, v]) => button(t, () => {{ land = v; kinds.forEach((b, i) => b.classList.toggle('on', i === [2, 0].indexOf(v))); roll(count, seconds); }}));
+  kinds[0].classList.add('on');
+  const modes = [['Rouleaux', ''], ['Coffre', 'chest'], ['Cartes', 'cards'], ['Cascade', 'cascade']].map(([t, v]) => button(t, () => {{ mode = v; modes.forEach((b, i) => b.classList.toggle('on', ['', 'chest', 'cards', 'cascade'][i] === v)); roll(count, seconds); }}));
+  modes[0].classList.add('on');
+  button('Flou', b => {{ blur = !blur; b.classList.toggle('on', blur); roll(count, seconds); }});
+  button('Repos', rest);
 }}
 
 </script></body></html>

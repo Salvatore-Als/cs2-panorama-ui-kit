@@ -1406,7 +1406,9 @@ def randomizer(
 <Panel id="rz_{reel}" class="rz-reel hidden" hittest="false">
 	<Label id="rz_{reel}_label" class="rz-reel-label" hittest="false" text="{{s:rz_{reel}_label}}" />
 	<Panel class="rz-window" hittest="false">
-		<Panel class="rz-frame" hittest="false" />
+		<Panel class="rz-frame" hittest="false">
+			<Panel class="rz-sheen" hittest="false" />
+		</Panel>
 		<Panel id="rz_{reel}_strip" class="rz-strip" hittest="false">
 {strip}		</Panel>
 		<Panel class="rz-fade rz-fade-top" hittest="false" />
@@ -1414,6 +1416,26 @@ def randomizer(
 	</Panel>
 </Panel>"""
 
+    def card(p: int) -> str:
+        return f"""\
+<Panel id="rz_card_{p}" class="rz-card rz-card-p{p} hidden" hittest="false">
+	<Panel class="rz-card-back" hittest="false">
+		<Panel class="rz-card-mark" hittest="false" />
+	</Panel>
+	<Panel class="rz-card-face" hittest="false">
+		<Panel class="rz-card-tint" hittest="false" />
+		<Panel class="rz-card-content" hittest="false">
+			<Label id="rz_card_{p}_label" class="rz-card-label" hittest="false" text="{{s:rz_card_{p}_label}}" />
+			<Panel id="rz_card_{p}_icon" class="rz-card-icon uikit-icon hidden" hittest="false" />
+			<Label class="rz-card-name" hittest="false" text="{{s:rz_card_{p}_name}}" />
+		</Panel>
+		<Panel class="rz-card-edge" hittest="false" />
+		<Panel class="rz-sheen" hittest="false" />
+	</Panel>
+	<Panel class="rz-card-hit" hittest="false" />
+</Panel>"""
+
+    cards = indent("\n".join(card(p) for p in range(reels)), 4)
     parts = []
     for reel in range(reels):
         if reel > 0:
@@ -1432,8 +1454,25 @@ def randomizer(
 	<Panel class="rz-body" hittest="false">
 		<Label id="rz_kicker" class="rz-kicker" hittest="false" text="{{s:rz_kicker}}" />
 		<Label id="rz_title" class="rz-title" hittest="false" text="{{s:rz_title}}" />
+		<Panel class="rz-rule" hittest="false" />
 		<Panel class="rz-row" hittest="false">
 {row}		</Panel>
+		<Panel class="rz-draw" hittest="false">
+			<Panel id="rz_chest" class="rz-chest" hittest="false">
+				<Panel class="rz-chest-beam" hittest="false" />
+				<Panel class="rz-chest-body" hittest="false">
+					<Panel class="rz-chest-box" hittest="false">
+						<Panel class="rz-chest-stripe" hittest="false" />
+					</Panel>
+					<Panel class="rz-chest-seam" hittest="false" />
+					<Panel class="rz-chest-lid" hittest="false" />
+					<Panel class="rz-chest-latch rz-chest-latch-left" hittest="false" />
+					<Panel class="rz-chest-latch rz-chest-latch-right" hittest="false" />
+				</Panel>
+			</Panel>
+			<Panel class="rz-cards" hittest="false">
+{cards}			</Panel>
+		</Panel>
 	</Panel>
 </Panel>"""
     return LayoutDocument(
@@ -1443,8 +1482,10 @@ def randomizer(
         body=body,
         description=(
             f"Randomizer: up to {reels} vertical reel(s) rz_<n> of {cells} cells, joined by a +; each strip stops on cell {winner}.\n"
-            '"spin" moves a strip, "dur-N" (tenths) sets how long it takes; each reel is given a longer one than the last.\n'
-            '"reels-N" on rz_screen sizes the reels for how many are used.'
+            '"whirl" loops a strip, "spin" lands it over "dur-N" (tenths); each reel whirls longer than the last.\n'
+            '"reels-N" on rz_screen sizes the reels for how many are used.\n'
+            'Draw modes: "mode-chest", "mode-cards" or "mode-cascade" on rz_screen swaps the reels for the cards rz_card_<n>;\n'
+            '"in" brings a card in the way the mode does, "won" locks it. rz_chest takes "shake" then "open".'
         ),
         extra_stylesheets=("uikit_icons",),
     )

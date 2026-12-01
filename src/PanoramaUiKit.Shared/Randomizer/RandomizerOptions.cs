@@ -22,9 +22,17 @@ public sealed record RandomizerOptions : UiContent
     /// <summary>The reels, left to right: at least one, at most <see cref="RandomizerLayout.Reels"/> (8 by default).</summary>
     public required IReadOnlyList<RandomizerReel> Reels { get; init; }
 
+    /// <summary>How the picks are shown: reels (default), or cards out of a chest, turned over, or dropped in.</summary>
+    public RandomizerMode Mode { get; init; } = RandomizerMode.Reels;
+
+    /// <summary><see cref="RandomizerMode.Reels"/> only: a strip is blurred while it whirls and sharpens as it lands (<c>blur</c> on <c>rz_screen</c>).</summary>
+    public bool Blur { get; init; }
+
     /// <summary>
-    /// How long the first strip scrolls. Snaps to the nearest of <see cref="RandomizerLayout.Durations"/> (2 to 12 s by
-    /// half seconds); each next reel takes the next duration, so it stops half a second later.
+    /// How long the first strip rolls, whirl and landing. Snaps to the nearest of <see cref="RandomizerLayout.Durations"/>
+    /// (2 to 12 s by half seconds); each next reel takes the next duration, so it stops half a second later. A strip
+    /// with no more than <see cref="RandomizerLayout.LandSeconds"/> only lands. In a card mode: how long the whole draw
+    /// takes, the cards spread over it (no closer than a quarter of a second, no further than 0.8 s apart).
     /// </summary>
     public float Seconds { get; init; } = 4f;
 

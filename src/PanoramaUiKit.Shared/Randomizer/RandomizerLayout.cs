@@ -36,6 +36,13 @@ public sealed class RandomizerLayout : UiLayout
     /// </summary>
     public IReadOnlyList<float> Durations { get; init; } = DefaultDurations;
 
+    /// <summary>
+    /// The landing: how long a strip takes to slow down onto its cell, snapped to the nearest of <see cref="Durations"/>.
+    /// Before it the strip loops under <c>whirl</c>. Zero or less for a layout without a <c>whirl</c> class: the strip
+    /// then scrolls once, in one transition as long as the roll.
+    /// </summary>
+    public float LandSeconds { get; init; } = 2f;
+
     /// <summary>Wait after <c>show</c> before the strips start: the entry transition plus a beat.</summary>
     public float SpinDelaySeconds { get; init; } = 0.5f;
 }

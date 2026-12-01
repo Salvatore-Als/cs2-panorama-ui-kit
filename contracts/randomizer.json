@@ -1,7 +1,7 @@
 {
   "component": "randomizer",
   "csharp": "RandomizerLayout / IRandomizerService",
-  "summary": "Up to eight reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for, one after the other. The reels narrow as there are more of them. The result comes back in a callback.",
+  "summary": "Up to eight reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for, one after the other. The reels narrow as there are more of them. Three draw modes show the picks as cards instead: out of a chest, turned over, or dropped in. The result comes back in a callback.",
   "params": {
     "reels": {
       "default": 8,
@@ -27,10 +27,12 @@
       "classes": [
         "show",
         "done",
+        "blur",
         "reels-*",
-        "style-*"
+        "style-*",
+        "mode-*"
       ],
-      "doc": "The whole thing. `show` brings it in, `done` once every reel has stopped. `reels-N` is how many reels are used: the stylesheet sizes them from it."
+      "doc": "The whole thing. `show` brings it in, `done` once every reel has stopped. `reels-N` is how many reels are used: the stylesheet sizes them from it. `blur` blurs a strip while it whirls. `mode-chest`, `mode-cards`, `mode-cascade` swap the reels for the cards (RandomizerOptions.Mode)."
     },
     {
       "id": "rz_kicker",
@@ -77,10 +79,11 @@
       "id": "rz_{p}_strip",
       "required": true,
       "classes": [
+        "whirl",
         "spin",
         "dur-*"
       ],
-      "doc": "The strip. `spin` moves it onto cell `winner` in one transition of `dur-N` (N tenths of a second)."
+      "doc": "The strip. `whirl` loops it fast while it is on; `spin` then moves it onto cell `winner` in one transition of `dur-N` (N tenths of a second)."
     },
     {
       "id": "rz_{p}_cell_{n}",
@@ -99,6 +102,43 @@
         "icon-*"
       ],
       "doc": "Cell picture, `icon-<name>`. `hidden` without one."
+    },
+    {
+      "id": "rz_card_{p}",
+      "required": false,
+      "classes": [
+        "hidden",
+        "in",
+        "won",
+        "style-*"
+      ],
+      "doc": "One card of a draw mode, left to right. `hidden` when unused, `in` brings it in the way the mode does, `won` locks it."
+    },
+    {
+      "id": "rz_card_{p}_icon",
+      "required": false,
+      "classes": [
+        "hidden",
+        "icon-*"
+      ],
+      "doc": "Card picture, `icon-<name>`. `hidden` without one."
+    },
+    {
+      "id": "rz_card_{p}_label",
+      "required": false,
+      "classes": [
+        "empty"
+      ],
+      "doc": "Line over the picture, `empty` when blank."
+    },
+    {
+      "id": "rz_chest",
+      "required": false,
+      "classes": [
+        "shake",
+        "open"
+      ],
+      "doc": "The chest of `mode-chest`: `shake` while it builds up, then `open`."
     }
   ],
   "texts": [
@@ -121,6 +161,16 @@
       "var": "rz_{p}_cell_{n}_name",
       "required": true,
       "doc": "RandomizerItem.Name"
+    },
+    {
+      "var": "rz_card_{p}_label",
+      "required": false,
+      "doc": "RandomizerReel.Label"
+    },
+    {
+      "var": "rz_card_{p}_name",
+      "required": false,
+      "doc": "RandomizerItem.Name of the reel's target"
     },
     {
       "var": "rz_<key>",

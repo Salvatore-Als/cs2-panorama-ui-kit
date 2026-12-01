@@ -41,10 +41,11 @@ public sealed partial class DemoPlugin
     /// Reels of powers, a passive and an active one in turn. The targets are drawn here (a mode would draw them its
     /// own way); the reels only show them, and with three reels or fewer the callback puts the picks on the loadout
     /// screen, wide. <c>one</c>, <c>two</c> (default), <c>four</c>, <c>eight</c>: that many reels. <c>fast</c>: two
-    /// reels, 2 seconds. <c>slow</c>: two reels, 7 seconds.
+    /// reels, 2 seconds. <c>slow</c>: two reels, 7 seconds. <c>blur</c>: two reels, blurred while they whirl.
+    /// <c>chest</c>, <c>cards</c>, <c>cascade</c>: the card modes, four cards, or as many as the second argument (1 to 8).
     /// </summary>
-    [ConsoleCommand("css_uikit_demo_randomizer", "Power reels. Arguments: one | two (default) | four | eight | fast | slow.")]
-    [CommandHelper(usage: "[one|two|four|eight|fast|slow]", whoCanExecute: CommandUsage.CLIENT_ONLY)]
+    [ConsoleCommand("css_uikit_demo_randomizer", "Power reels. Arguments: one | two (default) | four | eight | fast | slow | blur | chest [n] | cards [n] | cascade [n].")]
+    [CommandHelper(usage: "[one|two|four|eight|fast|slow|blur|chest|cards|cascade] [count]", whoCanExecute: CommandUsage.CLIENT_ONLY)]
     public void OnDemoRandomizer(CCSPlayerController? player, CommandInfo command)
     {
         if (!TryKitFor(player, command, out IPanoramaUiKit kit, out CCSPlayerController target))
@@ -78,6 +79,19 @@ public sealed partial class DemoPlugin
             seconds = 7f;
         }
 
+        RandomizerMode draw = mode switch
+        {
+            "chest" => RandomizerMode.Chest,
+            "cards" => RandomizerMode.Cards,
+            "cascade" => RandomizerMode.Cascade,
+            _ => RandomizerMode.Reels,
+        };
+
+        if (draw != RandomizerMode.Reels)
+        {
+            count = int.TryParse(command.GetArg(2), out int asked) ? Math.Clamp(asked, 1, 8) : 4;
+        }
+
         List<RandomizerReel> reels = [];
         for (int i = 0; i < count; i++)
         {
@@ -107,6 +121,8 @@ public sealed partial class DemoPlugin
             Title = title,
             ResultTitle = result,
             Reels = reels,
+            Mode = draw,
+            Blur = mode == "blur",
             Seconds = seconds,
             HoldSeconds = 2.5f,
             Style = UiStyle.Info,

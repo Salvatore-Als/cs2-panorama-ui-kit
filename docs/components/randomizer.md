@@ -20,6 +20,7 @@ static readonly RandomizerLayout Randomizers = new() { Name = "uikit_randomizer"
 | `Cells` | `16` | Cells per strip. Must match the layout's `cells=`. |
 | `WinnerCell` | `12` | The cell a strip stops on. Must match the layout's `winner=`. |
 | `Durations` | 2 to 12 s by half seconds | `dur-N` classes (N tenths) the strips know. |
+| `LandSeconds` | `2` | How long a strip slows down onto its cell; before that it loops under `whirl`. `0` for a layout without `whirl`: one scroll, as long as the roll. |
 | `SpinDelaySeconds` | `0.5` | Wait after the screen shows before the reels start. |
 
 ## Roll
@@ -54,7 +55,9 @@ kit.Randomizers.Roll(player, new RandomizerOptions
 | `ResultTitle` | none | Written over the title once every reel has stopped. |
 | `Kicker` | none | Small line above the title. |
 | `Reels` | required | 1 to 8 `RandomizerReel { Items, Target, Label }`, left to right. `Target` is an index in `Items`. More than the layout has are dropped. |
-| `Seconds` | `4` | How long the first strip scrolls; each next reel takes the next duration (half a second more). |
+| `Mode` | `Reels` | How the picks are shown: `Reels`, or one card per reel with `Chest` (out of a chest), `Cards` (turned over) or `Cascade` (dropped in). The card shows the reel's `Label`, and its target's picture and name. |
+| `Blur` | `false` | `Reels` only: a strip is blurred while it whirls and sharpens as it lands. |
+| `Seconds` | `4` | `Reels`: how long the first strip rolls, whirl and landing; each next reel takes the next duration (half a second more). Card modes: how long the whole draw takes. |
 | `HoldSeconds` | `3` | Time the result stays once stopped. `0` or less keeps it until cleared. |
 | `OnResult` | none | Called once: `RandomizerResult(Player, Items, Interrupted)`, the target of each reel in order. |
 

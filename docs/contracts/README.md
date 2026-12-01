@@ -46,7 +46,7 @@ else (structure, colours, animation) is yours.
 | [overlay](overlay.md) | A full-screen effect over the player's view: frozen, burning, knocked down, poisoned, or a custom picture (a logo). One per player. |
 | [panel](panel.md) | Modal panel: pages in a left menu, stats strip, typed rows with buttons, switches and steppers. Takes the mouse. |
 | [progress](progress.md) | Progress bar with an optional label and value. Follows a value you push, or runs on its own for a duration. |
-| [randomizer](randomizer.md) | Up to eight reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for, one after the other. The reels narrow as there are more of them. The result comes back in a callback. |
+| [randomizer](randomizer.md) | Up to eight reels side by side, joined by a +: each scrolls a shuffle of its own list and stops on the item you asked for, one after the other. The reels narrow as there are more of them. Three draw modes show the picks as cards instead: out of a chest, turned over, or dropped in. The result comes back in a callback. |
 | [recap](recap.md) | End of match screen for one player: placement, headline, and a strip at the bottom with the player's name and stat tiles (icon, value, label). Per player. Optionally a few player rows (a duo, a squad) instead of the single player. |
 | [roulette](roulette.md) | Case-opening roulette: a strip of cards slows down on a server-drawn winner. Per player. |
 | [screamer](screamer.md) | Full-screen picture with its sound, for one player at a time. The picture is one class of the stylesheet; the kit plays the sound on the player's client. |
