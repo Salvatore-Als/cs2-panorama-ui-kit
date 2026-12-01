@@ -83,7 +83,7 @@ Each is a 64x64 single-colour white SVG: the stylesheet tints it with `wash-colo
 
 ## Add an item
 
-Draw a white SVG (viewBox `0 0 64 64`, plain paths, no gradients, filters or text), put it in the addon at `panorama/images/custom_game/uikit/items/<name>.svg`, and add a rule to `uikit_inventory.css` outside its `ITEMS` block, which the script rewrites (or to your own copy). For an icon shipped with the kit, add it to `tools/inventory_icons.py` instead:
+Draw a white SVG (viewBox `0 0 64 64`, `width`/`height` set, plain filled paths with absolute `M L C Z` only; no `fill-rule`, `transform`, strokes, gradients, filters or text; wind a hole the other way round), put it in the addon at `panorama/images/custom_game/uikit/items/<name>.svg`, and add a rule to `uikit_inventory.css` outside its `ITEMS` block, which the script rewrites (or to your own copy). For an icon shipped with the kit, add it to `tools/inventory_icons.py` instead:
 
 ```css
 .inv-icon.item-radar {

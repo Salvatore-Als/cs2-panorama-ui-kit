@@ -17,6 +17,11 @@ public static class InventoryItems
     public const string Splint = "splint";
     public const string Defibrillator = "defibrillator";
     public const string EnergyDrink = "energy_drink";
+    public const string MedicalCross = "medical_cross";
+    public const string Heartbeat = "heartbeat";
+    public const string Thermometer = "thermometer";
+    public const string BloodBag = "blood_bag";
+    public const string Vial = "vial";
 
     // Weapons
     public const string Pistol = "pistol";
@@ -37,6 +42,23 @@ public static class InventoryItems
     public const string Machete = "machete";
     public const string Axe = "axe";
     public const string Bat = "bat";
+    public const string Sword = "sword";
+    public const string Katana = "katana";
+    public const string Dagger = "dagger";
+    public const string Spear = "spear";
+    public const string Hammer = "hammer";
+    public const string Shovel = "shovel";
+    public const string Pickaxe = "pickaxe";
+    public const string Crowbar = "crowbar";
+    public const string Shuriken = "shuriken";
+    public const string GrenadeLauncher = "grenade_launcher";
+    public const string Mace = "mace";
+    public const string Trident = "trident";
+    public const string Scythe = "scythe";
+    public const string Boomerang = "boomerang";
+    public const string Slingshot = "slingshot";
+    public const string Nunchaku = "nunchaku";
+    public const string Minigun = "minigun";
 
     // Ammo
     public const string Ammo = "ammo";
@@ -56,6 +78,8 @@ public static class InventoryItems
     public const string C4 = "c4";
     public const string Mine = "mine";
     public const string Claymore = "claymore";
+    public const string Dynamite = "dynamite";
+    public const string BearTrap = "bear_trap";
 
     // Gear
     public const string Armor = "armor";
@@ -83,6 +107,26 @@ public static class InventoryItems
     public const string Lantern = "lantern";
     public const string Flare = "flare";
     public const string Campfire = "campfire";
+    public const string Boots = "boots";
+    public const string Headset = "headset";
+    public const string Watch = "watch";
+    public const string Phone = "phone";
+    public const string Laptop = "laptop";
+    public const string Camera = "camera";
+    public const string Drone = "drone";
+    public const string Handcuffs = "handcuffs";
+    public const string Padlock = "padlock";
+    public const string Ladder = "ladder";
+    public const string Briefcase = "briefcase";
+    public const string Torch = "torch";
+    public const string Megaphone = "megaphone";
+    public const string Whistle = "whistle";
+    public const string Anchor = "anchor";
+    public const string Chain = "chain";
+    public const string Screwdriver = "screwdriver";
+    public const string Saw = "saw";
+    public const string Pliers = "pliers";
+    public const string Barrel = "barrel";
 
     // Survival
     public const string Food = "food";
@@ -94,6 +138,19 @@ public static class InventoryItems
     public const string Tent = "tent";
     public const string Fuel = "fuel";
     public const string Matches = "matches";
+    public const string Fish = "fish";
+    public const string Bread = "bread";
+    public const string Mushroom = "mushroom";
+    public const string Egg = "egg";
+    public const string Carrot = "carrot";
+    public const string Bone = "bone";
+    public const string Wood = "wood";
+    public const string Cheese = "cheese";
+    public const string Pot = "pot";
+    public const string FishingRod = "fishing_rod";
+    public const string Banana = "banana";
+    public const string Pizza = "pizza";
+    public const string Burger = "burger";
 
     // Misc
     public const string Coin = "coin";
@@ -106,6 +163,28 @@ public static class InventoryItems
     public const string Shield = "shield";
     public const string Lightning = "lightning";
     public const string Heart = "heart";
+    public const string Star = "star";
+    public const string Crown = "crown";
+    public const string Flag = "flag";
+    public const string Bomb = "bomb";
+    public const string Bell = "bell";
+    public const string Gift = "gift";
+    public const string Dice = "dice";
+    public const string Book = "book";
+    public const string Cog = "cog";
+    public const string Potion = "potion";
+    public const string Medal = "medal";
+    public const string DogTag = "dog_tag";
+    public const string Clock = "clock";
+    public const string Envelope = "envelope";
+    public const string Ticket = "ticket";
+    public const string Lightbulb = "lightbulb";
+    public const string MusicNote = "music_note";
+    public const string Target = "target";
+    public const string Rocket = "rocket";
+    public const string Paw = "paw";
+    public const string Footprints = "footprints";
+    public const string Chest = "chest";
 
     // Powers
     public const string Fist = "fist";
@@ -114,6 +193,29 @@ public static class InventoryItems
     public const string Teleport = "teleport";
     public const string Speed = "speed";
     public const string Hourglass = "hourglass";
+    public const string Wings = "wings";
+    public const string Jump = "jump";
+    public const string Clone = "clone";
+    public const string EyeClosed = "eye_closed";
+    public const string Snail = "snail";
+    public const string Stun = "stun";
+
+    // Elements
+    public const string Fire = "fire";
+    public const string Snowflake = "snowflake";
+    public const string Drop = "drop";
+    public const string Sun = "sun";
+    public const string Moon = "moon";
+    public const string Leaf = "leaf";
+    public const string Wind = "wind";
+    public const string Magnet = "magnet";
+    public const string Explosion = "explosion";
+    public const string Vortex = "vortex";
+    public const string Cloud = "cloud";
+    public const string Rain = "rain";
+    public const string Wave = "wave";
+    public const string Tree = "tree";
+    public const string Mountain = "mountain";
 
     // Abilities: named after what they show, so any power can use them
     public const string Web = "web";
@@ -145,16 +247,29 @@ public static class InventoryItems
     public static readonly IReadOnlyList<string> All =
     [
         Medkit, Bandage, Syringe, Pills, Adrenaline, Painkillers, Splint, Defibrillator, EnergyDrink,
+        MedicalCross, Heartbeat, Thermometer, BloodBag, Vial,
         Pistol, Revolver, Smg, Rifle, AssaultRifle, Shotgun, Sniper, Lmg, RocketLauncher, Flamethrower, Taser,
         Crossbow, Bow, Arrow, Knife, Machete, Axe, Bat,
+        Sword, Katana, Dagger, Spear, Hammer, Shovel, Pickaxe, Crowbar, Shuriken, GrenadeLauncher,
+        Mace, Trident, Scythe, Boomerang, Slingshot, Nunchaku, Minigun,
         Ammo, AmmoPistol, AmmoRifle, AmmoShotgun, AmmoSniper, Magazine, ArrowsQuiver,
         Grenade, Smoke, Flashbang, Molotov, Decoy, C4, Mine, Claymore,
+        Dynamite, BearTrap,
         Armor, Helmet, Vest, Backpack, GasMask, NightVision, Binoculars, Scope, Radio, Compass, Map, Gps,
         Parachute, Rope, Toolbox, Wrench, Lockpick, Key, Keycard, Battery, FlashlightOn, FlashlightOff,
         Lantern, Flare, Campfire,
+        Boots, Headset, Watch, Phone, Laptop, Camera, Drone, Handcuffs, Padlock, Ladder,
+        Briefcase, Torch, Megaphone, Whistle, Anchor, Chain, Screwdriver, Saw, Pliers, Barrel,
         Food, Water, CannedFood, Meat, Apple, Coffee, Tent, Fuel, Matches,
+        Fish, Bread, Mushroom, Egg, Carrot, Bone, Wood, Cheese,
+        Pot, FishingRod, Banana, Pizza, Burger,
         Coin, Cash, Gem, Trophy, Crate, Skull, Eye, Shield, Lightning, Heart,
+        Star, Crown, Flag, Bomb, Bell, Gift, Dice, Book, Cog, Potion, Medal, DogTag,
+        Clock, Envelope, Ticket, Lightbulb, MusicNote, Target, Rocket, Paw, Footprints, Chest,
         Fist, Rewind, Ghost, Teleport, Speed, Hourglass,
+        Wings, Jump, Clone, EyeClosed, Snail, Stun,
+        Fire, Snowflake, Drop, Sun, Moon, Leaf, Wind, Magnet, Explosion, Vortex,
+        Cloud, Rain, Wave, Tree, Mountain,
         Web, FootstepMute, Stab, Pin, Swap, CrosshairWarp, TurtleShell, Muscle, HealUp, Drumstick, Fangs, DoubleAxe, BulletLine,
         MagazineInfinite, CatEye, GunDrop, GrenadeArc, GrenadeCluster, GrenadeCycle, ToxicCloud, XRay, Radar, Eagle, GrenadeCamera, Rotate360
     ];

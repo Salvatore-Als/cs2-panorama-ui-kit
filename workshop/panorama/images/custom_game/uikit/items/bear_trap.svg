@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="64px" height="64px" viewBox="0 0 64 64">
+<path fill="#FFFFFF" d="M4 32 C4 16.54 16.54 4 32 4 C47.46 4 60 16.54 60 32 C60 47.46 47.46 60 32 60 C16.54 60 4 47.46 4 32 Z M9.5 32 C9.5 44.43 19.57 54.5 32 54.5 C44.43 54.5 54.5 44.43 54.5 32 C54.5 19.57 44.43 9.5 32 9.5 C19.57 9.5 9.5 19.57 9.5 32 Z"/>
+<path fill="#FFFFFF" d="M54.72 28.4 L54.72 35.6 L44.5 32 Z"/>
+<path fill="#FFFFFF" d="M50.61 45.52 L45.52 50.61 L40.84 40.84 Z"/>
+<path fill="#FFFFFF" d="M35.6 54.72 L28.4 54.72 L32 44.5 Z"/>
+<path fill="#FFFFFF" d="M18.48 50.61 L13.39 45.52 L23.16 40.84 Z"/>
+<path fill="#FFFFFF" d="M9.28 35.6 L9.28 28.4 L19.5 32 Z"/>
+<path fill="#FFFFFF" d="M13.39 18.48 L18.48 13.39 L23.16 23.16 Z"/>
+<path fill="#FFFFFF" d="M28.4 9.28 L35.6 9.28 L32 19.5 Z"/>
+<path fill="#FFFFFF" d="M45.52 13.39 L50.61 18.48 L40.84 23.16 Z"/>
+<path fill="#FFFFFF" d="M26 32 C26 28.69 28.69 26 32 26 C35.31 26 38 28.69 38 32 C38 35.31 35.31 38 32 38 C28.69 38 26 35.31 26 32 Z"/>
+</svg>
