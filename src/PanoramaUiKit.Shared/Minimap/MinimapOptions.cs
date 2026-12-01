@@ -54,7 +54,9 @@ public sealed record MinimapOptions : UiContent
 
     /// <summary>
     /// Drawing on the map, on a layout with a drawing grid (<see cref="MinimapLayout.DrawCells"/>): each click on the
-    /// map adds a point to the player's trace, joined to the last; Attack2 (or the hint's erase button) clears it.
+    /// map adds a point to the player's trace, a smooth curve through every point clicked (a few clicks make a round
+    /// arc); Attack2 (or the hint's erase button) clears it. The layout reports clicks only, never a held button or the
+    /// mouse position, so there is no drawing by dragging.
     /// The trace is the viewer's own and goes when the map closes. A hint under the map shows the keys.
     /// </summary>
     public bool Draw { get; init; }

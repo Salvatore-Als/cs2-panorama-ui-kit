@@ -56,6 +56,10 @@ public sealed class MinimapLayout : UiLayout
     /// </summary>
     public int DrawCells { get; init; }
 
-    /// <summary>Points a trace can have: the pool <c>mm_seg_&lt;s&gt;</c>. Clicks past it are ignored. The bundled big map has 64.</summary>
+    /// <summary>
+    /// Segments a trace can have: the pool <c>mm_seg_&lt;s&gt;</c>. The trace is a curve through the clicks, cut into
+    /// segments by length (one per cell and a half, up to 6 between two clicks); a click that would need more than the
+    /// pool is ignored. The bundled big map has 256.
+    /// </summary>
     public int DrawSegments { get; init; }
 }

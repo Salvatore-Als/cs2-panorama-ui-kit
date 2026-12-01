@@ -208,7 +208,7 @@
         "hidden",
         "gx-*"
       ],
-      "doc": "Trace segment s, X axis: `gx-N` puts its start on column N's centre. Author it `hidden`."
+      "doc": "Trace segment s, X axis: `gx-N` puts its start N quarter cells from the left (column c's centre is `gx-(4c+2)`). Author it `hidden`."
     },
     {
       "id": "mm_seg_{s}_y",
@@ -216,7 +216,7 @@
       "classes": [
         "gy-*"
       ],
-      "doc": "Y axis of the segment: `gy-N`, row N's centre."
+      "doc": "Y axis of the segment: `gy-N`, N quarter cells from the top."
     },
     {
       "id": "mm_seg_{s}_bar",

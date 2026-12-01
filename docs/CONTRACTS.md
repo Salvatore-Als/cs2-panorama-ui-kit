@@ -463,8 +463,8 @@ Placeholders: `{m}` = each of `marks`, `{c}` = each of `draw`, `{r}` = each of `
 | `id="mm_mark_{m}_label"` | panel | no | `empty` | Label of the marker, `empty` when blank. |
 | `id="mm_draw"` | panel | no | click | The drawing layer over the map, under the markers: the cell grid and the trace. Shown by `draw` on mm_frame. |
 | `id="mm_cell_{c}_{r}"` | button | no | click | A drawing cell, column c, row r: a click adds a point to the trace. |
-| `id="mm_seg_{s}"` | panel | no | `hidden`, `gx-*` | Trace segment s, X axis: `gx-N` puts its start on column N's centre. Author it `hidden`. |
-| `id="mm_seg_{s}_y"` | panel | no | `gy-*` | Y axis of the segment: `gy-N`, row N's centre. |
+| `id="mm_seg_{s}"` | panel | no | `hidden`, `gx-*` | Trace segment s, X axis: `gx-N` puts its start N quarter cells from the left (column c's centre is `gx-(4c+2)`). Author it `hidden`. |
+| `id="mm_seg_{s}_y"` | panel | no | `gy-*` | Y axis of the segment: `gy-N`, N quarter cells from the top. |
 | `id="mm_seg_{s}_bar"` | panel | no | `len-*`, `ang-*` | The segment's line: `len-N` its length in eighths of a cell, `ang-N` its angle in half degrees clockwise from east. A dot is len-0. |
 | `id="mm_draw_hint"` | panel | no | click | The hint under the map: the keys that draw and erase. Shown by `draw` on mm_frame. |
 | `id="mm_draw_clear"` | button | no | click | The hint's erase part, a button: a click erases the trace. |

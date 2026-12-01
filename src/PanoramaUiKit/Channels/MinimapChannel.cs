@@ -84,6 +84,9 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         /// <summary>The player's trace: drawing-grid cells, in click order. Goes with the viewer, so a closed map loses it.</summary>
         public readonly List<(int C, int R)> Trace = [];
 
+        /// <summary>The trace as drawn: the curve through <see cref="Trace"/>, in quarter cells (<see cref="Smooth"/>).</summary>
+        public readonly List<(int X, int Y)> Drawn = [];
+
         /// <summary>Attack2 held at the last read: a press is the edge from up to down.</summary>
         public bool Attack2Held { get; set; }
     }
@@ -171,6 +174,7 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
 
         // A Show opens the map anew: no trace from before.
         viewer.Trace.Clear();
+        viewer.Drawn.Clear();
         viewer.Attack2Held = true;
 
         Sample(player, viewer);
@@ -528,9 +532,17 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
     private static readonly Regex CellButton = new(@"^mm_cell_(\d+)_(\d+)$", RegexOptions.Compiled);
     private const string ClearId = "mm_draw_clear";
 
-    /// <summary><c>len-N</c>: N eighths of a cell. <c>ang-N</c>: N half degrees (tools/minimap_css.py LENGTH_STEPS, ANGLE_STEPS).</summary>
+    /// <summary>
+    /// <c>gx-N</c> / <c>gy-N</c>: N quarter cells. <c>len-N</c>: N eighths of a cell. <c>ang-N</c>: N half degrees
+    /// (tools/minimap_css.py POSITION_STEPS, LENGTH_STEPS, ANGLE_STEPS).
+    /// </summary>
+    private const int PositionSteps = 4;
     private const int LengthSteps = 8;
     private const int AngleSteps = 2;
+
+    /// <summary>A span of the curve gets one segment per this many cells, at most <see cref="MaxSteps"/>.</summary>
+    private const double CellsPerStep = 1.5;
+    private const int MaxSteps = 6;
 
     // Drawing ---------------------------------------------------------------------------------------
 
@@ -538,18 +550,73 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
     private bool Draws(Viewer viewer) =>
         viewer.Options is { Draw: true } && _layout is { Interactive: true, DrawCells: > 0, DrawSegments: > 0 };
 
-    /// <summary>A point at cell (c, r), joined to the last one. Past the pool, or on the last point, nothing.</summary>
+    /// <summary>
+    /// A point at cell (c, r): the curve through the trace now runs on to it, the last span bending as the next point
+    /// comes. On the last point, or when the curve would need more segments than the pool has, nothing.
+    /// </summary>
     private void AddPoint(CCSPlayerController player, Viewer viewer, int c, int r)
     {
         int cells = _layout.DrawCells;
-        if (c < 0 || r < 0 || c >= cells || r >= cells || viewer.Trace.Count >= _layout.DrawSegments
-            || (viewer.Trace.Count > 0 && viewer.Trace[^1] == (c, r)))
+        if (c < 0 || r < 0 || c >= cells || r >= cells || (viewer.Trace.Count > 0 && viewer.Trace[^1] == (c, r)))
         {
             return;
         }
 
         viewer.Trace.Add((c, r));
-        PaintSegment(player, viewer, viewer.Trace.Count - 1);
+        List<(int X, int Y)> drawn = Smooth(viewer.Trace, cells);
+        if (drawn.Count > _layout.DrawSegments)
+        {
+            viewer.Trace.RemoveAt(viewer.Trace.Count - 1);
+            return;
+        }
+
+        viewer.Drawn.Clear();
+        viewer.Drawn.AddRange(drawn);
+        PaintTrace(player, viewer);
+    }
+
+    /// <summary>
+    /// The curve through the clicked cells (a Catmull-Rom spline: it passes through every point), as points in quarter
+    /// cells. Each span is cut by its length, so a long one stays round and a short one costs a segment or two.
+    /// </summary>
+    private static List<(int X, int Y)> Smooth(List<(int C, int R)> trace, int cells)
+    {
+        List<(int X, int Y)> drawn = [];
+        (double X, double Y) At(int i)
+        {
+            (int c, int r) = trace[Math.Clamp(i, 0, trace.Count - 1)];
+            return ((c + 0.5) * PositionSteps, (r + 0.5) * PositionSteps);
+        }
+
+        void Add(double x, double y)
+        {
+            int max = cells * PositionSteps;
+            (int X, int Y) point = (Math.Clamp((int)Math.Round(x), 0, max), Math.Clamp((int)Math.Round(y), 0, max));
+            if (drawn.Count == 0 || drawn[^1] != point)
+            {
+                drawn.Add(point);
+            }
+        }
+
+        (double startX, double startY) = At(0);
+        Add(startX, startY);
+        for (int i = 0; i + 1 < trace.Count; i++)
+        {
+            (double x0, double y0) = At(i - 1);
+            (double x1, double y1) = At(i);
+            (double x2, double y2) = At(i + 1);
+            (double x3, double y3) = At(i + 2);
+            double cellsLong = Math.Sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)) / PositionSteps;
+            int steps = Math.Clamp((int)Math.Ceiling(cellsLong / CellsPerStep), 1, MaxSteps);
+            for (int k = 1; k <= steps; k++)
+            {
+                double t = (double)k / steps, t2 = t * t, t3 = t2 * t;
+                Add(0.5 * (2 * x1 + (x2 - x0) * t + (2 * x0 - 5 * x1 + 4 * x2 - x3) * t2 + (3 * x1 - x0 - 3 * x2 + x3) * t3),
+                    0.5 * (2 * y1 + (y2 - y0) * t + (2 * y0 - 5 * y1 + 4 * y2 - y3) * t2 + (3 * y1 - y0 - 3 * y2 + y3) * t3));
+            }
+        }
+
+        return drawn;
     }
 
     /// <summary>Erases one player's trace on this layout.</summary>
@@ -561,25 +628,26 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
         }
 
         viewer.Trace.Clear();
+        viewer.Drawn.Clear();
         PaintTrace(player, viewer);
     }
 
     /// <summary>
-    /// Segment <paramref name="index"/>: from point index-1 to point index, the first one a dot. <c>gx-N</c> / <c>gy-N</c>
-    /// put its start on a cell's centre, <c>len-N</c> its length in eighths of a cell, <c>ang-N</c> its angle in half degrees
-    /// clockwise from east: a line within a pixel of both points.
+    /// Segment <paramref name="index"/>: from point index-1 of the drawn curve to point index, the first one a dot.
+    /// <c>gx-N</c> / <c>gy-N</c> put its start on the quarter-cell grid, <c>len-N</c> its length in eighths of a cell,
+    /// <c>ang-N</c> its angle in half degrees clockwise from east.
     /// </summary>
     private void PaintSegment(CCSPlayerController player, Viewer viewer, int index)
     {
         ClientState client = viewer.Client;
         string id = $"mm_seg_{index}";
-        (int c, int r) = viewer.Trace[index];
-        (int fromC, int fromR) = index == 0 ? (c, r) : viewer.Trace[index - 1];
-        (int dx, int dy) = (c - fromC, r - fromR);
-        int length = (int)Math.Round(Math.Sqrt(dx * dx + dy * dy) * LengthSteps);
+        (int x, int y) = viewer.Drawn[index];
+        (int fromX, int fromY) = index == 0 ? (x, y) : viewer.Drawn[index - 1];
+        (int dx, int dy) = (x - fromX, y - fromY);
+        int length = (int)Math.Round(Math.Sqrt(dx * dx + dy * dy) * LengthSteps / PositionSteps);
         int angle = length == 0 ? 0 : ((int)Math.Round(Math.Atan2(dy, dx) * 180.0 / Math.PI * AngleSteps) + 360 * AngleSteps) % (360 * AngleSteps);
-        client.Group(player, id, "gx", $"gx-{fromC}");
-        client.Group(player, $"{id}_y", "gy", $"gy-{fromR}");
+        client.Group(player, id, "gx", $"gx-{fromX}");
+        client.Group(player, $"{id}_y", "gy", $"gy-{fromY}");
         client.Group(player, $"{id}_bar", "len", $"len-{length}");
         client.Group(player, $"{id}_bar", "ang", $"ang-{angle}");
         client.Class(player, id, "hidden", false);
@@ -590,7 +658,7 @@ internal sealed class MinimapChannel : LayoutChannel<MinimapChannel.Viewer>
     {
         for (int s = 0; s < _layout.DrawSegments; s++)
         {
-            if (s < viewer.Trace.Count)
+            if (s < viewer.Drawn.Count)
             {
                 PaintSegment(player, viewer, s);
             }

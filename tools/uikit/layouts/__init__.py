@@ -19,7 +19,7 @@ from uikit.paths import LAYOUTS_DIR, STYLES_DIR
 BUNDLED_PREFIX = "uikit_"
 
 EXTRA_BUNDLED: dict[str, tuple[str, dict[str, str]]] = {
-    "uikit_bigmap": ("minimap", {"draw": "48", "segments": "64"}),
+    "uikit_bigmap": ("minimap", {"draw": "48", "segments": "256"}),
 }
 """More bundled layouts on an existing contract: name -> (component, parameters). Same builder, their own stylesheet."""
 
