@@ -1130,7 +1130,7 @@ def compass(
         body=body,
         description=(
             f"Compass: a tactical ruler of 5-degree cells (-180..540) in a clipped viewport, {pins} pin(s) over it,\n"
-            "the heading boxed under the caret, its 16-point direction beside the ruler.\n"
+            "a marker and the heading under the caret, its 16-point direction beside the ruler.\n"
             "hd-N on cp_strip slides the heading under the caret; rel-N / edge-l / edge-r on a pin place it."
         ),
     )
