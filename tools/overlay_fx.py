@@ -102,12 +102,6 @@ def spot(c: str, stop: float = 30, at=(50, 50), rx: float = 71, ry: float = 71) 
                   f"color-stop( {num(stop / 100)}, {clear(c)} ), to( {clear(c)} ) );"])
 
 
-def band(c: str, a: float, mid: float, b: float) -> Layer:
-    """A ring: clear, colour at mid, clear."""
-    return Layer([f"background-color: gradient( radial, 50% 50%, 0% 0%, 71% 71%, from( {clear(c)} ), color-stop( {num(a / 100)}, {clear(c)} ), "
-                  f"color-stop( {num(mid / 100)}, {c} ), color-stop( {num(b / 100)}, {clear(c)} ), to( {clear(c)} ) );"])
-
-
 SIDES = {"to top": ("0% 100%", "0% 0%"), "to bottom": ("0% 0%", "0% 100%"), "to right": ("0% 0%", "100% 0%"), "to left": ("100% 0%", "0% 0%")}
 
 
@@ -133,7 +127,10 @@ def blur(cqw: float) -> Layer:
 
 
 def texture(name: str, o: float = 1) -> Layer:
-    return Layer([f'background-image: url( "{TEXTURE_URL}/{name}.vsvg" );', "background-size: 100% 100%;", "background-repeat: no-repeat;"], o)
+    # wash-color in the texture's own colour: no change in game, and the preview (which tints the kit's SVGs) gets it right.
+    wash = TEXTURE_SPECS[name][1]
+    return Layer([f'background-image: url( "{TEXTURE_URL}/{name}.vsvg" );', "background-size: 100% 100%;", "background-repeat: no-repeat;",
+                  f"wash-color: {wash};"], o)
 
 
 def corners(c: str, r: float = 40) -> list[Layer]:
@@ -143,107 +140,60 @@ def corners(c: str, r: float = 40) -> list[Layer]:
             for x, y in ((0, 0), (100, 0), (0, 100), (100, 100))]
 
 
-def ring(c: str, dur: float = 1.6) -> Layer:
-    return band(c, 52, 56, 61).a("ring", dur, "ease-out")
-
-
 # Textures (SVG, 1920 x 1080 viewBox stretched over the screen) ---------------------------------------
 
 def svg(body: str) -> str:
     return f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' preserveAspectRatio='none'>{body}</svg>\n"
 
 
-def tex_shards(r: random.Random, c: str) -> str:
-    p = ""
-    for i in range(22):
-        side, t, w, h = i % 4, r.random(), 4 + r.random() * 9, 8 + r.random() * 22
-        if side == 0:
-            x = t * 160; pts = [(x, 0), (x + w, 0), (x + w / 2 + (r.random() - .5) * 6, h)]
-        elif side == 1:
-            x = t * 160; pts = [(x, 90), (x + w, 90), (x + w / 2, 90 - h)]
-        elif side == 2:
-            y = t * 90; pts = [(0, y), (0, y + w), (h * 1.3, y + w / 2)]
-        else:
-            y = t * 90; pts = [(160, y), (160, y + w), (160 - h * 1.3, y + w / 2)]
-        p += f"<polygon points='{' '.join(f'{a:.1f},{b:.1f}' for a, b in pts)}' fill='{c}' fill-opacity='{.35 + r.random() * .45:.2f}'/>"
-    return svg(p)
-
-
-def tex_icicles(r: random.Random, c: str) -> str:
-    p, x = "", 0.0
-    while x < 160:
-        w, h = 3 + r.random() * 6, 6 + r.random() * 20
-        p += f"<polygon points='{x:.1f},0 {x + w:.1f},0 {x + w / 2:.1f},{h:.1f}' fill='{c}' fill-opacity='{.5 + r.random() * .4:.2f}'/>"
-        x += w * (.7 + r.random() * .5)
-    return svg(p)
-
-
-def tex_cracks(r: random.Random, c: str) -> str:
-    cx, cy, d = 40 + r.random() * 80, 22 + r.random() * 46, ""
-    for i in range(11):
-        ang = i / 11 * math.tau + r.random() * .4
-        x, y = cx, cy
-        d += f"M{cx:.1f} {cy:.1f}"
-        for _ in range(6):
-            ln = 6 + r.random() * 12
-            x += math.cos(ang + (r.random() - .5) * .9) * ln
-            y += math.sin(ang + (r.random() - .5) * .9) * ln * .7
-            d += f" L{x:.1f} {y:.1f}"
-    return svg(f"<path d='{d}' fill='none' stroke='{c}' stroke-width='.45' stroke-opacity='.85'/><circle cx='{cx:.1f}' cy='{cy:.1f}' r='2.2' fill='{c}' fill-opacity='.5'/>")
-
-
-def tex_frost(r: random.Random, c: str) -> str:
-    d = ""
-    for ox, oy, dx, dy in ((0, 0, 1, 1), (160, 0, -1, 1), (0, 90, 1, -1), (160, 90, -1, -1)):
-        for _ in range(26):
-            dist, a = r.random() * 34, r.random() * math.pi / 2
-            x, y = ox + dx * math.cos(a) * dist * 1.4, oy + dy * math.sin(a) * dist
-            ln, b = 2 + r.random() * 5, r.random() * math.pi
-            for k in range(3):
-                g = b + k * math.pi / 3
-                d += f"M{x - math.cos(g) * ln:.1f} {y - math.sin(g) * ln:.1f} L{x + math.cos(g) * ln:.1f} {y + math.sin(g) * ln:.1f}"
-    return svg(f"<path d='{d}' stroke='{c}' stroke-width='.35' stroke-opacity='.9'/>")
-
-
-def tex_noise(r: random.Random, c: str, n: int = 700) -> str:
-    return svg("".join(f"<rect x='{r.random() * 160:.1f}' y='{r.random() * 90:.1f}' width='.7' height='.7' fill='{c}' fill-opacity='{r.random() * .9:.2f}'/>" for _ in range(n)))
-
-
-def tex_hex(_: random.Random, c: str) -> str:
-    s, h, d = 6, 6 * math.sqrt(3) / 2, ""
-    for row in range(12):
-        for col in range(18):
-            cx, cy = col * s * 1.5, row * h * 2 + (h if col % 2 else 0)
-            d += "M" + " L".join(f"{cx + s * .9 * math.cos(math.pi / 3 * k):.1f} {cy + s * .9 * math.sin(math.pi / 3 * k):.1f}" for k in range(6)) + " Z"
-    return svg(f"<path d='{d}' fill='none' stroke='{c}' stroke-width='.3'/>")
-
-
 def tex_scan(_: random.Random, c: str) -> str:
     return svg("".join(f"<rect x='0' y='{y * .9:.1f}' width='160' height='.25' fill='{c}'/>" for y in range(100)))
 
 
-def tex_bubbles(r: random.Random, c: str) -> str:
-    return svg("".join(f"<circle cx='{r.random() * 160:.1f}' cy='{(r.random() * 22 if r.random() < .5 else 68 + r.random() * 22):.1f}' r='{1.5 + r.random() * 3.5:.1f}' fill='none' stroke='{c}' stroke-width='.6'/>" for _ in range(11)))
+def tex_noise(r: random.Random, c: str, n: int = 500) -> str:
+    return svg("".join(f"<rect x='{r.random() * 160:.1f}' y='{r.random() * 90:.1f}' width='.6' height='.6' fill='{c}' fill-opacity='{r.random() * .9:.2f}'/>" for _ in range(n)))
 
 
-def tex_drips(r: random.Random, c: str) -> str:
-    p = "<defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'>" \
-        f"<stop offset='0' stop-color='{c}'/><stop offset='.7' stop-color='{c}' stop-opacity='.8'/><stop offset='1' stop-color='{c}' stop-opacity='0'/></linearGradient></defs>"
-    for _ in range(7):
-        x, w, h = 4 + r.random() * 150, .6 + r.random() * .9, 16 + r.random() * 40
-        p += f"<rect x='{x:.1f}' y='0' width='{w:.2f}' height='{h:.1f}' rx='{w / 2:.2f}' fill='url(#g)'/>"
-    return svg(p)
+def tex_ecg(_: random.Random, c: str) -> str:
+    """A heart monitor's trace, low in the middle: flat, a beat, flat. The 160 x 90 box keeps the screen's ratio."""
+    y = 80
+    beat = [(0, 0), (3, 0), (4.5, -1.2), (6, 0), (7.5, 0), (8.3, 1.4), (9.6, -9), (11, 5), (12, 0), (14, 0), (16, -2.2), (18.5, 0), (21, 0)]
+    pts = [(56, y)] + [(70 + dx, y + dy) for dx, dy in beat] + [(104, y)]
+    d = "M" + " L".join(f"{x:.1f} {yy:.1f}" for x, yy in pts)
+    return svg(f"<path d='{d}' fill='none' stroke='{c}' stroke-opacity='.35' stroke-width='1.6' stroke-linejoin='round'/>"
+               f"<path d='{d}' fill='none' stroke='{c}' stroke-width='.45' stroke-linejoin='round'/>")
 
 
-TEXTURE_KINDS = {"shards": tex_shards, "icicles": tex_icicles, "cracks": tex_cracks, "frost": tex_frost, "noise": tex_noise,
-                 "hex": tex_hex, "scan": tex_scan, "bubbles": tex_bubbles, "drips": tex_drips}
+def tex_claws(_: random.Random, c: str) -> str:
+    """Three claw marks across the right of the screen, thin at both ends."""
+    marks = ""
+    for i in range(3):
+        x0, y0 = 118 + i * 7, 14 + i * 3
+        x1, y1 = x0 + 16, y0 + 52
+        mx, my = (x0 + x1) / 2 + 3.5, (y0 + y1) / 2
+        marks += (f"<path d='M{x0:.1f} {y0:.1f} Q{mx + 1.4:.1f} {my:.1f} {x1:.1f} {y1:.1f} Q{mx - 1.4:.1f} {my:.1f} {x0:.1f} {y0:.1f} Z' "
+                  f"fill='{c}' fill-opacity='.85'/>")
+    return svg(marks)
+
+
+def tex_bolts(r: random.Random, c: str) -> str:
+    """Jagged sparks reaching in from the four edges."""
+    d = ""
+    for x, y, dx, dy in ((0, 20, 1, .3), (0, 66, 1, -.2), (160, 30, -1, .2), (160, 74, -1, -.3), (44, 0, .2, 1), (118, 90, -.2, -1)):
+        d += f"M{x} {y}"
+        for _ in range(6):
+            x += dx * (3 + r.random() * 3) + (r.random() - .5) * 3 * abs(dy)
+            y += dy * (3 + r.random() * 3) + (r.random() - .5) * 3 * abs(dx)
+            d += f" L{x:.1f} {y:.1f}"
+    return svg(f"<path d='{d}' fill='none' stroke='{c}' stroke-opacity='.35' stroke-width='1.4' stroke-linejoin='round'/>"
+               f"<path d='{d}' fill='none' stroke='#ffffff' stroke-width='.35' stroke-linejoin='round'/>")
+
+
+TEXTURE_KINDS = {"scan": tex_scan, "noise": tex_noise, "ecg": tex_ecg, "claws": tex_claws, "bolts": tex_bolts}
 
 TEXTURE_SPECS = {
-    "shards_ice": ("shards", "#e6f7ff"), "icicles": ("icicles", "#e3f5ff"), "cracks_ice": ("cracks", "#e8f8ff"),
-    "frost": ("frost", "#ffffff"), "noise_soot": ("noise", "#000000"), "noise_lime": ("noise", "#e8ff7a"),
-    "noise_green": ("noise", "#c8ffb8"), "hex_blue": ("hex", "#6fb2ff"), "scan_orange": ("scan", "#ff7a1f"),
-    "scan_cyan": ("scan", "#7ae8ff"), "scan_green": ("scan", "#0a3d0a"), "bubbles_hot": ("bubbles", "#ffb066"),
-    "drips_blood": ("drips", "#9a0012"),
+    "scan_green": ("scan", "#2bff6a"), "noise_red": ("noise", "#ff3b2b"), "ecg_red": ("ecg", "#ff3b3b"),
+    "claws_red": ("claws", "#b3001b"), "bolts_blue": ("bolts", "#7fd8ff"),
 }
 
 
@@ -257,75 +207,43 @@ def title(color: str, glow: str, anim: tuple | None = None, size: int = 144, top
 
 
 EFFECTS: list[Effect] = [
-    # Frozen.
-    Effect("frozen1", "Givre aux coins.", corners("#dff4ffd9", 42)),
-    Effect("frozen2", "Cadre de glace : bord intérieur bleu glace et liseré blanc.", [inset("#bfe9ffe6", 8, 1.3), inset("#ffffffaa", 1.5, .2)]),
-    Effect("frozen3", "Éclats de glace plantés sur les bords.", [texture("shards_ice"), radial("#7fc3ff55", 50)]),
-    Effect("frozen4", "Buée : souffle blanc qui monte du bas et respire.", [spot("#ffffffbb", 55, (50, 100), 71, 141).a("pulse", 3.2)]),
-    Effect("frozen5", "Froid : monde bleuté, bords bleu nuit.", [fill("#5aa9ff", "multiply", .55), radial("#0a2a55cc", 45)]),
-    Effect("frozen6", "Givre qui gagne : avance des coins vers le centre.", [*(l.a("creep", 6) for l in corners("#e8f8ffe0", 46)), texture("frost")]),
-    Effect("frozen7", "Neige qui tombe devant la vue.", [Particles(34, "#ffffff", .5, "fall", 5)]),
-    Effect("frozen8", "Vitre gelée : monde flou derrière un verre blanchi.", [blur(.45), fill("#e6f6ff", "normal", .35)]),
-    Effect("frozen9", "Ralenti : bandes bleu nuit, monde bleuté.", [edge("to bottom", "#0b2440f2", 12), edge("to top", "#0b2440f2", 12), fill("#4f8fd9", "multiply", .4)]),
-    Effect("frozen10", "Coup de froid : flash bleu-blanc puis givre.", [fill("#d8f1ff", "normal", .9).a("flash", 2.4, "ease-out"), *corners("#dff4ffcc", 38)]),
-    Effect("frozen11", "Hypothermie : pulsation bleue lente.", [radial("#1d5fa8d9", 30, 95).a("throb", 2.8)]),
-    Effect("frozen12", "Stalactites qui pendent du haut.", [texture("icicles"), edge("to bottom", "#9fd2ff55", 25)]),
-    Effect("frozen13", "Craquelures de glace devant les yeux.", [texture("cracks_ice"), fill("#9fd2ff", "multiply", .3)]),
-    Effect("frozen14", "Aurore : voile vert-cyan qui ondule en haut.", [Layer(["background-color: gradient( linear, 0% 0%, 12% 100%, from( #38f5c066 ), color-stop( 0.3, #3a7bff44 ), color-stop( 0.55, #3a7bff00 ), to( #3a7bff00 ) );"]).a("drift", 8), radial("#04162acc", 45)]),
-    Effect("frozen15", "Engourdi : vignette bleu nuit lourde.", [radial("#06213ff2", 22, 80)]),
-    Effect("frozen16", "Scintillement : paillettes de glace.", [Particles(24, "#ffffff", .45, "twinkle", 2.2), *corners("#cfeeffaa", 36)]),
-    Effect("frozen17", "Banquise : glace qui monte du bas.", [edge("to top", "#d9f2ffd9", 22), texture("frost", .6)]),
-    Effect("frozen18", "Blizzard : écran blanchi, neige rapide.", [fill("#f2f8ff", "normal", .55).a("pulse", 2.5), Particles(40, "#ffffff", .4, "fall", 1.6, sx=-14)]),
-    Effect("frozen19", "Cryo néon : contour bleu glace qui pulse.", [inset("#4fd8ff", 4, .55).a("pulse", 1.4)]),
-    Effect("frozen20", "Gelé : teinte bleue, givre et glace aux coins.", [fill("#9fd6ff", "multiply", .5), texture("frost"), *corners("#e8f8ffcc", 40)]),
-    # Burning.
-    Effect("burn1", "Flammes qui lèchent le bas de l'écran.", [edge("to top", "#ff5a00e6", 32).a("flicker", .9), edge("to top", "#ffc93c99", 16).a("flicker", .7, "ease-in-out", .3)]),
-    Effect("burn2", "Bord incandescent.", [inset("#ff6a00", 6, .9).a("pulse", 1.2)]),
-    Effect("burn3", "Braises qui montent et s'éteignent.", [Particles(28, "#ffb238", .55, "spark", 2.6, area="bottom"), edge("to top", "#ff4a0088", 22)]),
-    Effect("burn4", "Chaleur : monde flou et orangé.", [blur(.25).a("pulse", 1.8), fill("#ff7a1f", "overlay", .35)]),
-    Effect("burn5", "Fumée grise qui passe.", [spot("#2a2a2acc", 50, (30, 80)).a("drift", 6), spot("#333333cc", 45, (75, 70)).a("drift", 6), spot("#2a2a2a99", 45, (60, 30)).a("drift", 8, "ease-in-out", -3)]),
-    Effect("burn6", "Bords carbonisés, liseré rougeoyant.", [*corners("#120804f2", 40), band("#ff6a1a77", 58, 68, 80).a("flicker", 1.2)]),
-    Effect("burn7", "Embrasement : flash orange puis voile rouge.", [fill("#ffb347", "normal", .9).a("flash", 2, "ease-out"), radial("#ff3a00aa", 35)]),
-    Effect("burn8", "Cendres qui tombent lentement.", [Particles(30, "#a3a3a3", .45, "fall", 7), fill("#5a4a3a", "multiply", .25)]),
-    Effect("burn9", "Feu au cœur : pulsation rouge-orange rapide.", [radial("#d01800d9", 30, 95).a("throb", 1.2)]),
-    Effect("burn10", "Calciné : monde brun-noir, grain de suie.", [fill("#3a1d0a", "multiply", .6), texture("noise_soot", .6), radial("#0d0400e6", 40)]),
-    Effect("burn11", "Les deux côtés flambent.", [edge("to right", "#ff5500cc", 20).a("flicker", .8), edge("to left", "#ff5500cc", 20).a("flicker", .8, "ease-in-out", .4)]),
-    Effect("burn12", "Lueur orange additive.", [fill("#ff7b1f", "screen", .35).a("pulse", 1.5)]),
-    Effect("burn13", "Napalm : monde orangé, feu jaune au sol.", [fill("#ff8c00", "multiply", .65), edge("to top", "#ffd24ad9", 40).a("flicker", .6)]),
-    Effect("burn14", "Étincelles vives et rapides.", [Particles(20, "#fff0a0", .35, "spark", 1.1)]),
-    Effect("burn15", "Fumée noire qui gonfle.", [radial("#0a0806f2", 18, 80).a("breathe", 4)]),
-    Effect("burn16", "Cloques : bulles de chaleur sur les bords.", [texture("bubbles_hot"), radial("#5a1a0099", 50)]),
-    Effect("burn17", "Ligne de feu : deux fronts qui se croisent en bas.", [edge("to top", "#ff6a00d9", 26).a("drift", 1.4), edge("to top", "#ffb000aa", 18).a("drift", 1.1, "ease-in-out", -.5)]),
-    Effect("burn18", "Surchauffe : balayage orange et bord chaud.", [texture("scan_orange", .25).a("flicker", 1.4), inset("#ff6a00aa", 4, .5)]),
-    Effect("burn19", "Brûlure lente : halo ambré qui respire.", [radial("#c4520ad9", 35).a("breathe", 3)]),
-    Effect("burn20", "En feu : flammes en bas et bord incandescent.", [edge("to top", "#ff5a00e6", 34).a("flicker", .8), inset("#ff6a00", 4, .5)]),
-    # Zombie.
-    Effect("zombie1", "Décomposé : monde sépia délavé, bords sombres.", [fill("#b08a5a", "multiply", .55), radial("#20160ad9", 40)]),
-    Effect("zombie2", "Rage : rouge sang qui scintille, bords noirs.", [fill("#7a0006", "multiply", .7).a("flicker", .5, "linear"), radial("#000000e6", 35, 95)]),
-    Effect("zombie3", "Fièvre jaune : monde jauni, bords bruns.", [fill("#c9b21e", "multiply", .55), radial("#3b3300cc", 40)]),
-    # Knocked.
-    Effect("knock1", "Ralenti dramatique, à terre : bandes noires, monde assombri, battement lent.", [edge("to bottom", "#000000f5", 14), edge("to top", "#000000f5", 14), fill("#3a0a0a", "multiply", .5), radial("#5a0008aa", 40).a("throb", 2.4)]),
-    # Other states.
-    Effect("poison", "Teinte violette et pulsation nauséeuse.", [fill("#7a2fb8", "multiply", .5), radial("#2a0a3dd9", 35).a("throb", 1.8)]),
-    Effect("electrocuted", "Flashs blancs et bord bleu qui grésille.", [fill("#dff4ff", "normal", .9).a("bolt", 1.2, "linear"), inset("#7ad7ff", 3, .4).a("flicker", .3, "linear")]),
-    Effect("flashbang", "Aveuglé : écran blanc qui revient lentement.", [fill("#ffffff", "normal", .95).a("flash", 3.5, "ease-out")]),
-    Effect("bleeding", "Saignement : coulures et vignette qui bat.", [texture("drips_blood").a("drip", 3.2, "ease-in"), radial("#8a000cb3", 40).a("throb", 1.4)]),
-    Effect("dizzy", "Étourdi : vignette qui tangue, monde flou.", [radial("#000000cc", 40).a("sway", 3), blur(.2)]),
-    Effect("radiation", "Teinte acide et grain qui grésille.", [fill("#c8ff1a", "multiply", .4), texture("noise_lime", .6).a("flicker", .25, "linear"), radial("#1a2a00cc", 40)]),
-    Effect("adrenaline", "Bord doré qui bat vite.", [inset("#ffd60a", 5, .6).a("throb", .7), radial("#ffb80055", 55)]),
-    Effect("stealth", "Furtif : monde teinté cyan, balayage discret.", [fill("#3ad1ff", "overlay", .3), band("#7ae8ff55", 45, 50, 55).a("scan", 3, "linear"), texture("scan_cyan", .15)]),
-    Effect("shield", "Bouclier : nid d'abeille bleu et bord.", [inset("#3a8bff", 3.5, .45), texture("hex_blue", .35)]),
-    Effect("heal", "Soin : halo vert, particules qui montent.", [radial("#2ecc71b3", 40).a("pulse", 1.6), Particles(14, "#7dffb0", .7, "rise", 2.8)]),
-    Effect("slowed", "Ralenti : monde bleu-violet, vignette lente.", [fill("#2d3a8c", "multiply", .4), radial("#000a1ee6", 30, 95).a("breathe", 4)]),
-    Effect("haste", "Accéléré : traînées blanches sur les côtés.", [edge("to right", "#ffffff55", 9).a("drift", .4, "linear"), edge("to left", "#ffffff55", 9).a("drift", .4, "linear", -.2), radial("#00000077", 50)]),
-    Effect("stunned", "Assommé : blanc qui palpite, une onde au centre.", [fill("#ffffff", "normal", .7).a("pulse", .9), ring("#ffffffcc", 1.2)]),
-    Effect("smoke", "Fumigène : écran voilé gris, volutes.", [fill("#9aa3a8", "normal", .8).a("pulse", 4), Particles(10, "#c3c9cc", 7, "floaty", 8)]),
-    Effect("nausea", "Nausée : teinte verdâtre, vignette qui tangue.", [fill("#9acd32", "overlay", .4), radial("#00000088", 40).a("sway", 2.4)]),
-    Effect("thermal", "Thermique : couleurs décalées vers l'orange et le bleu.", [fill("#ff4d00", "hue", .7), fill("#0026ff", "multiply", .3)]),
-    Effect("nightvision", "Vision nocturne : vert lumineux, grain et lignes.", [fill("#39ff14", "multiply", .6), texture("scan_green", .2), texture("noise_green", .35), radial("#001400e6", 40)]),
-    Effect("concussion", "Choc sourd : onde blanche et flou.", [ring("#ffffffcc", 1.4), blur(.2).a("pulse", 1.2)]),
-    Effect("spotted", "Repéré : bord rouge qui clignote.", [inset("#ff2d2d", 3, .35).a("tick", 1, "ease-out")]),
-    Effect("divine", "Protection divine : halo doré, poussière qui monte.", [radial("#ffd86bb3", 45).a("pulse", 2), Particles(18, "#fff3b0", .5, "rise", 4)]),
+    # An effect is a layer on top of the view, never a filter on it: no darkening, no multiply. Each one is a glow in the
+    # state's colour coming in from the edges (the middle stays clear) and one thing of its own (frost, embers, a heart
+    # monitor's trace...), with at most a slow animation or two.
+    Effect("freeze", "Gelé : givre blanc-bleu qui entre par les bords et les coins, paillettes de glace qui scintillent.",
+           [radial("#cfeaffcc", 45).a("soft", 4), *corners("#ffffff99", 24), inset("#e8f7ffb3", 2.5, .2),
+            Particles(16, "#ffffff", .25, "twinkle", 2.6)]),
+    Effect("burn", "En feu : chaleur orange qui monte du bas, bords qui vacillent, braises.",
+           [edge("to top", "#ff4d00cc", 30).a("soft", 1.4), radial("#ff5a1480", 50).a("soft", 1.9, "ease-in-out", .5),
+            inset("#ff7a1a80", 2.5, .2), Particles(16, "#ffb347", .3, "spark", 2.6, area="bottom")]),
+    Effect("poison", "Empoisonné : lueur vert acide sur les bords qui pulse lentement, bulles qui montent.",
+           [radial("#5be01fb3", 45).a("soft", 2.4), inset("#9dff5c66", 2.5, .2), Particles(14, "#b6ff7a", .3, "rise", 5)]),
+    Effect("zombie", "Zombie : lueur verdâtre sur les bords, griffures rouges à droite, battement rouge lent.",
+           [radial("#7fae3a99", 48), radial("#c0101066", 55).a("throb", 1.8), texture("claws_red", .85)]),
+    Effect("hurt", "Blessé : lueur rouge sur les bords et liseré qui battent comme un cœur.",
+           [radial("#e0101ccc", 45).a("throb", 1.1), inset("#ff1a1a8c", 2.5, .2).a("throb", 1.1)]),
+    Effect("zone", "Hors zone, tempête radioactive : poussière rouge chassée par le vent sur tout l'écran, grésillement rouge.",
+           [texture("noise_red", .45).a("flicker", .3, "linear"), Particles(40, "#ff4a3a", .35, "storm", 1.8)]),
+    Effect("shock", "Électrocuté : arcs électriques qui partent des bords, liseré bleu qui grésille, flashs brefs.",
+           [radial("#4fb8ff80", 50), texture("bolts_blue").a("bolt", 1.4, "linear"), inset("#6fd3ffcc", 2.5, .25).a("flicker", .4, "linear"),
+            fill("#dff4ff", "normal", .35).a("bolt", 1.4, "linear")]),
+    Effect("flashbang", "Aveuglé : écran blanc qui s'efface en 3 s. Un cycle de 30 s : au-delà, le flash revient.",
+           [fill("#ffffff", "normal", 1).a("blind", 30, "ease-out")]),
+    Effect("stun", "Sonné : éclair blanc bref, puis voile blanc qui palpite et monde flou.",
+           [blur(.15), fill("#ffffff", "normal", .9).a("blind", 30, "ease-out"), fill("#ffffff", "normal", .18).a("soft", 1.2)]),
+    Effect("knocked", "À terre : moniteur cardiaque en bas au centre, le tracé passe à chaque battement ; lueur rouge qui bat.",
+           [radial("#c0101080", 50).a("throb", 1.6), texture("ecg_red", .25), texture("ecg_red").a("sweep", 1.6, "linear")]),
+    Effect("heal", "Soin : halo vert doux qui respire, particules qui montent.",
+           [radial("#2ecc71a6", 42).a("soft", 2), inset("#7dffb059", 2.5, .2), Particles(14, "#7dffb0", .3, "rise", 3.2)]),
+    Effect("shield", "Bouclier : liseré bleu net et lueur bleue sur les bords.",
+           [radial("#1f6fff80", 48).a("soft", 2.6), inset("#5aa2ffcc", 2, .2)]),
+    Effect("adrenaline", "Adrénaline : liseré doré qui bat vite, chaleur sur les bords.",
+           [radial("#ffb80066", 50), inset("#ffd60acc", 2.5, .25).a("throb", .7)]),
+    Effect("smoke", "Fumée : voile gris clair, nappes plus denses qui gonflent lentement.",
+           [fill("#c3c9cc", "normal", .4).a("soft", 4), spot("#d0d5d8cc", 45, (25, 70), 60, 80).a("breathe", 6),
+            spot("#c3c9cccc", 45, (78, 35), 55, 75).a("breathe", 7, "ease-in-out", 2)]),
+    Effect("nightvision", "Vision nocturne : monde éclairci en vert, lignes fines, lueur verte sur les bords.",
+           [fill("#1f7a1f", "additive", .55), texture("scan_green", .12), radial("#2bff6a66", 50)]),
     # Custom: a full-screen picture your addon ships (a logo, a splash), nothing to change in the kit.
     *(Effect(f"custom{n}", f"Effet perso {n} : l'image panorama/images/custom_game/uikit/overlay/custom/custom_{n}.png (1920 x 1080, transparente "
              f"autour de ce qu'elle montre) + custom_{n}_png.vtex, livrées par ton addon, sur tout l'écran. Rien tant qu'elle n'existe pas.",
@@ -341,6 +259,8 @@ EFFECTS: list[Effect] = [
 
 OPACITY = {
     "pulse": [((0, 100), .45), ((50,), 1)],
+    "soft": [((0, 100), .7), ((50,), 1)],
+    "blind": [((0, 3), 1), ((12, 100), 0)],
     "throb": [((0, 45, 100), .35), ((9,), 1), ((18,), .55), ((27,), .95)],
     "flicker": [((0, 51, 100), 1), ((12,), .45), ((22,), .9), ((37,), .55), ((66,), .35), ((81,), .85)],
     "flash": [((0,), 1), ((22, 100), 0)],
@@ -350,13 +270,6 @@ OPACITY = {
 
 TRANSFORM = {
     "breathe": [((0, 100), "scale3d( 1, 1, 1 )"), ((50,), "scale3d( 1.09, 1.09, 1 )")],
-    "creep": [((0, 100), "scale3d( 1.4, 1.4, 1 )"), ((50,), "scale3d( 1, 1, 1 )")],
-    "drift": [((0, 100), "translate3d( -77px, 0px, 0px )"), ((50,), "translate3d( 77px, 0px, 0px )")],
-    "shake": [((0, 100), "translate3d( 0px, 0px, 0px )"), ((20,), "translate3d( -23px, 9px, 0px )"), ((40,), "translate3d( 19px, -11px, 0px )"),
-              ((60,), "translate3d( -15px, -6px, 0px )"), ((80,), "translate3d( 17px, 10px, 0px )")],
-    "sway": [((0, 100), "rotateZ( -2.5deg ) scale3d( 1.08, 1.08, 1 )"), ((50,), "rotateZ( 2.5deg ) scale3d( 1.08, 1.08, 1 )")],
-    "scan": [((0,), "translate3d( 0px, -1080px, 0px )"), ((100,), "translate3d( 0px, 1080px, 0px )")],
-    "drip": [((0,), "scale3d( 1, 0, 1 )"), ((70, 100), "scale3d( 1, 1, 1 )")],
 }
 
 
@@ -382,9 +295,12 @@ class Keyframes:
         if anim in OPACITY:
             o = round(opacity * 100)
             return self.add(f"fx{anim}{letters(o)}", [(at, f"opacity: {num(opacity * f)};") for at, f in OPACITY[anim]])
-        if anim == "ring":
+        if anim == "sweep":
+            # The trace sits between 35% and 65% of the width (tex_ecg): uncover it left to right, then let it fade.
             o = round(opacity * 100)
-            return self.add(f"fxring{letters(o)}", [((0,), f"transform: scale3d( 0.12, 0.12, 1 ); opacity: {num(opacity)};"), ((100,), "transform: scale3d( 1.7, 1.7, 1 ); opacity: 0;")])
+            return self.add(f"fxsweep{letters(o)}", [((0,), f"clip: rect( 0%, 35%, 100%, 0% ); opacity: {num(opacity)};"),
+                                                     ((60,), f"clip: rect( 0%, 65%, 100%, 0% ); opacity: {num(opacity)};"),
+                                                     ((100,), "clip: rect( 0%, 65%, 100%, 0% ); opacity: 0;")])
         return self.add(f"fx{anim}", [(at, f"transform: {css};") for at, css in TRANSFORM[anim]])
 
     def particle(self, anim: str, opacity: float, sx: int) -> str:
@@ -397,6 +313,9 @@ class Keyframes:
                                    ((100,), f"transform: translate3d( {sx}px, 1170px, 0px ); opacity: {num(opacity * .6)};")])
         if anim == "spark":
             return self.add(name, [((0,), f"transform: translate3d( 0px, 0px, 0px ); opacity: {op};"), ((100,), f"transform: translate3d( {sx}px, -370px, 0px ); opacity: 0;")])
+        if anim == "storm":
+            return self.add(name, [((0,), "transform: translate3d( -200px, 0px, 0px ); opacity: 0;"), ((20, 80), f"opacity: {op};"),
+                                   ((100,), "transform: translate3d( 700px, 90px, 0px ); opacity: 0;")])
         if anim == "floaty":
             return self.add(name, [((0, 100), f"transform: translate3d( 0px, 0px, 0px ); opacity: {op};"), ((50,), f"transform: translate3d( {sx}px, -54px, 0px ); opacity: {op};")])
         if anim == "twinkle":
@@ -429,8 +348,6 @@ def render(effects: list[Effect]) -> str:
                 if part.anim:
                     name, dur, timing, delay = part.anim
                     css += animation(kf.layer(name, opacity), dur, timing, delay)
-                    if name == "drip":
-                        css.append("transform-origin: 50% 0%;")
                 out.append(f"{sel} .ov-fx-l{n} {{ {' '.join(css)} }}")
                 n += 1
             elif isinstance(part, Particles):

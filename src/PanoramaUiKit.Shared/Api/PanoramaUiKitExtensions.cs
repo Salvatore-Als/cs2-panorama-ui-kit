@@ -30,7 +30,7 @@ namespace PanoramaUiKit.Shared.Api;
 /// kit.Progress(player, Bars, "Defusing", seconds: 5);
 /// kit.Dial(player, Dials, "Dash", seconds: 8);
 /// kit.Screamer(player, Screamers, ScreamerNames.Momo);
-/// kit.Overlay(player, Overlays, OverlayEffects.Frozen5, seconds: 4);
+/// kit.Overlay(player, Overlays, OverlayEffects.Freeze, seconds: 4);
 /// </code>
 /// </summary>
 public static class PanoramaUiKitExtensions
