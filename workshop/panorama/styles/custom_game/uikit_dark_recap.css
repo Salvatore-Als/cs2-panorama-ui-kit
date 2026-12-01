@@ -37,7 +37,7 @@
 }
 
 .recap-veil {
-    background-color: #020202c9;
+    background-color: #020202f5;
 }
 
 .recap-glow {
@@ -102,7 +102,7 @@
     font-family: Stratum2 Bold;
     font-size: 132px;
     color: #f4f4f4;
-    text-shadow: 0px 0px 24px 2.0 #0000007d;
+    text-shadow: 0px 0px 24px 2.0 #00000099;
 }
 
 .recap-place-total {
@@ -203,7 +203,7 @@
     color: #f4f4f4;
     white-space: nowrap;
     text-overflow: shrink min( 13px ) ellipsis;
-    text-shadow: 0px 1px 3px 1.0 #000000a7;
+    text-shadow: 0px 1px 3px 1.0 #000000cc;
 }
 
 .recap-player-sub {
@@ -335,7 +335,7 @@
     color: #f4f4f4;
     white-space: nowrap;
     text-overflow: shrink min( 12px ) ellipsis;
-    text-shadow: 0px 1px 3px 1.0 #000000a7;
+    text-shadow: 0px 1px 3px 1.0 #000000cc;
 }
 
 .recap-row-sub {

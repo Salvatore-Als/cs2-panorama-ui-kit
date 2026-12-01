@@ -29,7 +29,7 @@
     border-top: 3px solid #a3a3a3;
     world-blur: gaussian( 4.0 );
     background-color: gradient( linear, 0% 0%, 0% 100%, from( #0d0d0d ), to( #090909 ) );
-    box-shadow: #000000a7 0px 18px 48px 0px;
+    box-shadow: #000000cc 0px 18px 48px 0px;
 
     opacity: 0;
     transform: translateX( -24px );

@@ -79,7 +79,7 @@
     padding: 3px;
     border-radius: 6px;
     border: 1px solid #ffffff1f;
-    background-color: #0d0d0dbd;
+    background-color: #0d0d0de6;
     box-shadow: #00000080 0px 4px 14px 0px;
 }
 
@@ -138,7 +138,7 @@
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #f4f4f4;
-    text-shadow: 0px 1px 2px 1.0 #000000a7;
+    text-shadow: 0px 1px 2px 1.0 #000000cc;
 }
 
 .minimap-title.empty { visibility: collapse; }
@@ -165,7 +165,7 @@
 
 .mm-seg-bar {
     background-color: #e0a24a;
-    box-shadow: #00000093 0px 0px 3px 0px;
+    box-shadow: #000000b3 0px 0px 3px 0px;
 }
 
 .minimap-hint {
@@ -175,7 +175,7 @@
     flow-children: right;
     padding: 5px 10px;
     border-radius: 3px;
-    background-color: #00000093;
+    background-color: #000000b3;
     border: 1px solid #ffffff14;
 }
 
@@ -458,7 +458,7 @@
 .minimap.arrow-wave .mm-mark.kind-self .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/arrow.vsvg" ); wash-color: #ffd75e; background-size: 60% 60%; }
 .minimap.arrow-wave .mm-mark.kind-self .mm-mark-halo { visibility: visible; animation-name: mm-still; border: 0px solid #00000000; background-color: #00000000; border: 2px solid #ffd75e; animation-name: mm-wave; animation-duration: 1.8s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
 .minimap.arrow-disc .mm-mark.kind-self .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/arrow.vsvg" ); wash-color: #ffffff; background-size: 56% 56%; }
-.minimap.arrow-disc .mm-mark.kind-self .mm-mark-halo { visibility: visible; animation-name: mm-still; border: 0px solid #00000000; background-color: #00000000; background-color: #1d6fe0; border: 2px solid #ffffff; box-shadow: #0000008b 0px 0px 4px 0px; }
+.minimap.arrow-disc .mm-mark.kind-self .mm-mark-halo { visibility: visible; animation-name: mm-still; border: 0px solid #00000000; background-color: #00000000; background-color: #1d6fe0; border: 2px solid #ffffff; box-shadow: #000000aa 0px 0px 4px 0px; }
 .minimap.arrow-badge .mm-mark.kind-self .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/arrow.vsvg" ); wash-color: #ffd75e; background-size: 52% 52%; }
 .minimap.arrow-badge .mm-mark.kind-self .mm-mark-halo { visibility: visible; animation-name: mm-still; border: 0px solid #00000000; background-color: #00000000; background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/arrows/badge.vsvg" ); background-size: 100% 100%; }
 .minimap.arrow-neon .mm-mark.kind-self .mm-mark-icon { background-image: url( "s2r://panorama/images/custom_game/uikit/minimap/arrows/neon.vsvg" ); wash-color: #ffffff00; background-size: 86% 86%; }

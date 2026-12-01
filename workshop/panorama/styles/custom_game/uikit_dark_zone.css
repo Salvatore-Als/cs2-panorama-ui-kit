@@ -44,7 +44,7 @@
     border-radius: 4px;
     border: 1px solid #ffffff14;
     border-top: 2px solid #a3a3a3;
-    background-color: #0d0d0dbd;
+    background-color: #0d0d0de6;
     box-shadow: #00000070 0px 4px 12px 0px;
     transition-property: background-color, border-color;
     transition-duration: 0.25s;
@@ -193,9 +193,9 @@
 .zone-status.outside .zone-state { color: #e0432f; }
 
 @keyframes 'zone-outside' {
-    0%   { background-color: #0d0d0dbd; }
+    0%   { background-color: #0d0d0de6; }
     50%  { background-color: #4a1610e6; }
-    100% { background-color: #0d0d0dbd; }
+    100% { background-color: #0d0d0de6; }
 }
 
 /* Bar: start position (20 steps) --------------------------------------------- */
@@ -319,7 +319,7 @@
     height: 10px;
     flow-children: right;
     overflow: clip;
-    background-color: #0d0d0dbd;
+    background-color: #0d0d0de6;
 }
 
 .zone-hazard-bar {
@@ -338,7 +338,7 @@
     padding: 14px 24px 16px 24px;
     border-left: 1px solid #f0a53166;
     border-right: 1px solid #f0a53166;
-    background-color: #0d0d0dc5;
+    background-color: #0d0d0df0;
 }
 
 .zone-alert-icon {

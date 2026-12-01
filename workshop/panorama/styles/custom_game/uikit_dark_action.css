@@ -71,7 +71,7 @@
     padding: 3px 10px 3px 3px;
     border-radius: 3px;
     border: 1px solid #ffffff14;
-    background-color: #0d0d0dbd;
+    background-color: #0d0d0de6;
     box-shadow: #00000080 0px 2px 8px 0px;
     overflow: noclip;
 }
@@ -94,7 +94,7 @@
     text-transform: uppercase;
     color: #cdcdcd;
     white-space: nowrap;
-    text-shadow: 0px 1px 2px 1.0 #000000bd;
+    text-shadow: 0px 1px 2px 1.0 #000000e6;
 }
 
 .action-text {
@@ -105,7 +105,7 @@
     letter-spacing: 0.4px;
     color: #f4f4f4;
     white-space: nowrap;
-    text-shadow: 0px 1px 2px 1.0 #000000a7;
+    text-shadow: 0px 1px 2px 1.0 #000000cc;
 }
 
 /* The object, as the kit's kickers: small capitals, spaced, in the prompt's accent. */
@@ -291,14 +291,14 @@
     padding: 5px 26px 5px 7px;
     border-radius: 4px;
     border-left: 2px solid #e0a24a;
-    background-color: gradient( linear, 0% 0%, 100% 0%, from( #0d0d0dc5 ), color-stop( 0.8, #0d0d0d90 ), to( #0d0d0d00 ) );
+    background-color: gradient( linear, 0% 0%, 100% 0%, from( #0d0d0df0 ), color-stop( 0.8, #0d0d0db0 ), to( #0d0d0d00 ) );
 }
 
 .action-l.plate .action-row {
     padding: 5px 7px 5px 26px;
     border-left: 0px solid #00000000;
     border-right: 2px solid #e0a24a;
-    background-color: gradient( linear, 100% 0%, 0% 0%, from( #0d0d0dc5 ), color-stop( 0.8, #0d0d0d90 ), to( #0d0d0d00 ) );
+    background-color: gradient( linear, 100% 0%, 0% 0%, from( #0d0d0df0 ), color-stop( 0.8, #0d0d0db0 ), to( #0d0d0d00 ) );
 }
 
 /* minimal: no pill, an outlined keycap, smaller text. */
@@ -322,7 +322,7 @@
 
 /* neon: a dark keycap with a cyan glow. */
 .action.neon .action-key {
-    background-color: #0a0a0abd;
+    background-color: #0a0a0ae6;
     border: 1px solid #4fd1e0aa;
     box-shadow: #4fd1e055 0px 0px 14px 0px;
 }
