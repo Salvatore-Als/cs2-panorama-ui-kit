@@ -32,7 +32,7 @@ public sealed class MinimapLayout : UiLayout
     public int Grid { get; init; } = 768;
 
     /// <summary>Markers <c>mm_mark_0</c>..<c>mm_mark_{Marks-1}</c>. Marks beyond it are not drawn.</summary>
-    public int Marks { get; init; } = 64;
+    public int Marks { get; init; } = 512;
 
     /// <summary><c>r-0</c>..<c>r-{Radii}</c>: a zone's radius, <c>r-{Radii}</c> being the width of the whole map. 768: a pixel a step on the big map.</summary>
     public int Radii { get; init; } = 768;

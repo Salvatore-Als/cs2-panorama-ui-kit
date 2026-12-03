@@ -432,11 +432,11 @@ Map in a corner: the map picture, the current zone (red) and the next one (white
 
 C#: `MinimapLayout / IMinimapService`
 
-Marker: `<!-- uikit:minimap marks=64 draw=0 segments=0 -->`
+Marker: `<!-- uikit:minimap marks=512 draw=0 segments=0 -->`
 
 Pool parameters (marker and C# layout descriptor must agree):
 
-- `marks` (default `64`): Markers in the pool (MinimapLayout.Marks).
+- `marks` (default `512`): Markers in the pool (MinimapLayout.Marks).
 - `draw` (default `0`): Drawing grid: draw x draw cell buttons over the map (MinimapLayout.DrawCells). 0 = no drawing.
 - `segments` (default `0`): Trace segments in the pool (MinimapLayout.DrawSegments).
 
