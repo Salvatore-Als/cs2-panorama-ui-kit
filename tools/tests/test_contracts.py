@@ -35,6 +35,7 @@ def test_every_component_has_a_contract(contracts: ContractSet) -> None:
         "status",
         "loadout",
         "randomizer",
+        "squad",
     }
 
 

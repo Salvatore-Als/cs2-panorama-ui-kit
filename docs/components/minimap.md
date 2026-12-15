@@ -34,7 +34,7 @@ static readonly MinimapLayout Minimap = new() { Name = "uikit_minimap" };
 
 | Property | Default | Meaning |
 |---|---|---|
-| `Marks` | `64` | Marker pool, `mm_mark_0`..`mm_mark_63`. Slot 0 is the player's arrow (with a pulsing halo) while `FollowSelf` is on. |
+| `Marks` | `512` | Marker pool, `mm_mark_0`..`mm_mark_511`. Slot 0 is the player's arrow (with a pulsing halo) while `FollowSelf` is on. |
 | `Grid` | `768` | `x-*` / `y-*` / `px-*` / `py-*` ladder of the stylesheet. Both bundled stylesheets have 768. |
 | `Radii` | `768` | `r-*` ladder: `r-768` is a radius as wide as the map, a pixel a step on the big map. |
 | `Zooms` | `150, 200, 300, 400` | `zoom-*` classes, in percent. |

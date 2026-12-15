@@ -25,6 +25,7 @@ using PanoramaUiKit.Shared.Randomizer;
 using PanoramaUiKit.Shared.Recap;
 using PanoramaUiKit.Shared.Roulette;
 using PanoramaUiKit.Shared.Screamers;
+using PanoramaUiKit.Shared.Squad;
 using PanoramaUiKit.Shared.Status;
 using PanoramaUiKit.Shared.Targets;
 using PanoramaUiKit.Shared.Toasts;
@@ -215,6 +216,7 @@ internal sealed class LayoutRegistry : IDisposable
         StatusLayout status => new StatusChannel(_plugin, status),
         LoadoutLayout loadout => new LoadoutChannel(_plugin, loadout),
         RandomizerLayout randomizer => new RandomizerChannel(_plugin, randomizer),
+        SquadLayout squad => new SquadChannel(_plugin, squad),
         _ => throw new ArgumentOutOfRangeException(nameof(layout), layout.GetType().Name, "Unknown layout type"),
     };
 
@@ -278,6 +280,8 @@ internal sealed class LayoutRegistry : IDisposable
             RandomizerLayout { Cells: < 3 } => "Cells must be at least 3",
             RandomizerLayout { Durations.Count: 0 } => "no Durations",
             RandomizerLayout randomizer when randomizer.WinnerCell < 0 || randomizer.WinnerCell >= randomizer.Cells => "WinnerCell must be one of the Cells",
+            SquadLayout { Rows: < 1 } => "Rows must be at least 1",
+            SquadLayout { Durations.Count: 0 } => "no Durations",
             _ => null,
         };
     }

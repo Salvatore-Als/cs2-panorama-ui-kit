@@ -1,0 +1,119 @@
+{
+  "component": "squad",
+  "csharp": "SquadLayout / ISquadService",
+  "summary": "Discreet list of players at the bottom left, above the money: a colour dot, the name, a thin health bar and the armour (kevlar, or kevlar and helmet). Down, reviving (a bar filled by the client) and dead each have their icon. Up to ten rows, rewritten in place: safe every tick.",
+  "params": {
+    "rows": {
+      "default": 10,
+      "doc": "Rows in the pool (SquadLayout.Rows). Members beyond it are not shown."
+    }
+  },
+  "repeat": {
+    "n": "rows"
+  },
+  "panels": [
+    {
+      "id": "sq_list",
+      "required": true,
+      "classes": [
+        "hidden",
+        "style-*",
+        "size-*",
+        "at-*",
+        "radar-*"
+      ],
+      "doc": "The list. Author it with class `hidden`; rows stack downwards from its top. `at-*` is SquadOptions.Placement: `at-tl` under the radar (default, clear of the chat), `at-bl` just above the money (the chat prints over it), `at-right` on the right edge, centred. `radar-sm|md|lg` (SquadOptions.RadarSize) is the size of the kit's corner minimap above it under `at-tl`. `size-sm`, `size-md`, `size-lg`, `size-xl` scale the whole list (SquadOptions.Size).",
+      "once": true
+    },
+    {
+      "id": "sq_{n}",
+      "required": true,
+      "classes": [
+        "hidden",
+        "style-*",
+        "st-*",
+        "hp-*",
+        "self",
+        "helmet",
+        "no-armor"
+      ],
+      "doc": "One member, top to bottom. Author it with class `hidden`; rows beyond the list keep it. `style-<colour>` is the dot's colour (SquadColors). `st-alive`, `st-down`, `st-revive` or `st-dead` is the state: down and reviving show their icon instead of the armour, dead a skull, an empty bar and a hollow dot. `hp-hi` (above 50), `hp-mid` (above 25) or `hp-lo` colours the bar. `self` is the viewer's own row. `helmet` swaps the kevlar icon for kevlar and helmet; `no-armor` hides the armour."
+    },
+    {
+      "id": "sq_{n}_hp",
+      "required": true,
+      "classes": [
+        "step-*"
+      ],
+      "doc": "The health bar's fill, a clip: `step-N` shows N*5 percent (N of 0..20)."
+    },
+    {
+      "id": "sq_{n}_rev",
+      "required": false,
+      "classes": [
+        "dur-*",
+        "run"
+      ],
+      "doc": "The revive fill over the health bar, shown under `st-revive`. `dur-N` is its seconds, `run` (one update later) fills it from empty to full by itself."
+    }
+  ],
+  "texts": [
+    {
+      "var": "sq_{n}_name",
+      "required": true,
+      "doc": "SquadMember.Name"
+    },
+    {
+      "var": "sq_{n}_armor",
+      "required": false,
+      "doc": "SquadMember.Armor, `100`"
+    },
+    {
+      "var": "sq_<key>",
+      "required": false,
+      "extra": true,
+      "doc": "SquadOptions.Texts[key]"
+    }
+  ],
+  "css": [
+    "hidden",
+    "size-sm",
+    "size-md",
+    "size-lg",
+    "size-xl",
+    "at-tl",
+    "at-bl",
+    "at-right",
+    "radar-sm",
+    "radar-md",
+    "radar-lg",
+    "st-alive",
+    "st-down",
+    "st-revive",
+    "st-dead",
+    "hp-hi",
+    "hp-mid",
+    "hp-lo",
+    "self",
+    "helmet",
+    "no-armor",
+    "step-20",
+    "run",
+    "dur-5",
+    "style-neutral",
+    "style-info",
+    "style-success",
+    "style-warn",
+    "style-danger",
+    "style-yellow",
+    "style-red",
+    "style-green",
+    "style-blue",
+    "style-pink",
+    "style-orange",
+    "style-cyan",
+    "style-purple",
+    "style-white",
+    "style-gold"
+  ]
+}

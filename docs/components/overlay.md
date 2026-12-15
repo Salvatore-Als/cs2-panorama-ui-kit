@@ -74,6 +74,27 @@ kit.Overlay(player, Overlays, OverlayEffects.Custom(1));   // your logo, until h
 
 Draw the picture at the screen's size and put the logo where you want it on it (a corner, the middle): the kit stretches it over the screen. For anything more (an animated effect, several layers), add it to `EFFECTS` in `tools/overlay_fx.py` and run the script.
 
+## Your own layout: a live screen (a drone camera, a scope)
+
+`Effect` is any name: it only puts `fx-<name>` on `ov_fx`. A layout of your own that follows the contract can draw anything inside `ov_fx` and drive it from `Classes` and `Texts`, both written on every `Show`:
+
+- `Classes` are free classes on `ov_fx` (a cursor position, a damage level, an alert colour); only the ones that changed are sent.
+- `Texts["hp"]` is written to the text slot `{s:ov_fx_hp}`; a key left out of the next `Show` is blanked.
+
+```csharp
+static readonly OverlayLayout DroneHud = new() { Name = "myplugin_drone" };
+
+kit.Overlays.Show(player, new OverlayOptions
+{
+    Layout = DroneHud,
+    Effect = "drone",
+    Texts = new Dictionary<string, string> { ["hp"] = "220", ["head"] = "219" },
+    Classes = ["head-12", "dmg-1"],
+});
+```
+
+Call it again to update the readout (several times a second is fine), `Hide` when the screen goes.
+
 ## When an effect does not show
 
 `debug1` is a plain magenta screen written in `uikit_overlay.css`, `debug2` a plain cyan one in `uikit_overlay_fx.css`:

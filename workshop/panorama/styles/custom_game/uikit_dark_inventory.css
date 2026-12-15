@@ -98,8 +98,9 @@
     horizontal-align: right;
     vertical-align: bottom;
     margin: 0px 3px 6px 0px;
-    height: 15px;
-    padding: 0px 4px;
+    /* No fixed height: Stratum2's tall ascent put the text low in a 15px box in game. The line box sizes it. */
+    line-height: 13px;
+    padding: 1px 4px 1px 4px;
     border-radius: 3px;
     background-color: #f4f4f4;
     box-shadow: #00000099 0px 1px 3px 0px;

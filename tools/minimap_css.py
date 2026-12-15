@@ -78,6 +78,12 @@ class Geometry:
         return round(value * self.scale)
 
 
+def fraction(value: float) -> str:
+    """A position to a hundredth of a pixel: even steps across the grid, the marker and the pan on the same ones."""
+    text = f"{value:.2f}".rstrip("0").rstrip(".")
+    return "0" if text == "-0" else text
+
+
 ICONS = {"": 14, "kind-self": 18, "kind-mate": 16, "kind-npc-boss": 20, "kind-cluster": 16}
 
 
@@ -150,9 +156,10 @@ def geometry(g: Geometry) -> str:
         "",
         "/* Grid: x-N / y-N, the centre of cell N minus half the marker cell. */",
     ]
-    # Whole pixels: the compiler has only ever been given whole ones here.
-    out += [f".x-{n} {{ x: {round(centre(n) - g.box / 2)}px; }}" for n in range(GRID)]
-    out += [f".y-{n} {{ y: {round(centre(n) - g.box / 2)}px; }}" for n in range(GRID)]
+    # Fractions of a pixel: whole ones moved a walking player by uneven 0 / 1px steps (a third of a pixel a cell on
+    # the corner map), which the zoom blew up into a flicker. The compiler takes them (x: 62.4px ships in other addons).
+    out += [f".x-{n} {{ x: {fraction(centre(n) - g.box / 2)}px; }}" for n in range(GRID)]
+    out += [f".y-{n} {{ y: {fraction(centre(n) - g.box / 2)}px; }}" for n in range(GRID)]
     out.append("")
     out.append(f"/* Radius: r-N, N/{RADII} of the map's width. */")
     for n in range(RADII + 1):
@@ -163,8 +170,8 @@ def geometry(g: Geometry) -> str:
     out.append("")
     out.append(f"/* Pan: px-N / py-N put the centre of cell N in the middle of the viewport; same glide as the markers. */")
     out.append(f".mm-pan, .mm-pan-y {{ transition-duration: {GLIDE:g}s; }}")
-    out += [f".mm-pan.px-{n} {{ transform: translateX( {round(g.map / 2 - centre(n))}px ); }}" for n in range(GRID)]
-    out += [f".mm-pan-y.py-{n} {{ transform: translateY( {round(g.map / 2 - centre(n))}px ); }}" for n in range(GRID)]
+    out += [f".mm-pan.px-{n} {{ transform: translateX( {fraction(g.map / 2 - centre(n))}px ); }}" for n in range(GRID)]
+    out += [f".mm-pan-y.py-{n} {{ transform: translateY( {fraction(g.map / 2 - centre(n))}px ); }}" for n in range(GRID)]
     out.append("")
     out.append(f"/* Heading: rot-N = {ROT_STEP:g}*N{ROT_MIN:+d} degrees clockwise from north, gliding like the markers. */")
     out.append(f".mm-mark-icon {{ transition-property: transform; transition-duration: {GLIDE:g}s; transition-timing-function: linear; }}")

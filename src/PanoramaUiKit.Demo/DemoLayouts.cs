@@ -22,6 +22,7 @@ using PanoramaUiKit.Shared.Randomizer;
 using PanoramaUiKit.Shared.Recap;
 using PanoramaUiKit.Shared.Roulette;
 using PanoramaUiKit.Shared.Screamers;
+using PanoramaUiKit.Shared.Squad;
 using PanoramaUiKit.Shared.Status;
 using PanoramaUiKit.Shared.Targets;
 using PanoramaUiKit.Shared.Toasts;
@@ -162,6 +163,10 @@ internal static class DemoLayouts
     private static readonly RandomizerLayout NightRandomizer = new() { Name = "uikit_randomizer" };
     private static readonly RandomizerLayout DarkRandomizer = Themed(NightRandomizer);
 
+    public static SquadLayout Squad => Theme == UiThemes.Dark ? DarkSquad : NightSquad;
+    private static readonly SquadLayout NightSquad = new() { Name = "uikit_squad" };
+    private static readonly SquadLayout DarkSquad = Themed(NightSquad);
+
     /// <summary>Same contract, its own stylesheet: the big map in the centre.</summary>
     public static MinimapLayout BigMap => Theme == UiThemes.Dark ? DarkBigMap : NightBigMap;
     private static readonly MinimapLayout NightBigMap = new() { Name = "uikit_bigmap", Interactive = true, DrawCells = 48, DrawSegments = 256 };
@@ -182,6 +187,6 @@ internal static class DemoLayouts
     public static IEnumerable<UiLayout> All =>
     [
         Toast, NeonToast, Banner, Announce, Abilities, Match, KillFeed, Victory, Roulette, Vote, Panel, Menu, Card, Target, Progress, Dial, Screamer, Overlay,
-        Compass, Inventory, Action, Zone, Comms, Recap, Minimap, BigMap, Hint, Status, Loadout, Randomizer,
+        Compass, Inventory, Action, Zone, Comms, Recap, Minimap, BigMap, Hint, Status, Loadout, Randomizer, Squad,
     ];
 }

@@ -103,6 +103,8 @@ SAMPLES_BY: dict[str, dict[str, str | list[str]]] = {
                  "r_cell_{n}_name": ["AK-47 | Redline", "AWP | Asiimov", "M4A4 | Howl", "Glock | Fade", "Deagle | Blaze"],
                  "r_cell_{n}_sub": ["Classifié", "Secret", "Contrebande", "Restreint", "Secret"],
                  "r_result_label": "Tu as obtenu", "r_result_name": "AWP | Asiimov", "r_result_sub": "Secret"},
+    "squad": {"sq_{n}_name": ["Salvatore", "Bobinette", "xXSniperXx", "Alice", "Zed", "Momo", "Lilou_FR", "Tank", "Pépito", "Ghost"],
+              "sq_{n}_armor": ["100", "42", "", "", "", "100", "67", "23", "", ""]},
     "target": {"tg_{p}_text": "Salvatore · 100 HP"},
     "toast": {"t_{p}_{n}_title": ["Zone qui se referme", "Kill confirmé", "Objectif atteint", "Nouvelle arme"],
               "t_{p}_{n}_kicker": ["Alerte", "+100", "Mission", "Loot"],
@@ -138,7 +140,7 @@ SAMPLES_BY: dict[str, dict[str, str | list[str]]] = {
 # Pools: how many instances of a repeated panel show at first. Placements: which one shows first.
 POOL_SHOW = {"inventory": 6, "roulette": 61, "menu": 6, "panel": 6, "abilities": 5, "victory": 4, "recap": 4, "vote": 5,
              "killfeed": 4, "card": 4, "minimap": 0, "action": 3, "toast": 3, "compass": 3, "hint": 3, "status": 6,
-             "loadout": 2, "randomizer": 20}
+             "loadout": 2, "randomizer": 20, "squad": 5}
 DEFAULT_OPTIONS = ["neutral", "md", "sq"]
 """A class group with one of these options starts on it (style-neutral, size-md, cap-sq)."""
 CYCLE = ("item-", "face-", "icon-", "scare-")
@@ -881,6 +883,17 @@ PRESETS: dict[str, list[list]] = {
     "inventory": [["inv_0", ["selected"], []], ["inv_4", ["depleted"], []],
                   *[[f"inv_{i}_icon", [f"item-{name}"], []] for i, name in
                     enumerate(["ammo", "medkit", "bandage", "battery", "grenade", "flashlight_on"])]],
+    # One row per state: self with kevlar and helmet, kevlar, reviving, down, dead; then five more for the 10-row pool.
+    "squad": [["sq_0", ["st-alive", "hp-hi", "self", "helmet", "style-yellow"], []], ["sq_0_hp", ["step-20"], []],
+              ["sq_1", ["st-alive", "hp-hi", "style-red"], []], ["sq_1_hp", ["step-13"], []],
+              ["sq_2", ["st-revive", "style-green", "no-armor"], []], ["sq_2_rev", ["dur-5", "run"], []],
+              ["sq_3", ["st-down", "hp-mid", "style-blue", "no-armor"], []], ["sq_3_hp", ["step-6"], []],
+              ["sq_4", ["st-dead", "style-pink", "no-armor"], []], ["sq_4_hp", ["step-0"], []],
+              ["sq_5", ["st-alive", "hp-hi", "helmet", "style-orange"], []], ["sq_5_hp", ["step-18"], []],
+              ["sq_6", ["st-alive", "hp-mid", "helmet", "style-cyan"], []], ["sq_6_hp", ["step-9"], []],
+              ["sq_7", ["st-alive", "hp-hi", "style-purple"], []], ["sq_7_hp", ["step-20"], []],
+              ["sq_8", ["st-alive", "hp-mid", "style-white", "no-armor"], []], ["sq_8_hp", ["step-6"], []],
+              ["sq_9", ["st-dead", "style-gold", "no-armor"], []], ["sq_9_hp", ["step-0"], []]],
     # The kit shows the single player (rc_solo + rc_stats) or the rows, never both: the squad here, solo by the flags.
     "recap": [["rc_solo", ["hidden"], []], ["rc_stats", ["hidden"], []], ["rc_rows", [], ["hidden"]]],
 }

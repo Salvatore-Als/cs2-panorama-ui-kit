@@ -41,6 +41,7 @@ namespace PanoramaUiKit.Demo;
 ///   UI/DemoPlugin.Status.cs     css_uikit_demo_status [one|two|six|timed|off]
 ///   UI/DemoPlugin.Loadout.cs    css_uikit_demo_loadout [two|three|wide|off]
 ///   UI/DemoPlugin.Randomizer.cs css_uikit_demo_randomizer [one|two|four|eight|fast|slow]
+///   UI/DemoPlugin.Squad.cs      css_uikit_demo_squad [five|ten|live|off] [sm|md|lg|xl] [radar|money|right] [radar-sm|md|lg]
 ///
 /// Every demo names the layout file it draws on (DemoLayouts.cs): there is no default.
 /// This file holds what they share: the capability, and the helpers to resolve it and to loop.
@@ -49,7 +50,7 @@ public sealed partial class DemoPlugin : BasePlugin
 {
     public override string ModuleName => "Panorama UI Kit Demo";
 
-    public override string ModuleVersion => "1.6.1";
+    public override string ModuleVersion => "1.7.0";
 
     public override string ModuleAuthor => "Kriax";
 

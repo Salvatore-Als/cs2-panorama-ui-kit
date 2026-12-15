@@ -3,10 +3,10 @@
     team bar, at-top against the edge, at-bottom above the inventory, at-tl under the radar, at-tr under the kill
     feed, at-right on the right edge, at-band in the strip of a match bar with "band" (uikit_match). Contract "compass".
 
-    Same footprint as before the ruler: a 432 x 58 frame and the direction beside it (8 + 44px).
+    Same footprint as before the ruler: a 504 x 58 frame and the direction beside it (8 + 44px).
 
-    The strip (#cp_strip) is a row of 5-degree cells from -180 to 540 degrees, 12px each (2.4px a degree), in a
-    432px viewport that clips it: 90 degrees either side of the caret. A tick in every cell, a three-digit number
+    The strip (#cp_strip) is a row of 5-degree cells from -180 to 540 degrees, 14px each (2.8px a degree), in a
+    504px viewport that clips it: 90 degrees either side of the caret. A tick in every cell, a three-digit number
     every 15 degrees, a letter every 45. The kit writes the heading as ONE class, hd-N = heading 2.5*N-90 (N of
     0..216), which slides the strip with a transform; it keeps the heading unwrapped near the last one, so turning
     past north moves the strip on instead of back. Under the caret, a marker and the heading (cp_deg, "247"); beside the
@@ -58,7 +58,7 @@
 
 /* Frame: the viewport, the pin layer over it, the caret and the heading, stacked (no flow). */
 .compass-frame {
-    width: 432px;
+    width: 504px;
     height: 58px;
     overflow: noclip;
 }
@@ -66,7 +66,7 @@
 /* Ruler ----------------------------------------------------------------------- */
 
 .compass-view {
-    width: 432px;
+    width: 504px;
     height: 38px;
     border-radius: 3px;
     border: 1px solid #ffffff14;
@@ -76,10 +76,10 @@
 }
 
 .compass-strip {
-    width: 1740px;
+    width: 2030px;
     height: 100%;
     flow-children: right;
-    transform: translateX( -222px );
+    transform: translateX( -259px );
     transition-property: transform;
     transition-duration: 0.06s;
     transition-timing-function: linear;
@@ -87,7 +87,7 @@
 
 /* Every cell the same width: hd-N is pure arithmetic. Labels are wider than a cell and spill out of it. */
 .compass-cell {
-    width: 12px;
+    width: 14px;
     height: 100%;
     overflow: noclip;
 }
@@ -107,11 +107,11 @@
     background-color: #ffffffaa;
 }
 
-/* 36px wide, centred on the 12px cell. */
+/* 36px wide, centred on the 14px cell. */
 .compass-num,
 .compass-letter {
     width: 36px;
-    x: -12px;
+    x: -11px;
     text-align: center;
 }
 
@@ -225,7 +225,7 @@
 /* Pins ---------------------------------------------------------------------- */
 
 .compass-pins {
-    width: 432px;
+    width: 504px;
     height: 58px;
     overflow: noclip;
 }
@@ -235,7 +235,7 @@
     width: 40px;
     height: 58px;
     flow-children: down;
-    transform: translateX( 196px );
+    transform: translateX( 232px );
     transition-property: transform;
     transition-duration: 0.06s;
     transition-timing-function: linear;
@@ -323,301 +323,301 @@
 /* Written by tools/compass_css.py. Do not edit. */
 
 /* Heading: hd-N = 2.5*N-90 degrees under the caret (2.5 degrees a step, for a smooth turn). */
-.compass-strip.hd-0 { transform: translateX( -6px ); }
-.compass-strip.hd-1 { transform: translateX( -12px ); }
-.compass-strip.hd-2 { transform: translateX( -18px ); }
-.compass-strip.hd-3 { transform: translateX( -24px ); }
-.compass-strip.hd-4 { transform: translateX( -30px ); }
-.compass-strip.hd-5 { transform: translateX( -36px ); }
-.compass-strip.hd-6 { transform: translateX( -42px ); }
-.compass-strip.hd-7 { transform: translateX( -48px ); }
-.compass-strip.hd-8 { transform: translateX( -54px ); }
-.compass-strip.hd-9 { transform: translateX( -60px ); }
-.compass-strip.hd-10 { transform: translateX( -66px ); }
-.compass-strip.hd-11 { transform: translateX( -72px ); }
-.compass-strip.hd-12 { transform: translateX( -78px ); }
-.compass-strip.hd-13 { transform: translateX( -84px ); }
-.compass-strip.hd-14 { transform: translateX( -90px ); }
-.compass-strip.hd-15 { transform: translateX( -96px ); }
-.compass-strip.hd-16 { transform: translateX( -102px ); }
-.compass-strip.hd-17 { transform: translateX( -108px ); }
-.compass-strip.hd-18 { transform: translateX( -114px ); }
-.compass-strip.hd-19 { transform: translateX( -120px ); }
-.compass-strip.hd-20 { transform: translateX( -126px ); }
-.compass-strip.hd-21 { transform: translateX( -132px ); }
-.compass-strip.hd-22 { transform: translateX( -138px ); }
-.compass-strip.hd-23 { transform: translateX( -144px ); }
-.compass-strip.hd-24 { transform: translateX( -150px ); }
-.compass-strip.hd-25 { transform: translateX( -156px ); }
-.compass-strip.hd-26 { transform: translateX( -162px ); }
-.compass-strip.hd-27 { transform: translateX( -168px ); }
-.compass-strip.hd-28 { transform: translateX( -174px ); }
-.compass-strip.hd-29 { transform: translateX( -180px ); }
-.compass-strip.hd-30 { transform: translateX( -186px ); }
-.compass-strip.hd-31 { transform: translateX( -192px ); }
-.compass-strip.hd-32 { transform: translateX( -198px ); }
-.compass-strip.hd-33 { transform: translateX( -204px ); }
-.compass-strip.hd-34 { transform: translateX( -210px ); }
-.compass-strip.hd-35 { transform: translateX( -216px ); }
-.compass-strip.hd-36 { transform: translateX( -222px ); }
-.compass-strip.hd-37 { transform: translateX( -228px ); }
-.compass-strip.hd-38 { transform: translateX( -234px ); }
-.compass-strip.hd-39 { transform: translateX( -240px ); }
-.compass-strip.hd-40 { transform: translateX( -246px ); }
-.compass-strip.hd-41 { transform: translateX( -252px ); }
-.compass-strip.hd-42 { transform: translateX( -258px ); }
-.compass-strip.hd-43 { transform: translateX( -264px ); }
-.compass-strip.hd-44 { transform: translateX( -270px ); }
-.compass-strip.hd-45 { transform: translateX( -276px ); }
-.compass-strip.hd-46 { transform: translateX( -282px ); }
-.compass-strip.hd-47 { transform: translateX( -288px ); }
-.compass-strip.hd-48 { transform: translateX( -294px ); }
-.compass-strip.hd-49 { transform: translateX( -300px ); }
-.compass-strip.hd-50 { transform: translateX( -306px ); }
-.compass-strip.hd-51 { transform: translateX( -312px ); }
-.compass-strip.hd-52 { transform: translateX( -318px ); }
-.compass-strip.hd-53 { transform: translateX( -324px ); }
-.compass-strip.hd-54 { transform: translateX( -330px ); }
-.compass-strip.hd-55 { transform: translateX( -336px ); }
-.compass-strip.hd-56 { transform: translateX( -342px ); }
-.compass-strip.hd-57 { transform: translateX( -348px ); }
-.compass-strip.hd-58 { transform: translateX( -354px ); }
-.compass-strip.hd-59 { transform: translateX( -360px ); }
-.compass-strip.hd-60 { transform: translateX( -366px ); }
-.compass-strip.hd-61 { transform: translateX( -372px ); }
-.compass-strip.hd-62 { transform: translateX( -378px ); }
-.compass-strip.hd-63 { transform: translateX( -384px ); }
-.compass-strip.hd-64 { transform: translateX( -390px ); }
-.compass-strip.hd-65 { transform: translateX( -396px ); }
-.compass-strip.hd-66 { transform: translateX( -402px ); }
-.compass-strip.hd-67 { transform: translateX( -408px ); }
-.compass-strip.hd-68 { transform: translateX( -414px ); }
-.compass-strip.hd-69 { transform: translateX( -420px ); }
-.compass-strip.hd-70 { transform: translateX( -426px ); }
-.compass-strip.hd-71 { transform: translateX( -432px ); }
-.compass-strip.hd-72 { transform: translateX( -438px ); }
-.compass-strip.hd-73 { transform: translateX( -444px ); }
-.compass-strip.hd-74 { transform: translateX( -450px ); }
-.compass-strip.hd-75 { transform: translateX( -456px ); }
-.compass-strip.hd-76 { transform: translateX( -462px ); }
-.compass-strip.hd-77 { transform: translateX( -468px ); }
-.compass-strip.hd-78 { transform: translateX( -474px ); }
-.compass-strip.hd-79 { transform: translateX( -480px ); }
-.compass-strip.hd-80 { transform: translateX( -486px ); }
-.compass-strip.hd-81 { transform: translateX( -492px ); }
-.compass-strip.hd-82 { transform: translateX( -498px ); }
-.compass-strip.hd-83 { transform: translateX( -504px ); }
-.compass-strip.hd-84 { transform: translateX( -510px ); }
-.compass-strip.hd-85 { transform: translateX( -516px ); }
-.compass-strip.hd-86 { transform: translateX( -522px ); }
-.compass-strip.hd-87 { transform: translateX( -528px ); }
-.compass-strip.hd-88 { transform: translateX( -534px ); }
-.compass-strip.hd-89 { transform: translateX( -540px ); }
-.compass-strip.hd-90 { transform: translateX( -546px ); }
-.compass-strip.hd-91 { transform: translateX( -552px ); }
-.compass-strip.hd-92 { transform: translateX( -558px ); }
-.compass-strip.hd-93 { transform: translateX( -564px ); }
-.compass-strip.hd-94 { transform: translateX( -570px ); }
-.compass-strip.hd-95 { transform: translateX( -576px ); }
-.compass-strip.hd-96 { transform: translateX( -582px ); }
-.compass-strip.hd-97 { transform: translateX( -588px ); }
-.compass-strip.hd-98 { transform: translateX( -594px ); }
-.compass-strip.hd-99 { transform: translateX( -600px ); }
-.compass-strip.hd-100 { transform: translateX( -606px ); }
-.compass-strip.hd-101 { transform: translateX( -612px ); }
-.compass-strip.hd-102 { transform: translateX( -618px ); }
-.compass-strip.hd-103 { transform: translateX( -624px ); }
-.compass-strip.hd-104 { transform: translateX( -630px ); }
-.compass-strip.hd-105 { transform: translateX( -636px ); }
-.compass-strip.hd-106 { transform: translateX( -642px ); }
-.compass-strip.hd-107 { transform: translateX( -648px ); }
-.compass-strip.hd-108 { transform: translateX( -654px ); }
-.compass-strip.hd-109 { transform: translateX( -660px ); }
-.compass-strip.hd-110 { transform: translateX( -666px ); }
-.compass-strip.hd-111 { transform: translateX( -672px ); }
-.compass-strip.hd-112 { transform: translateX( -678px ); }
-.compass-strip.hd-113 { transform: translateX( -684px ); }
-.compass-strip.hd-114 { transform: translateX( -690px ); }
-.compass-strip.hd-115 { transform: translateX( -696px ); }
-.compass-strip.hd-116 { transform: translateX( -702px ); }
-.compass-strip.hd-117 { transform: translateX( -708px ); }
-.compass-strip.hd-118 { transform: translateX( -714px ); }
-.compass-strip.hd-119 { transform: translateX( -720px ); }
-.compass-strip.hd-120 { transform: translateX( -726px ); }
-.compass-strip.hd-121 { transform: translateX( -732px ); }
-.compass-strip.hd-122 { transform: translateX( -738px ); }
-.compass-strip.hd-123 { transform: translateX( -744px ); }
-.compass-strip.hd-124 { transform: translateX( -750px ); }
-.compass-strip.hd-125 { transform: translateX( -756px ); }
-.compass-strip.hd-126 { transform: translateX( -762px ); }
-.compass-strip.hd-127 { transform: translateX( -768px ); }
-.compass-strip.hd-128 { transform: translateX( -774px ); }
-.compass-strip.hd-129 { transform: translateX( -780px ); }
-.compass-strip.hd-130 { transform: translateX( -786px ); }
-.compass-strip.hd-131 { transform: translateX( -792px ); }
-.compass-strip.hd-132 { transform: translateX( -798px ); }
-.compass-strip.hd-133 { transform: translateX( -804px ); }
-.compass-strip.hd-134 { transform: translateX( -810px ); }
-.compass-strip.hd-135 { transform: translateX( -816px ); }
-.compass-strip.hd-136 { transform: translateX( -822px ); }
-.compass-strip.hd-137 { transform: translateX( -828px ); }
-.compass-strip.hd-138 { transform: translateX( -834px ); }
-.compass-strip.hd-139 { transform: translateX( -840px ); }
-.compass-strip.hd-140 { transform: translateX( -846px ); }
-.compass-strip.hd-141 { transform: translateX( -852px ); }
-.compass-strip.hd-142 { transform: translateX( -858px ); }
-.compass-strip.hd-143 { transform: translateX( -864px ); }
-.compass-strip.hd-144 { transform: translateX( -870px ); }
-.compass-strip.hd-145 { transform: translateX( -876px ); }
-.compass-strip.hd-146 { transform: translateX( -882px ); }
-.compass-strip.hd-147 { transform: translateX( -888px ); }
-.compass-strip.hd-148 { transform: translateX( -894px ); }
-.compass-strip.hd-149 { transform: translateX( -900px ); }
-.compass-strip.hd-150 { transform: translateX( -906px ); }
-.compass-strip.hd-151 { transform: translateX( -912px ); }
-.compass-strip.hd-152 { transform: translateX( -918px ); }
-.compass-strip.hd-153 { transform: translateX( -924px ); }
-.compass-strip.hd-154 { transform: translateX( -930px ); }
-.compass-strip.hd-155 { transform: translateX( -936px ); }
-.compass-strip.hd-156 { transform: translateX( -942px ); }
-.compass-strip.hd-157 { transform: translateX( -948px ); }
-.compass-strip.hd-158 { transform: translateX( -954px ); }
-.compass-strip.hd-159 { transform: translateX( -960px ); }
-.compass-strip.hd-160 { transform: translateX( -966px ); }
-.compass-strip.hd-161 { transform: translateX( -972px ); }
-.compass-strip.hd-162 { transform: translateX( -978px ); }
-.compass-strip.hd-163 { transform: translateX( -984px ); }
-.compass-strip.hd-164 { transform: translateX( -990px ); }
-.compass-strip.hd-165 { transform: translateX( -996px ); }
-.compass-strip.hd-166 { transform: translateX( -1002px ); }
-.compass-strip.hd-167 { transform: translateX( -1008px ); }
-.compass-strip.hd-168 { transform: translateX( -1014px ); }
-.compass-strip.hd-169 { transform: translateX( -1020px ); }
-.compass-strip.hd-170 { transform: translateX( -1026px ); }
-.compass-strip.hd-171 { transform: translateX( -1032px ); }
-.compass-strip.hd-172 { transform: translateX( -1038px ); }
-.compass-strip.hd-173 { transform: translateX( -1044px ); }
-.compass-strip.hd-174 { transform: translateX( -1050px ); }
-.compass-strip.hd-175 { transform: translateX( -1056px ); }
-.compass-strip.hd-176 { transform: translateX( -1062px ); }
-.compass-strip.hd-177 { transform: translateX( -1068px ); }
-.compass-strip.hd-178 { transform: translateX( -1074px ); }
-.compass-strip.hd-179 { transform: translateX( -1080px ); }
-.compass-strip.hd-180 { transform: translateX( -1086px ); }
-.compass-strip.hd-181 { transform: translateX( -1092px ); }
-.compass-strip.hd-182 { transform: translateX( -1098px ); }
-.compass-strip.hd-183 { transform: translateX( -1104px ); }
-.compass-strip.hd-184 { transform: translateX( -1110px ); }
-.compass-strip.hd-185 { transform: translateX( -1116px ); }
-.compass-strip.hd-186 { transform: translateX( -1122px ); }
-.compass-strip.hd-187 { transform: translateX( -1128px ); }
-.compass-strip.hd-188 { transform: translateX( -1134px ); }
-.compass-strip.hd-189 { transform: translateX( -1140px ); }
-.compass-strip.hd-190 { transform: translateX( -1146px ); }
-.compass-strip.hd-191 { transform: translateX( -1152px ); }
-.compass-strip.hd-192 { transform: translateX( -1158px ); }
-.compass-strip.hd-193 { transform: translateX( -1164px ); }
-.compass-strip.hd-194 { transform: translateX( -1170px ); }
-.compass-strip.hd-195 { transform: translateX( -1176px ); }
-.compass-strip.hd-196 { transform: translateX( -1182px ); }
-.compass-strip.hd-197 { transform: translateX( -1188px ); }
-.compass-strip.hd-198 { transform: translateX( -1194px ); }
-.compass-strip.hd-199 { transform: translateX( -1200px ); }
-.compass-strip.hd-200 { transform: translateX( -1206px ); }
-.compass-strip.hd-201 { transform: translateX( -1212px ); }
-.compass-strip.hd-202 { transform: translateX( -1218px ); }
-.compass-strip.hd-203 { transform: translateX( -1224px ); }
-.compass-strip.hd-204 { transform: translateX( -1230px ); }
-.compass-strip.hd-205 { transform: translateX( -1236px ); }
-.compass-strip.hd-206 { transform: translateX( -1242px ); }
-.compass-strip.hd-207 { transform: translateX( -1248px ); }
-.compass-strip.hd-208 { transform: translateX( -1254px ); }
-.compass-strip.hd-209 { transform: translateX( -1260px ); }
-.compass-strip.hd-210 { transform: translateX( -1266px ); }
-.compass-strip.hd-211 { transform: translateX( -1272px ); }
-.compass-strip.hd-212 { transform: translateX( -1278px ); }
-.compass-strip.hd-213 { transform: translateX( -1284px ); }
-.compass-strip.hd-214 { transform: translateX( -1290px ); }
-.compass-strip.hd-215 { transform: translateX( -1296px ); }
-.compass-strip.hd-216 { transform: translateX( -1302px ); }
+.compass-strip.hd-0 { transform: translateX( -7px ); }
+.compass-strip.hd-1 { transform: translateX( -14px ); }
+.compass-strip.hd-2 { transform: translateX( -21px ); }
+.compass-strip.hd-3 { transform: translateX( -28px ); }
+.compass-strip.hd-4 { transform: translateX( -35px ); }
+.compass-strip.hd-5 { transform: translateX( -42px ); }
+.compass-strip.hd-6 { transform: translateX( -49px ); }
+.compass-strip.hd-7 { transform: translateX( -56px ); }
+.compass-strip.hd-8 { transform: translateX( -63px ); }
+.compass-strip.hd-9 { transform: translateX( -70px ); }
+.compass-strip.hd-10 { transform: translateX( -77px ); }
+.compass-strip.hd-11 { transform: translateX( -84px ); }
+.compass-strip.hd-12 { transform: translateX( -91px ); }
+.compass-strip.hd-13 { transform: translateX( -98px ); }
+.compass-strip.hd-14 { transform: translateX( -105px ); }
+.compass-strip.hd-15 { transform: translateX( -112px ); }
+.compass-strip.hd-16 { transform: translateX( -119px ); }
+.compass-strip.hd-17 { transform: translateX( -126px ); }
+.compass-strip.hd-18 { transform: translateX( -133px ); }
+.compass-strip.hd-19 { transform: translateX( -140px ); }
+.compass-strip.hd-20 { transform: translateX( -147px ); }
+.compass-strip.hd-21 { transform: translateX( -154px ); }
+.compass-strip.hd-22 { transform: translateX( -161px ); }
+.compass-strip.hd-23 { transform: translateX( -168px ); }
+.compass-strip.hd-24 { transform: translateX( -175px ); }
+.compass-strip.hd-25 { transform: translateX( -182px ); }
+.compass-strip.hd-26 { transform: translateX( -189px ); }
+.compass-strip.hd-27 { transform: translateX( -196px ); }
+.compass-strip.hd-28 { transform: translateX( -203px ); }
+.compass-strip.hd-29 { transform: translateX( -210px ); }
+.compass-strip.hd-30 { transform: translateX( -217px ); }
+.compass-strip.hd-31 { transform: translateX( -224px ); }
+.compass-strip.hd-32 { transform: translateX( -231px ); }
+.compass-strip.hd-33 { transform: translateX( -238px ); }
+.compass-strip.hd-34 { transform: translateX( -245px ); }
+.compass-strip.hd-35 { transform: translateX( -252px ); }
+.compass-strip.hd-36 { transform: translateX( -259px ); }
+.compass-strip.hd-37 { transform: translateX( -266px ); }
+.compass-strip.hd-38 { transform: translateX( -273px ); }
+.compass-strip.hd-39 { transform: translateX( -280px ); }
+.compass-strip.hd-40 { transform: translateX( -287px ); }
+.compass-strip.hd-41 { transform: translateX( -294px ); }
+.compass-strip.hd-42 { transform: translateX( -301px ); }
+.compass-strip.hd-43 { transform: translateX( -308px ); }
+.compass-strip.hd-44 { transform: translateX( -315px ); }
+.compass-strip.hd-45 { transform: translateX( -322px ); }
+.compass-strip.hd-46 { transform: translateX( -329px ); }
+.compass-strip.hd-47 { transform: translateX( -336px ); }
+.compass-strip.hd-48 { transform: translateX( -343px ); }
+.compass-strip.hd-49 { transform: translateX( -350px ); }
+.compass-strip.hd-50 { transform: translateX( -357px ); }
+.compass-strip.hd-51 { transform: translateX( -364px ); }
+.compass-strip.hd-52 { transform: translateX( -371px ); }
+.compass-strip.hd-53 { transform: translateX( -378px ); }
+.compass-strip.hd-54 { transform: translateX( -385px ); }
+.compass-strip.hd-55 { transform: translateX( -392px ); }
+.compass-strip.hd-56 { transform: translateX( -399px ); }
+.compass-strip.hd-57 { transform: translateX( -406px ); }
+.compass-strip.hd-58 { transform: translateX( -413px ); }
+.compass-strip.hd-59 { transform: translateX( -420px ); }
+.compass-strip.hd-60 { transform: translateX( -427px ); }
+.compass-strip.hd-61 { transform: translateX( -434px ); }
+.compass-strip.hd-62 { transform: translateX( -441px ); }
+.compass-strip.hd-63 { transform: translateX( -448px ); }
+.compass-strip.hd-64 { transform: translateX( -455px ); }
+.compass-strip.hd-65 { transform: translateX( -462px ); }
+.compass-strip.hd-66 { transform: translateX( -469px ); }
+.compass-strip.hd-67 { transform: translateX( -476px ); }
+.compass-strip.hd-68 { transform: translateX( -483px ); }
+.compass-strip.hd-69 { transform: translateX( -490px ); }
+.compass-strip.hd-70 { transform: translateX( -497px ); }
+.compass-strip.hd-71 { transform: translateX( -504px ); }
+.compass-strip.hd-72 { transform: translateX( -511px ); }
+.compass-strip.hd-73 { transform: translateX( -518px ); }
+.compass-strip.hd-74 { transform: translateX( -525px ); }
+.compass-strip.hd-75 { transform: translateX( -532px ); }
+.compass-strip.hd-76 { transform: translateX( -539px ); }
+.compass-strip.hd-77 { transform: translateX( -546px ); }
+.compass-strip.hd-78 { transform: translateX( -553px ); }
+.compass-strip.hd-79 { transform: translateX( -560px ); }
+.compass-strip.hd-80 { transform: translateX( -567px ); }
+.compass-strip.hd-81 { transform: translateX( -574px ); }
+.compass-strip.hd-82 { transform: translateX( -581px ); }
+.compass-strip.hd-83 { transform: translateX( -588px ); }
+.compass-strip.hd-84 { transform: translateX( -595px ); }
+.compass-strip.hd-85 { transform: translateX( -602px ); }
+.compass-strip.hd-86 { transform: translateX( -609px ); }
+.compass-strip.hd-87 { transform: translateX( -616px ); }
+.compass-strip.hd-88 { transform: translateX( -623px ); }
+.compass-strip.hd-89 { transform: translateX( -630px ); }
+.compass-strip.hd-90 { transform: translateX( -637px ); }
+.compass-strip.hd-91 { transform: translateX( -644px ); }
+.compass-strip.hd-92 { transform: translateX( -651px ); }
+.compass-strip.hd-93 { transform: translateX( -658px ); }
+.compass-strip.hd-94 { transform: translateX( -665px ); }
+.compass-strip.hd-95 { transform: translateX( -672px ); }
+.compass-strip.hd-96 { transform: translateX( -679px ); }
+.compass-strip.hd-97 { transform: translateX( -686px ); }
+.compass-strip.hd-98 { transform: translateX( -693px ); }
+.compass-strip.hd-99 { transform: translateX( -700px ); }
+.compass-strip.hd-100 { transform: translateX( -707px ); }
+.compass-strip.hd-101 { transform: translateX( -714px ); }
+.compass-strip.hd-102 { transform: translateX( -721px ); }
+.compass-strip.hd-103 { transform: translateX( -728px ); }
+.compass-strip.hd-104 { transform: translateX( -735px ); }
+.compass-strip.hd-105 { transform: translateX( -742px ); }
+.compass-strip.hd-106 { transform: translateX( -749px ); }
+.compass-strip.hd-107 { transform: translateX( -756px ); }
+.compass-strip.hd-108 { transform: translateX( -763px ); }
+.compass-strip.hd-109 { transform: translateX( -770px ); }
+.compass-strip.hd-110 { transform: translateX( -777px ); }
+.compass-strip.hd-111 { transform: translateX( -784px ); }
+.compass-strip.hd-112 { transform: translateX( -791px ); }
+.compass-strip.hd-113 { transform: translateX( -798px ); }
+.compass-strip.hd-114 { transform: translateX( -805px ); }
+.compass-strip.hd-115 { transform: translateX( -812px ); }
+.compass-strip.hd-116 { transform: translateX( -819px ); }
+.compass-strip.hd-117 { transform: translateX( -826px ); }
+.compass-strip.hd-118 { transform: translateX( -833px ); }
+.compass-strip.hd-119 { transform: translateX( -840px ); }
+.compass-strip.hd-120 { transform: translateX( -847px ); }
+.compass-strip.hd-121 { transform: translateX( -854px ); }
+.compass-strip.hd-122 { transform: translateX( -861px ); }
+.compass-strip.hd-123 { transform: translateX( -868px ); }
+.compass-strip.hd-124 { transform: translateX( -875px ); }
+.compass-strip.hd-125 { transform: translateX( -882px ); }
+.compass-strip.hd-126 { transform: translateX( -889px ); }
+.compass-strip.hd-127 { transform: translateX( -896px ); }
+.compass-strip.hd-128 { transform: translateX( -903px ); }
+.compass-strip.hd-129 { transform: translateX( -910px ); }
+.compass-strip.hd-130 { transform: translateX( -917px ); }
+.compass-strip.hd-131 { transform: translateX( -924px ); }
+.compass-strip.hd-132 { transform: translateX( -931px ); }
+.compass-strip.hd-133 { transform: translateX( -938px ); }
+.compass-strip.hd-134 { transform: translateX( -945px ); }
+.compass-strip.hd-135 { transform: translateX( -952px ); }
+.compass-strip.hd-136 { transform: translateX( -959px ); }
+.compass-strip.hd-137 { transform: translateX( -966px ); }
+.compass-strip.hd-138 { transform: translateX( -973px ); }
+.compass-strip.hd-139 { transform: translateX( -980px ); }
+.compass-strip.hd-140 { transform: translateX( -987px ); }
+.compass-strip.hd-141 { transform: translateX( -994px ); }
+.compass-strip.hd-142 { transform: translateX( -1001px ); }
+.compass-strip.hd-143 { transform: translateX( -1008px ); }
+.compass-strip.hd-144 { transform: translateX( -1015px ); }
+.compass-strip.hd-145 { transform: translateX( -1022px ); }
+.compass-strip.hd-146 { transform: translateX( -1029px ); }
+.compass-strip.hd-147 { transform: translateX( -1036px ); }
+.compass-strip.hd-148 { transform: translateX( -1043px ); }
+.compass-strip.hd-149 { transform: translateX( -1050px ); }
+.compass-strip.hd-150 { transform: translateX( -1057px ); }
+.compass-strip.hd-151 { transform: translateX( -1064px ); }
+.compass-strip.hd-152 { transform: translateX( -1071px ); }
+.compass-strip.hd-153 { transform: translateX( -1078px ); }
+.compass-strip.hd-154 { transform: translateX( -1085px ); }
+.compass-strip.hd-155 { transform: translateX( -1092px ); }
+.compass-strip.hd-156 { transform: translateX( -1099px ); }
+.compass-strip.hd-157 { transform: translateX( -1106px ); }
+.compass-strip.hd-158 { transform: translateX( -1113px ); }
+.compass-strip.hd-159 { transform: translateX( -1120px ); }
+.compass-strip.hd-160 { transform: translateX( -1127px ); }
+.compass-strip.hd-161 { transform: translateX( -1134px ); }
+.compass-strip.hd-162 { transform: translateX( -1141px ); }
+.compass-strip.hd-163 { transform: translateX( -1148px ); }
+.compass-strip.hd-164 { transform: translateX( -1155px ); }
+.compass-strip.hd-165 { transform: translateX( -1162px ); }
+.compass-strip.hd-166 { transform: translateX( -1169px ); }
+.compass-strip.hd-167 { transform: translateX( -1176px ); }
+.compass-strip.hd-168 { transform: translateX( -1183px ); }
+.compass-strip.hd-169 { transform: translateX( -1190px ); }
+.compass-strip.hd-170 { transform: translateX( -1197px ); }
+.compass-strip.hd-171 { transform: translateX( -1204px ); }
+.compass-strip.hd-172 { transform: translateX( -1211px ); }
+.compass-strip.hd-173 { transform: translateX( -1218px ); }
+.compass-strip.hd-174 { transform: translateX( -1225px ); }
+.compass-strip.hd-175 { transform: translateX( -1232px ); }
+.compass-strip.hd-176 { transform: translateX( -1239px ); }
+.compass-strip.hd-177 { transform: translateX( -1246px ); }
+.compass-strip.hd-178 { transform: translateX( -1253px ); }
+.compass-strip.hd-179 { transform: translateX( -1260px ); }
+.compass-strip.hd-180 { transform: translateX( -1267px ); }
+.compass-strip.hd-181 { transform: translateX( -1274px ); }
+.compass-strip.hd-182 { transform: translateX( -1281px ); }
+.compass-strip.hd-183 { transform: translateX( -1288px ); }
+.compass-strip.hd-184 { transform: translateX( -1295px ); }
+.compass-strip.hd-185 { transform: translateX( -1302px ); }
+.compass-strip.hd-186 { transform: translateX( -1309px ); }
+.compass-strip.hd-187 { transform: translateX( -1316px ); }
+.compass-strip.hd-188 { transform: translateX( -1323px ); }
+.compass-strip.hd-189 { transform: translateX( -1330px ); }
+.compass-strip.hd-190 { transform: translateX( -1337px ); }
+.compass-strip.hd-191 { transform: translateX( -1344px ); }
+.compass-strip.hd-192 { transform: translateX( -1351px ); }
+.compass-strip.hd-193 { transform: translateX( -1358px ); }
+.compass-strip.hd-194 { transform: translateX( -1365px ); }
+.compass-strip.hd-195 { transform: translateX( -1372px ); }
+.compass-strip.hd-196 { transform: translateX( -1379px ); }
+.compass-strip.hd-197 { transform: translateX( -1386px ); }
+.compass-strip.hd-198 { transform: translateX( -1393px ); }
+.compass-strip.hd-199 { transform: translateX( -1400px ); }
+.compass-strip.hd-200 { transform: translateX( -1407px ); }
+.compass-strip.hd-201 { transform: translateX( -1414px ); }
+.compass-strip.hd-202 { transform: translateX( -1421px ); }
+.compass-strip.hd-203 { transform: translateX( -1428px ); }
+.compass-strip.hd-204 { transform: translateX( -1435px ); }
+.compass-strip.hd-205 { transform: translateX( -1442px ); }
+.compass-strip.hd-206 { transform: translateX( -1449px ); }
+.compass-strip.hd-207 { transform: translateX( -1456px ); }
+.compass-strip.hd-208 { transform: translateX( -1463px ); }
+.compass-strip.hd-209 { transform: translateX( -1470px ); }
+.compass-strip.hd-210 { transform: translateX( -1477px ); }
+.compass-strip.hd-211 { transform: translateX( -1484px ); }
+.compass-strip.hd-212 { transform: translateX( -1491px ); }
+.compass-strip.hd-213 { transform: translateX( -1498px ); }
+.compass-strip.hd-214 { transform: translateX( -1505px ); }
+.compass-strip.hd-215 { transform: translateX( -1512px ); }
+.compass-strip.hd-216 { transform: translateX( -1519px ); }
 
 /* Pin heading from the caret: rel-N = 2.5*N-90 degrees. */
 .compass-pin.rel-0 { transform: translateX( -20px ); }
-.compass-pin.rel-1 { transform: translateX( -14px ); }
-.compass-pin.rel-2 { transform: translateX( -8px ); }
-.compass-pin.rel-3 { transform: translateX( -2px ); }
-.compass-pin.rel-4 { transform: translateX( 4px ); }
-.compass-pin.rel-5 { transform: translateX( 10px ); }
-.compass-pin.rel-6 { transform: translateX( 16px ); }
-.compass-pin.rel-7 { transform: translateX( 22px ); }
-.compass-pin.rel-8 { transform: translateX( 28px ); }
-.compass-pin.rel-9 { transform: translateX( 34px ); }
-.compass-pin.rel-10 { transform: translateX( 40px ); }
-.compass-pin.rel-11 { transform: translateX( 46px ); }
-.compass-pin.rel-12 { transform: translateX( 52px ); }
-.compass-pin.rel-13 { transform: translateX( 58px ); }
-.compass-pin.rel-14 { transform: translateX( 64px ); }
-.compass-pin.rel-15 { transform: translateX( 70px ); }
-.compass-pin.rel-16 { transform: translateX( 76px ); }
-.compass-pin.rel-17 { transform: translateX( 82px ); }
-.compass-pin.rel-18 { transform: translateX( 88px ); }
-.compass-pin.rel-19 { transform: translateX( 94px ); }
-.compass-pin.rel-20 { transform: translateX( 100px ); }
-.compass-pin.rel-21 { transform: translateX( 106px ); }
-.compass-pin.rel-22 { transform: translateX( 112px ); }
-.compass-pin.rel-23 { transform: translateX( 118px ); }
-.compass-pin.rel-24 { transform: translateX( 124px ); }
-.compass-pin.rel-25 { transform: translateX( 130px ); }
-.compass-pin.rel-26 { transform: translateX( 136px ); }
-.compass-pin.rel-27 { transform: translateX( 142px ); }
-.compass-pin.rel-28 { transform: translateX( 148px ); }
-.compass-pin.rel-29 { transform: translateX( 154px ); }
-.compass-pin.rel-30 { transform: translateX( 160px ); }
-.compass-pin.rel-31 { transform: translateX( 166px ); }
-.compass-pin.rel-32 { transform: translateX( 172px ); }
-.compass-pin.rel-33 { transform: translateX( 178px ); }
-.compass-pin.rel-34 { transform: translateX( 184px ); }
-.compass-pin.rel-35 { transform: translateX( 190px ); }
-.compass-pin.rel-36 { transform: translateX( 196px ); }
-.compass-pin.rel-37 { transform: translateX( 202px ); }
-.compass-pin.rel-38 { transform: translateX( 208px ); }
-.compass-pin.rel-39 { transform: translateX( 214px ); }
-.compass-pin.rel-40 { transform: translateX( 220px ); }
-.compass-pin.rel-41 { transform: translateX( 226px ); }
-.compass-pin.rel-42 { transform: translateX( 232px ); }
-.compass-pin.rel-43 { transform: translateX( 238px ); }
-.compass-pin.rel-44 { transform: translateX( 244px ); }
-.compass-pin.rel-45 { transform: translateX( 250px ); }
-.compass-pin.rel-46 { transform: translateX( 256px ); }
-.compass-pin.rel-47 { transform: translateX( 262px ); }
-.compass-pin.rel-48 { transform: translateX( 268px ); }
-.compass-pin.rel-49 { transform: translateX( 274px ); }
-.compass-pin.rel-50 { transform: translateX( 280px ); }
-.compass-pin.rel-51 { transform: translateX( 286px ); }
-.compass-pin.rel-52 { transform: translateX( 292px ); }
-.compass-pin.rel-53 { transform: translateX( 298px ); }
-.compass-pin.rel-54 { transform: translateX( 304px ); }
-.compass-pin.rel-55 { transform: translateX( 310px ); }
-.compass-pin.rel-56 { transform: translateX( 316px ); }
-.compass-pin.rel-57 { transform: translateX( 322px ); }
-.compass-pin.rel-58 { transform: translateX( 328px ); }
-.compass-pin.rel-59 { transform: translateX( 334px ); }
-.compass-pin.rel-60 { transform: translateX( 340px ); }
-.compass-pin.rel-61 { transform: translateX( 346px ); }
-.compass-pin.rel-62 { transform: translateX( 352px ); }
-.compass-pin.rel-63 { transform: translateX( 358px ); }
-.compass-pin.rel-64 { transform: translateX( 364px ); }
-.compass-pin.rel-65 { transform: translateX( 370px ); }
-.compass-pin.rel-66 { transform: translateX( 376px ); }
-.compass-pin.rel-67 { transform: translateX( 382px ); }
-.compass-pin.rel-68 { transform: translateX( 388px ); }
-.compass-pin.rel-69 { transform: translateX( 394px ); }
-.compass-pin.rel-70 { transform: translateX( 400px ); }
-.compass-pin.rel-71 { transform: translateX( 406px ); }
-.compass-pin.rel-72 { transform: translateX( 412px ); }
+.compass-pin.rel-1 { transform: translateX( -13px ); }
+.compass-pin.rel-2 { transform: translateX( -6px ); }
+.compass-pin.rel-3 { transform: translateX( 1px ); }
+.compass-pin.rel-4 { transform: translateX( 8px ); }
+.compass-pin.rel-5 { transform: translateX( 15px ); }
+.compass-pin.rel-6 { transform: translateX( 22px ); }
+.compass-pin.rel-7 { transform: translateX( 29px ); }
+.compass-pin.rel-8 { transform: translateX( 36px ); }
+.compass-pin.rel-9 { transform: translateX( 43px ); }
+.compass-pin.rel-10 { transform: translateX( 50px ); }
+.compass-pin.rel-11 { transform: translateX( 57px ); }
+.compass-pin.rel-12 { transform: translateX( 64px ); }
+.compass-pin.rel-13 { transform: translateX( 71px ); }
+.compass-pin.rel-14 { transform: translateX( 78px ); }
+.compass-pin.rel-15 { transform: translateX( 85px ); }
+.compass-pin.rel-16 { transform: translateX( 92px ); }
+.compass-pin.rel-17 { transform: translateX( 99px ); }
+.compass-pin.rel-18 { transform: translateX( 106px ); }
+.compass-pin.rel-19 { transform: translateX( 113px ); }
+.compass-pin.rel-20 { transform: translateX( 120px ); }
+.compass-pin.rel-21 { transform: translateX( 127px ); }
+.compass-pin.rel-22 { transform: translateX( 134px ); }
+.compass-pin.rel-23 { transform: translateX( 141px ); }
+.compass-pin.rel-24 { transform: translateX( 148px ); }
+.compass-pin.rel-25 { transform: translateX( 155px ); }
+.compass-pin.rel-26 { transform: translateX( 162px ); }
+.compass-pin.rel-27 { transform: translateX( 169px ); }
+.compass-pin.rel-28 { transform: translateX( 176px ); }
+.compass-pin.rel-29 { transform: translateX( 183px ); }
+.compass-pin.rel-30 { transform: translateX( 190px ); }
+.compass-pin.rel-31 { transform: translateX( 197px ); }
+.compass-pin.rel-32 { transform: translateX( 204px ); }
+.compass-pin.rel-33 { transform: translateX( 211px ); }
+.compass-pin.rel-34 { transform: translateX( 218px ); }
+.compass-pin.rel-35 { transform: translateX( 225px ); }
+.compass-pin.rel-36 { transform: translateX( 232px ); }
+.compass-pin.rel-37 { transform: translateX( 239px ); }
+.compass-pin.rel-38 { transform: translateX( 246px ); }
+.compass-pin.rel-39 { transform: translateX( 253px ); }
+.compass-pin.rel-40 { transform: translateX( 260px ); }
+.compass-pin.rel-41 { transform: translateX( 267px ); }
+.compass-pin.rel-42 { transform: translateX( 274px ); }
+.compass-pin.rel-43 { transform: translateX( 281px ); }
+.compass-pin.rel-44 { transform: translateX( 288px ); }
+.compass-pin.rel-45 { transform: translateX( 295px ); }
+.compass-pin.rel-46 { transform: translateX( 302px ); }
+.compass-pin.rel-47 { transform: translateX( 309px ); }
+.compass-pin.rel-48 { transform: translateX( 316px ); }
+.compass-pin.rel-49 { transform: translateX( 323px ); }
+.compass-pin.rel-50 { transform: translateX( 330px ); }
+.compass-pin.rel-51 { transform: translateX( 337px ); }
+.compass-pin.rel-52 { transform: translateX( 344px ); }
+.compass-pin.rel-53 { transform: translateX( 351px ); }
+.compass-pin.rel-54 { transform: translateX( 358px ); }
+.compass-pin.rel-55 { transform: translateX( 365px ); }
+.compass-pin.rel-56 { transform: translateX( 372px ); }
+.compass-pin.rel-57 { transform: translateX( 379px ); }
+.compass-pin.rel-58 { transform: translateX( 386px ); }
+.compass-pin.rel-59 { transform: translateX( 393px ); }
+.compass-pin.rel-60 { transform: translateX( 400px ); }
+.compass-pin.rel-61 { transform: translateX( 407px ); }
+.compass-pin.rel-62 { transform: translateX( 414px ); }
+.compass-pin.rel-63 { transform: translateX( 421px ); }
+.compass-pin.rel-64 { transform: translateX( 428px ); }
+.compass-pin.rel-65 { transform: translateX( 435px ); }
+.compass-pin.rel-66 { transform: translateX( 442px ); }
+.compass-pin.rel-67 { transform: translateX( 449px ); }
+.compass-pin.rel-68 { transform: translateX( 456px ); }
+.compass-pin.rel-69 { transform: translateX( 463px ); }
+.compass-pin.rel-70 { transform: translateX( 470px ); }
+.compass-pin.rel-71 { transform: translateX( 477px ); }
+.compass-pin.rel-72 { transform: translateX( 484px ); }
 
 .compass-pin.edge-l { transform: translateX( -14px ); }
-.compass-pin.edge-r { transform: translateX( 406px ); }
+.compass-pin.edge-r { transform: translateX( 478px ); }
 /* LADDERS:END */
 
 /* Styles (UiStyle) on cp_bar: the accent, north and the caret. neutral is gold, the ruler's own. ---- */

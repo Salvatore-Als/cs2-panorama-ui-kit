@@ -16,11 +16,11 @@ TARGET = Path(__file__).resolve().parent.parent / "workshop" / "panorama" / "sty
 BEGIN = "/* LADDERS:BEGIN */"
 END = "/* LADDERS:END */"
 
-VIEW = 432
+VIEW = 504
 """Viewport width, px (.compass-view, .compass-frame, .compass-pins)."""
-PX_PER_DEGREE = 2.4
+PX_PER_DEGREE = 2.8
 CELL_DEGREES = 5
-"""One .compass-cell per 5 degrees: 12px."""
+"""One .compass-cell per 5 degrees: 14px."""
 FIRST = -180
 """Heading of the strip's first cell (tools/uikit/layouts/builders.py, compass)."""
 STEP = 2.5

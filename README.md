@@ -1,6 +1,6 @@
 # Panorama UI Kit
 
-**Version 1.6.1.** I built this out of necessity: I needed UI for my own projects. It turned out to be practical enough to share.
+**Version 1.7.0.** I built this out of necessity: I needed UI for my own projects. It turned out to be practical enough to share.
 
 Shared Panorama HUD components for [CounterStrikeSharp](https://docs.cssharp.dev/) plugins. Built with [PanoramaManager](https://github.com/Next-il/PanoramaManager).
 
@@ -67,6 +67,7 @@ python3 -m uikit check-all
 | [Ability status](docs/components/status.md)  | Ability state at the bottom centre, up to six |
 | [Loadout](docs/components/loadout.md)        | Picked powers: icon tile, badge, description, facts |
 | [Randomizer](docs/components/randomizer.md)  | Up to eight reels that stop on your targets      |
+| [Squad](docs/components/squad.md)            | Player list above the money: health, armour, down, revive, dead |
 
 
 Concepts shared by every component: [docs/components](docs/components/README.md#common-concepts).
@@ -126,6 +127,7 @@ To browse them without typing, `css_uikit_demo` (chat: `!uikit_demo`) opens a sh
 | Ability status | [DemoPlugin.Status.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Status.cs)       | `css_uikit_demo_status`    |
 | Loadout        | [DemoPlugin.Loadout.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Loadout.cs)     | `css_uikit_demo_loadout`   |
 | Randomizer     | [DemoPlugin.Randomizer.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Randomizer.cs) | `css_uikit_demo_randomizer` |
+| Squad          | [DemoPlugin.Squad.cs](src/PanoramaUiKit.Demo/UI/DemoPlugin.Squad.cs)         | `css_uikit_demo_squad`     |
 
 
 
