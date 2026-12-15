@@ -14,7 +14,8 @@ internal sealed record OverlayContent(string Effect, float Seconds, bool KeepOnD
 
 /// <summary>
 /// The full-screen effect of one overlay layout (contract "overlay"): a single box, <c>ov_fx</c>, whose look is one
-/// class, <c>fx-&lt;name&gt;</c>. Retiring it closes the layout, which scrubs the class.
+/// class, <c>fx-&lt;name&gt;</c>. Retiring it closes the layout, which scrubs the class. <c>Classes</c> go on the box and
+/// <c>Texts</c> are written as <c>ov_fx_&lt;key&gt;</c>, so a custom layout can carry its own live readout (a drone HUD).
 ///
 /// <see cref="OverlayTransition.Fade"/>: <c>fade</c> on the box runs a fade-in when it appears; on a hide, <c>out</c>
 /// fades it to nothing and the box goes <see cref="FadeSeconds"/> later.
@@ -53,6 +54,7 @@ internal sealed class OverlayChannel : AnchoredChannel<OverlayContent>
         client.Group(player, box.Id, "fx", $"fx-{content.Effect}");
         client.Group(player, box.Id, "style", Names.StyleOrNeutral(content.Extras.Style));
         client.FreeClasses(player, box.Id, content.Extras.Classes);
+        client.ExtraTexts(player, box.Id, content.Extras.Texts);
         client.Class(player, box.Id, "fade", content.Transition == OverlayTransition.Fade);
         client.Class(player, box.Id, "out", false);
     }

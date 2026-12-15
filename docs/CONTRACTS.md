@@ -489,6 +489,7 @@ Marker: `<!-- uikit:overlay -->`
 | Element | Kind | Required | Kit writes | Meaning |
 |---|---|---|---|---|
 | `id="ov_fx"` | panel | yes | `hidden`, `fx-*`, `style-*`, `fade`, `out` | The effect. Author it with class `hidden`. `fx-<name>` (OverlayEffects) picks the look: the stylesheets style the pool inside it, panels `.ov-fx-l0`..`.ov-fx-l7` (layers) and `.ov-fx-p.p0`..`.p39` (particles), collapsed unless the effect uses them. `fade` (OverlayOptions.Transition = Fade) fades it in as it appears; `out` is added on a hide and fades it out, the box goes 0.4 s later. |
+| `text="{s:ov_fx_<key>}"` | Label text | no | string | OverlayOptions.Texts[key]: a custom layout's own text slots, rewritten on every Show |
 
 Stylesheet should define: `.hidden`, `.fade`.
 
