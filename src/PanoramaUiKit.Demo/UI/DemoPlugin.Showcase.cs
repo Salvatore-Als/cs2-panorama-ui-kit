@@ -111,6 +111,13 @@ public sealed partial class DemoPlugin
             Demo("Timed bars", "css_uikit_demo_status timed", "Recharge from 30% over 7.3 s, run by the client."),
             Demo("Hide", "css_uikit_demo_status off"),
         ])),
+        MenuEntry.Open("Squad", _ => ShowcaseMenu("Squad", "Bottom left, above the money", UiStyle.Success,
+        [
+            Demo("Five", "css_uikit_demo_squad five", "You and four mates: alive, reviving, down, dead."),
+            Demo("Ten", "css_uikit_demo_squad ten", "Ten rows, every colour."),
+            Demo("Live", "css_uikit_demo_squad live", "A knock, a 5 s revive run by the client, a death."),
+            Demo("Hide", "css_uikit_demo_squad off"),
+        ])),
     ]);
 
     private static MenuOptions ShowcaseAction() => ShowcaseMenu("Key prompts", "Each entry changes one thing of your stack", UiStyle.Success,

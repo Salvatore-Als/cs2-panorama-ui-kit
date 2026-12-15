@@ -22,6 +22,7 @@ using PanoramaUiKit.Shared.Randomizer;
 using PanoramaUiKit.Shared.Recap;
 using PanoramaUiKit.Shared.Roulette;
 using PanoramaUiKit.Shared.Screamers;
+using PanoramaUiKit.Shared.Squad;
 using PanoramaUiKit.Shared.Status;
 using PanoramaUiKit.Shared.Targets;
 using PanoramaUiKit.Shared.Toasts;
@@ -141,6 +142,9 @@ public interface IPanoramaUiKit
 
     /// <summary>One to eight reels that shuffle their items and stop on the targets you give, with a callback. Per player.</summary>
     IRandomizerService Randomizers { get; }
+
+    /// <summary>A discreet list of players at the bottom left, above the money: dot, name, health bar, armour; down, reviving and dead. Up to ten, safe every tick. Per player.</summary>
+    ISquadService Squad { get; }
 
     /// <summary>A full-screen effect over the view: frozen, burning, knocked down, poisoned, or your own (a logo) as a custom effect. Per player.</summary>
     IOverlayService Overlays { get; }

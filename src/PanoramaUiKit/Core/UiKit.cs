@@ -25,6 +25,7 @@ using PanoramaUiKit.Shared.Randomizer;
 using PanoramaUiKit.Shared.Recap;
 using PanoramaUiKit.Shared.Roulette;
 using PanoramaUiKit.Shared.Screamers;
+using PanoramaUiKit.Shared.Squad;
 using PanoramaUiKit.Shared.Status;
 using PanoramaUiKit.Shared.Targets;
 using PanoramaUiKit.Shared.Toasts;
@@ -71,6 +72,7 @@ internal sealed class UiKit : IPanoramaUiKit, IDisposable
         Status = new StatusService(registry);
         Loadout = new LoadoutService(registry);
         Randomizers = new RandomizerService(registry);
+        Squad = new SquadService(registry);
         _overlays = new OverlayService(registry);
     }
 
@@ -129,6 +131,8 @@ internal sealed class UiKit : IPanoramaUiKit, IDisposable
     public ILoadoutService Loadout { get; }
 
     public IRandomizerService Randomizers { get; }
+
+    public ISquadService Squad { get; }
 
     public IOverlayService Overlays => _overlays;
 

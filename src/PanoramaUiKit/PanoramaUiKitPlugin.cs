@@ -21,7 +21,7 @@ public sealed partial class PanoramaUiKitPlugin : BasePlugin, IPluginConfig<UiKi
 {
     public override string ModuleName => "Panorama UI Kit";
 
-    public override string ModuleVersion => "1.6.2";
+    public override string ModuleVersion => "1.7.0";
 
     public override string ModuleAuthor => "Kriax";
 

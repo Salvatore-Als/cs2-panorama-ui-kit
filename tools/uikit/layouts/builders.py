@@ -1491,6 +1491,42 @@ def randomizer(
     )
 
 
+def squad(
+    name: str,
+    stylesheet: str,
+    contract: Contract,
+    params: dict[str, ParamValue],
+) -> LayoutDocument:
+    rows = _count(params, "rows")
+
+    def row(i: int) -> str:
+        row_id = f"sq_{i}"
+        return f"""\
+<Panel id="{row_id}" class="squad-row hidden" hittest="false">
+	<Panel class="squad-dot" hittest="false" />
+	<Label class="squad-name" hittest="false" text="{{s:{row_id}_name}}" />
+	<Panel class="squad-track" hittest="false">
+		<Panel id="{row_id}_hp" class="squad-hp" hittest="false" />
+		<Panel id="{row_id}_rev" class="squad-rev" hittest="false" />
+	</Panel>
+	<Panel class="squad-icon" hittest="false" />
+	<Label class="squad-armor" hittest="false" text="{{s:{row_id}_armor}}" />
+</Panel>"""
+
+    body = '<Panel id="sq_list" class="squad at-tl radar-md size-md hidden" hittest="false">\n' + indent("\n".join(row(i) for i in range(rows)), 1) + "</Panel>"
+    return LayoutDocument(
+        name=name,
+        stylesheet=stylesheet,
+        marker=contract.marker(params),
+        body=body,
+        description=(
+            f"Squad: up to {rows} row(s) sq_<n> at the bottom left, above the money, top to bottom.\n"
+            "A dot, the name, a thin health bar (step-N) and the armour; st-* on a row is its state,\n"
+            "style-<colour> its dot. Under st-revive, sq_<n>_rev fills by itself over dur-N once it gets run."
+        ),
+    )
+
+
 BUILDERS: dict[str, Builder] = {
     "toast": toast,
     "banner": banner,
@@ -1520,4 +1556,5 @@ BUILDERS: dict[str, Builder] = {
     "status": status,
     "loadout": loadout,
     "randomizer": randomizer,
+    "squad": squad,
 }

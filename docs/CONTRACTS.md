@@ -702,6 +702,32 @@ Marker: `<!-- uikit:screamer -->`
 
 Stylesheet should define: `.hidden`, `.screamer`.
 
+## squad
+
+Discreet list of players at the bottom left, above the money: a colour dot, the name, a thin health bar and the armour (kevlar, or kevlar and helmet). Down, reviving (a bar filled by the client) and dead each have their icon. Up to ten rows, rewritten in place: safe every tick.
+
+C#: `SquadLayout / ISquadService`
+
+Marker: `<!-- uikit:squad rows=10 -->`
+
+Pool parameters (marker and C# layout descriptor must agree):
+
+- `rows` (default `10`): Rows in the pool (SquadLayout.Rows). Members beyond it are not shown.
+
+Placeholders: `{n}` = each of `rows`.
+
+| Element | Kind | Required | Kit writes | Meaning |
+|---|---|---|---|---|
+| `id="sq_list"` | panel | yes | `hidden`, `style-*`, `size-*`, `at-*`, `radar-*` | The list. Author it with class `hidden`; rows stack downwards from its top. `at-*` is SquadOptions.Placement: `at-tl` under the radar (default, clear of the chat), `at-bl` just above the money (the chat prints over it), `at-right` on the right edge, centred. `radar-sm|md|lg` (SquadOptions.RadarSize) is the size of the kit's corner minimap above it under `at-tl`. `size-sm`, `size-md`, `size-lg`, `size-xl` scale the whole list (SquadOptions.Size). |
+| `id="sq_{n}"` | panel | yes | `hidden`, `style-*`, `st-*`, `hp-*`, `self`, `helmet`, `no-armor` | One member, top to bottom. Author it with class `hidden`; rows beyond the list keep it. `style-<colour>` is the dot's colour (SquadColors). `st-alive`, `st-down`, `st-revive` or `st-dead` is the state: down and reviving show their icon instead of the armour, dead a skull, an empty bar and a hollow dot. `hp-hi` (above 50), `hp-mid` (above 25) or `hp-lo` colours the bar. `self` is the viewer's own row. `helmet` swaps the kevlar icon for kevlar and helmet; `no-armor` hides the armour. |
+| `id="sq_{n}_hp"` | panel | yes | `step-*` | The health bar's fill, a clip: `step-N` shows N*5 percent (N of 0..20). |
+| `id="sq_{n}_rev"` | panel | no | `dur-*`, `run` | The revive fill over the health bar, shown under `st-revive`. `dur-N` is its seconds, `run` (one update later) fills it from empty to full by itself. |
+| `text="{s:sq_{n}_name}"` | Label text | yes | string | SquadMember.Name |
+| `text="{s:sq_{n}_armor}"` | Label text | no | string | SquadMember.Armor, `100` |
+| `text="{s:sq_<key>}"` | Label text | no | string | SquadOptions.Texts[key] |
+
+Stylesheet should define: `.hidden`, `.size-sm`, `.size-md`, `.size-lg`, `.size-xl`, `.at-tl`, `.at-bl`, `.at-right`, `.radar-sm`, `.radar-md`, `.radar-lg`, `.st-alive`, `.st-down`, `.st-revive`, `.st-dead`, `.hp-hi`, `.hp-mid`, `.hp-lo`, `.self`, `.helmet`, `.no-armor`, `.step-20`, `.run`, `.dur-5`, `.style-neutral`, `.style-info`, `.style-success`, `.style-warn`, `.style-danger`, `.style-yellow`, `.style-red`, `.style-green`, `.style-blue`, `.style-pink`, `.style-orange`, `.style-cyan`, `.style-purple`, `.style-white`, `.style-gold`.
+
 ## status
 
 Ability status at the bottom centre, no plate: name, a coloured state (READY, VISIBLE), a label / value (CHARGES 2, TIME LEFT 1.9s) and an optional bar, pushed or timed. Up to six, three side by side per row, the next row above. Keyed, rewritten in place: safe every tick.

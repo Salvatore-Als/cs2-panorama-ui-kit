@@ -29,6 +29,7 @@
 | [Ability status](status.md) | Ability state at the bottom centre, no plate, up to six | Per player |
 | [Loadout](loadout.md) | Picked powers, centred (or wide after a roll): icon tile, badge, description, up to 8 facts | Per player |
 | [Randomizer](randomizer.md) | Up to eight reels that shuffle their lists and stop on your targets | Per player |
+| [Squad](squad.md) | Discreet player list at the bottom left, above the money: colour dot, name, health bar, armour; down, reviving, dead | Per player |
 | [Minimap](minimap.md) | Map in a corner: zones (red / white), the player's arrow, markers, optional zoom on the player | Zones and marks for everyone, map per player |
 
 Open `previews/uikit_<component>.preview.html` in a browser for a rough look at each bundled layout.
